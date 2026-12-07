@@ -1,0 +1,16 @@
+{
+  "name": "computer-systems-handbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:book": "python3 tools/prepare_book.py",
+    "build": "npm run prepare:book && astro build",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.16.6",
+    "@astrojs/starlight": "0.37.3"
+  }
+}

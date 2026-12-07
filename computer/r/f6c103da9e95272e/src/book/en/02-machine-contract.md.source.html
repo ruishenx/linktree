@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02-machine-contract.md</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>02-machine-contract.md</h1><a data-exact-source download="02-machine-contract.md" href="data:application/octet-stream;base64,LS0tCnRpdGxlOiBGaXZlIGluc3RydWN0aW9ucyBhbmQgYW4gYWRkcmVzcyBtYXAKZGVzY3JpcHRpb246IEEgcmVmZXJlbmNlIGZvciB0aGUgZml2ZSBpbnN0cnVjdGlvbnMsIHJlZ2lzdGVycywgYWRkcmVzcyBzcGFjZSBhbmQgZXhlY3V0aW9uIGNvbnZlbnRpb25zIHVzZWQgaGVyZS4Kc2x1ZzogbWFjaGluZS1jb250cmFjdApvcmRlcjogMgotLS0KClRoZSBzYW1lIHN0b3JlIGNhbiBsZWF2ZSA2NSBpbiBSQU0gb3IgcHV0IEEgb24gdGhlIHRlcm1pbmFsLiBUd28gY29udHJhY3RzIGRldGVybWluZSB0aGUgb3V0Y29tZS4gVGhlIGluc3RydWN0aW9uIHNwZWNpZmljYXRpb24gZGVmaW5lcyB3aGF0IHRoZSBDUFUgZG9lcy4gVGhlIGJvYXJkIGNvbnRyYWN0IGFzc2lnbnMgYWRkcmVzc2VzIHRvIGRldmljZXMuIEhlcmUgYXJlIHRoZSBvYnNlcnZhYmxlIGNvbnZlbnRpb25zIG9mIE0xLiBbUlYzMkkgc3BlY2lmaWNhdGlvbl0oaHR0cHM6Ly9kb2NzLnJpc2N2Lm9yZy9yZWZlcmVuY2UvaXNhL3YyMDI0MDQxMS91bnByaXYvcnYzMi5odG1sKQoKIyMgUmVnaXN0ZXJzIGFuZCBwcm9ncmFtIGVudHJ5CgpUaGUgbWFjaGluZSBoYXMgMzIgaW50ZWdlciByZWdpc3RlcnMsIHgwIHRvIHgzMSwgZWFjaCAzMiBiaXRzIHdpZGUuIFJlYWRzIG9mIHgwIHJldHVybiAwIGFuZCB3cml0ZXMgYXJlIGRpc2NhcmRlZC4gUmVzZXQgaW5pdGlhbGl6ZXMgdGhlIG90aGVyIHJlZ2lzdGVycyB0byAwLiBQQyBob2xkcyB0aGUgYWRkcmVzcyBvZiB0aGUgbmV4dCBpbnN0cnVjdGlvbi4gRXhlY3V0aW9uIGJlZ2lucyBhdCBhZGRyZXNzIDAuIEJ5dGUgYWRkcmVzc2VzIGFkdmFuY2UgYnkgb25lLiBFeGVjdXRpbmcgYSBzZXF1ZW50aWFsIDMyLWJpdCBpbnN0cnVjdGlvbiBhZHZhbmNlcyBQQyBieSBmb3VyLgoKIyMgRml2ZSBleGVjdXRhYmxlIGluc3RydWN0aW9ucwoKfCBJbnN0cnVjdGlvbiBhbmQgZXhhbXBsZSB8IEVmZmVjdCB8CnwgLS0tIHwgLS0tIHwKfCBgbHVpIHgxLCAweDEwMDAwYCB8IFBsYWNlcyB0aGUgMjAtYml0IGltbWVkaWF0ZSBpbiB0aGUgaGlnaCAyMCBiaXRzIGFuZCBjbGVhcnMgdGhlIGxvdyAxMi4gVGhlIHJlc3VsdCBoZXJlIGlzIDB4MTAwMDAwMDAuIHwKfCBgYWRkaSB4MiwgeDAsIDY1YCB8IEFkZHMgYSBzaWduZWQgMTItYml0IGltbWVkaWF0ZSB0byBhIHJlZ2lzdGVyIGFuZCBrZWVwcyB0aGUgbG93IDMyIGJpdHMuIEhlcmUgdGhlIHJlc3VsdCBpcyA2NS4gfAp8IGBhZGQgeDMsIHgyLCB4MmAgfCBBZGRzIHR3byByZWdpc3RlcnMgYW5kIHdyaXRlcyB0aGUgbG93IDMyIGJpdHMgdG8gdGhlIGRlc3RpbmF0aW9uLiBJZiB4MiBob2xkcyA2NSwgeDMgcmVjZWl2ZXMgMTMwLiB8CnwgYHNiIHgyLCAwKHgxKWAgfCBBZGRzIHRoZSBzaWduZWQgb2Zmc2V0IHRvIHgxIHRvIGZvcm0gYSBieXRlIGFkZHJlc3MgYW5kIHN0b3JlcyB0aGUgbG93IGVpZ2h0IGJpdHMgb2YgeDIgdGhlcmUuIHwKfCBgYmVxIHgxLCB4MiwgZG9uZWAgfCBCcmFuY2hlcyB0byBkb25lIGlmIHRoZSByZWdpc3RlcnMgYXJlIGVxdWFsLiBPdGhlcndpc2UgZXhlY3V0aW9uIGNvbnRpbnVlcyBzZXF1ZW50aWFsbHkuIFRoZSBicmFuY2ggb2Zmc2V0IGlzIHJlbGF0aXZlIHRvIHRoZSBQQyBvZiBCRVEuIHwKCiMjIEFkZHJlc3Mgc3BhY2UgYW5kIHZpc2libGUgZWZmZWN0cwoKfCBBZGRyZXNzIG9yIHJlZ2lvbiB8IE0xIGNvbnZlbnRpb24gfAp8IC0tLSB8IC0tLSB8CnwgUHJvZ3JhbSB0ZXh0IHwgQXNzZW1ibGVkIDMyLWJpdCBpbnN0cnVjdGlvbnMgYXJlIHN0b3JlZCBsaXR0bGUtZW5kaWFuLiBGZXRjaCBzdGFydHMgYXQgUEM9MC4gVGhlIGJ5dGVzIG9mIDB4MDQxMDAxMTMgaW4gYXNjZW5kaW5nIGFkZHJlc3Mgb3JkZXIgYXJlIDEzLCAwMSwgMTAsIDA0LCBhbGwgaGV4YWRlY2ltYWwuIHwKfCBEYXRhIFJBTSB8IDQgS2lCIGF0IDB4MDAwMDAwMDAgdGhyb3VnaCAweDAwMDAwZmZmLiBUaGUgbG9hZGVyIGNvcGllcyBpbnN0cnVjdGlvbnMgdG8gdGhlIHN0YXJ0IG9mIFJBTSBhbmQgdGhlIENQVSBmZXRjaGVzIHRoZW0gdGhlcmUuIFdyaXRpbmcgYSBieXRlIHRvIGFkZHJlc3MgMCBjaGFuZ2VzIHRoZSBsb3cgZWlnaHQgYml0cyBvZiB0aGUgZmlyc3QgaW5zdHJ1Y3Rpb24uIEEgYnJhbmNoIGJhY2sgZmV0Y2hlcyB0aGUgbW9kaWZpZWQgaW5zdHJ1Y3Rpb24uIFRoZSBsb2FkZWQgcHJvZ3JhbSBsZW5ndGggYm91bmRzIGluc3RydWN0aW9uIGZldGNoLiB8CnwgU2VyaWFsIHRyYW5zbWl0IHJlZ2lzdGVyIHwgRWFjaCBieXRlIHN0b3JlIHRvIHRoZSBib2FyZC1kZWZpbmVkIGFkZHJlc3MgMHgxMDAwMDAwMCBwcm9kdWNlcyBvbmUgdHJhbnNtaXNzaW9uLiBBU0NJSSBBIGlzIDB4NDEuIHwKfCBTdG9wIGFuZCByZXNldCB8IFdoZW4gUEMgcmVhY2hlcyB0aGUgZXhhY3QgZW5kIG9mIHRoZSB0ZXh0LCB0aGUgcnVubmVyIHJlcG9ydHMgY29tcGxldGlvbi4gT24gYSBwaHlzaWNhbCBDUFUsIHN1YnNlcXVlbnQgYmVoYXZpb3IgZGVwZW5kcyBvbiB0aGUgaW5zdHJ1Y3Rpb25zIGFuZCBleGVjdXRpb24gZW52aXJvbm1lbnQuIFJlc2V0IHN0YXJ0cyBhZ2FpbiBhdCB0aGUgZmlyc3QgaW5zdHJ1Y3Rpb24uIHwKCiMjIEhvdyB0byB2ZXJpZnkgYSBicmFuY2gKCkVudGVyIHRoZSBmb2xsb3dpbmcgaW4gdGhlIHNlcmlhbCBleHBlcmltZW504oCZcyBhc3NlbWJseSBlZGl0b3IuIEl0IHByZXBhcmVzIHRoZSBieXRlIGZvciBaLCB0aGVuIGNvbXBhcmVzIHgwIHdpdGggaXRzZWxmLiBQcmVkaWN0IHRoZSBuZXcgUEMgYW5kIHdoZXRoZXIgdGhlIHRlcm1pbmFsIHdpbGwgZGlzcGxheSBaIG9yIEEuCgpgYGBhc20KbHVpIHgxLCAweDEwMDAwCmFkZGkgeDIsIHgwLCA5MApiZXEgeDAsIHgwLCBzZW5kCmFkZGkgeDIsIHgwLCA2NQpzZW5kOgpzYiB4MiwgMCh4MSkKYGBgCgpUaGUgYnJhbmNoIGlzIGF0IFBDPTggYW5kIHRoZSBsYWJlbCBhdCBQQz0xNiwgZ2l2aW5nIGFuIG9mZnNldCBvZiA4LiBFeGVjdXRpb24gc2tpcHMgUEM9MTIgYW5kIHRoZSB0ZXJtaW5hbCByZWNlaXZlcyBaLiBUcnkgYGJlcSB4MCwgeDIsIHNlbmRgLiBTaW5jZSB4MiBob2xkcyA5MCwgdGhlIGNvbmRpdGlvbiBpcyBmYWxzZS4gVGhlIHByb2Nlc3NvciBleGVjdXRlcyBQQz0xMiBhbmQgb3V0cHV0cyBBLgoKIyMgV2hhdCBjYW4geW91IHZlcmlmeSBoZXJlPwoKTTEgZXhwb3NlcyBpbnN0cnVjdGlvbiBmZXRjaCwgZGVjb2RlLCBleGVjdXRpb24sIHJlZ2lzdGVyIHdyaXRlYmFjayBhbmQgc2luZ2xlLWJ5dGUgZGV2aWNlIG91dHB1dC4gVGhlIFtNMiBib2FyZF0oL2JvYXJkLWxhYi8pIGFkZHMgZXhjZXB0aW9ucywgaW50ZXJydXB0cywgcHJpdmlsZWdlIGFuZCBhIHRpbWVyLiBUaGVzZSBjb21wb25lbnRzIFtib290IHRoZSBrZXJuZWxdKC9rZXJuZWwtbGFiLykuIENoZWNrIHRoZSBiZWhhdmlvciBpbiB0aGUgW3NlcmlhbCBleHBlcmltZW50XSgvZmlyc3QtYnl0ZS8pIG9yIHJlY2FsY3VsYXRlIHRoZSB3b3JkcyBpbiB0aGUgW2luZGVwZW5kZW50IG5vdGVib29rXSgvYnl0ZS1ub3RlYm9vay8pLgo=">Download original file</a><pre>---
+title: Five instructions and an address map
+description: A reference for the five instructions, registers, address space and execution conventions used here.
+slug: machine-contract
+order: 2
+---
+
+The same store can leave 65 in RAM or put A on the terminal. Two contracts determine the outcome. The instruction specification defines what the CPU does. The board contract assigns addresses to devices. Here are the observable conventions of M1. [RV32I specification](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html)
+
+## Registers and program entry
+
+The machine has 32 integer registers, x0 to x31, each 32 bits wide. Reads of x0 return 0 and writes are discarded. Reset initializes the other registers to 0. PC holds the address of the next instruction. Execution begins at address 0. Byte addresses advance by one. Executing a sequential 32-bit instruction advances PC by four.
+
+## Five executable instructions
+
+| Instruction and example | Effect |
+| --- | --- |
+| `lui x1, 0x10000` | Places the 20-bit immediate in the high 20 bits and clears the low 12. The result here is 0x10000000. |
+| `addi x2, x0, 65` | Adds a signed 12-bit immediate to a register and keeps the low 32 bits. Here the result is 65. |
+| `add x3, x2, x2` | Adds two registers and writes the low 32 bits to the destination. If x2 holds 65, x3 receives 130. |
+| `sb x2, 0(x1)` | Adds the signed offset to x1 to form a byte address and stores the low eight bits of x2 there. |
+| `beq x1, x2, done` | Branches to done if the registers are equal. Otherwise execution continues sequentially. The branch offset is relative to the PC of BEQ. |
+
+## Address space and visible effects
+
+| Address or region | M1 convention |
+| --- | --- |
+| Program text | Assembled 32-bit instructions are stored little-endian. Fetch starts at PC=0. The bytes of 0x04100113 in ascending address order are 13, 01, 10, 04, all hexadecimal. |
+| Data RAM | 4 KiB at 0x00000000 through 0x00000fff. The loader copies instructions to the start of RAM and the CPU fetches them there. Writing a byte to address 0 changes the low eight bits of the first instruction. A branch back fetches the modified instruction. The loaded program length bounds instruction fetch. |
+| Serial transmit register | Each byte store to the board-defined address 0x10000000 produces one transmission. ASCII A is 0x41. |
+| Stop and reset | When PC reaches the exact end of the text, the runner reports completion. On a physical CPU, subsequent behavior depends on the instructions and execution environment. Reset starts again at the first instruction. |
+
+## How to verify a branch
+
+Enter the following in the serial experiment’s assembly editor. It prepares the byte for Z, then compares x0 with itself. Predict the new PC and whether the terminal will display Z or A.
+
+```asm
+lui x1, 0x10000
+addi x2, x0, 90
+beq x0, x0, send
+addi x2, x0, 65
+send:
+sb x2, 0(x1)
+```
+
+The branch is at PC=8 and the label at PC=16, giving an offset of 8. Execution skips PC=12 and the terminal receives Z. Try `beq x0, x2, send`. Since x2 holds 90, the condition is false. The processor executes PC=12 and outputs A.
+
+## What can you verify here?
+
+M1 exposes instruction fetch, decode, execution, register writeback and single-byte device output. The [M2 board](/board-lab/) adds exceptions, interrupts, privilege and a timer. These components [boot the kernel](/kernel-lab/). Check the behavior in the [serial experiment](/first-byte/) or recalculate the words in the [independent notebook](/byte-notebook/).
+</pre></html>

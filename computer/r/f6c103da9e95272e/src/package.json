@@ -1,0 +1,30 @@
+{
+  "name": "computer-systems-handbook",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "build:computer": "node tools/build.mjs --computer",
+    "preview": "astro preview",
+    "test": "node --test tests/machine.test.mjs tests/course-labs.test.mjs tests/system.test.mjs machine/m2/board.test.mjs netsim/tests.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.37.3",
+    "astro": "5.16.6",
+    "fflate": "0.8.2",
+    "hast-util-raw": "9.2.2",
+    "js-yaml": "4.3.2",
+    "parse5": "8.1.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "shiki": "3.23.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}

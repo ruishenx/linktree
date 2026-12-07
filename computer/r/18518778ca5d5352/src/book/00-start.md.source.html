@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>00-start.md</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>00-start.md</h1><a data-exact-source download="00-start.md" href="data:application/octet-stream;base64,LS0tCnRpdGxlOiDku47kuIDkuKrlrZfoioLlvIDlp4sKZGVzY3JpcHRpb246IOS4gOacrOWPr+S7pemAkOatpei/kOihjOeahOiuoeeul+acuuezu+e7n+aJi+WGjOOAguS7juWtl+espuOAgeaMh+S7pOWSjOS4suWPo++8jOi1sOWQkeaTjeS9nOezu+e7n+WSjOiuoeeul+acuue9kee7nOOAggpzbHVnOiBpbmRleApvcmRlcjogMApncm91cDog5byA5aeL5a2m5LmgCm5hdjog5omL5YaM6aaW6aG1Ci0tLQrkuIDlj7DorqHnrpfmnLrmgI7moLfmiormlbDlrZflj5jmiJDlsY/luZXkuIrnmoTlrZfmr43vvJ/lhYjmlLnliqjkuIvmlrnnmoTkuIDkuKrkuozov5vliLbkvY3vvIzlho3ov5vlhaXmlZnlrabmnLrvvIzop4Llr58gQ1BVIOWmguS9leeUqOS4ieadoeaMh+S7pOmAgeWHuuWQjOS4gOS4quWtl+iKguOAggoKOjo6bGFiIGJ5dGUKCiMjIOmAieaLqeWtpuS5oOi3r+W+hAoKPGRpdiBjbGFzcz0icGF0aC1wYWlyIj48YSBocmVmPSIvZmlyc3QtYnl0ZS8iIGNsYXNzPSJwYXRoLWNhcmQiPjxzcGFuIGNsYXNzPSJwYXRoLWxhYmVsIj7nrKzkuIDmrKHlraY8L3NwYW4+PHN0cm9uZz7orqnmlZnlrabmnLrmiZPlh7ogQTwvc3Ryb25nPjxzcGFuPuS7juWtl+espui+k+WFpeW8gOWni++8jOmAkOadoeinguWvn+WvhOWtmOWZqOWSjOS4suWPo+eahOWPmOWMluOAgjwvc3Bhbj48L2E+PGEgaHJlZj0iL21hY2hpbmUtY29udHJhY3QvIiBjbGFzcz0icGF0aC1jYXJkIj48c3BhbiBjbGFzcz0icGF0aC1sYWJlbCI+5bim552A57uP6aqM6YeN6K+7PC9zcGFuPjxzdHJvbmc+5LuO5LiA5p2h5a2Y5YKo5oyH5Luk6K+76LW3PC9zdHJvbmc+PHNwYW4+5YWI55yL5Zyw5Z2A5aWR57qm77yM6aKE5rWL5YaZ5YWlIFJBTSDlkozlhpnlhaXkuLLlj6PlkITmnInku4DkuYjlkI7mnpzjgII8L3NwYW4+PC9hPjwvZGl2PgoKIyMg57un57ut6aqM6K+BCgotIFvlrZfoioLmoLjpqoznrJTorrBdKC9ieXRlLW5vdGVib29rLynvvJrlnKjni6znq4sgUHl0aG9uIE5vdGVib29rIOS4reWkjeeul+aMh+S7pOWtl+WSjOWtl+iKguW6j++8jOS4i+i9veWOn+aWh+S7tue7p+e7reS/ruaUueOAggotIFvlhajkuabor77nqIvlnLDlm75dKC9jb3Vyc2UtbWFwLynvvJrmn6XnnIvorqHnrpfmnLrnu4TmiJDjgIHmk43kvZzns7vnu5/jgIHnvZHnu5zkuInljbflpoLkvZXmsYflkIjliLDlj4zmnLrpgJrkv6HjgIIKLSBb5bel56iL5LiO5rqQ56CBXSgvc291cmNlLynvvJrmn6XnnIvmnKzmrKHlj5HluIPnmoTmoLjlv4Pku6PnoIHjgIHov5DooYzmtYvor5XmiJbkuIvovb3lrozmlbTmupDnoIHjgIIK">下载原文件</a><pre>---
+title: 从一个字节开始
+description: 一本可以逐步运行的计算机系统手册。从字符、指令和串口，走向操作系统和计算机网络。
+slug: index
+order: 0
+group: 开始学习
+nav: 手册首页
+---
+一台计算机怎样把数字变成屏幕上的字母？先改动下方的一个二进制位，再进入教学机，观察 CPU 如何用三条指令送出同一个字节。
+
+:::lab byte
+
+## 选择学习路径
+
+&lt;div class=&quot;path-pair&quot;&gt;&lt;a href=&quot;/first-byte/&quot; class=&quot;path-card&quot;&gt;&lt;span class=&quot;path-label&quot;&gt;第一次学&lt;/span&gt;&lt;strong&gt;让教学机打出 A&lt;/strong&gt;&lt;span&gt;从字符输入开始，逐条观察寄存器和串口的变化。&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;/machine-contract/&quot; class=&quot;path-card&quot;&gt;&lt;span class=&quot;path-label&quot;&gt;带着经验重读&lt;/span&gt;&lt;strong&gt;从一条存储指令读起&lt;/strong&gt;&lt;span&gt;先看地址契约，预测写入 RAM 和写入串口各有什么后果。&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+
+## 继续验证
+
+- [字节核验笔记](/byte-notebook/)：在独立 Python Notebook 中复算指令字和字节序，下载原文件继续修改。
+- [全书课程地图](/course-map/)：查看计算机组成、操作系统、网络三卷如何汇合到双机通信。
+- [工程与源码](/source/)：查看本次发布的核心代码、运行测试或下载完整源码。
+</pre></html>

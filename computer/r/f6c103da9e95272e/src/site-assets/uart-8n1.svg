@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 178" role="img" aria-labelledby="t d">
+<title id="t">ASCII 字母 A 的一帧 8N1 波形</title><desc id="d">从左至右为空闲高电平、起始位 0、八个数据位 1 0 0 0 0 0 1 0、停止位 1。</desc>
+<rect width="680" height="178" rx="4" fill="#f8fafc"/>
+<g stroke="#cbd5e1" stroke-dasharray="3 4"><path d="M70 39v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84m54-84v84"/></g>
+<g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" fill="#42546a">
+<text x="42" y="27">空闲</text><text x="97" y="27">起始</text><text x="151" y="27">D0</text><text x="205" y="27">D1</text><text x="259" y="27">D2</text><text x="313" y="27">D3</text><text x="367" y="27">D4</text><text x="421" y="27">D5</text><text x="475" y="27">D6</text><text x="529" y="27">D7</text><text x="583" y="27">停止</text><text x="640" y="27">空闲</text>
+<text x="97" y="148">0</text><text x="151" y="148">1</text><text x="205" y="148">0</text><text x="259" y="148">0</text><text x="313" y="148">0</text><text x="367" y="148">0</text><text x="421" y="148">0</text><text x="475" y="148">1</text><text x="529" y="148">0</text><text x="583" y="148">1</text></g>
+<path d="M18 58H70V108H124V58H178V108H448V58H502V108H556V58H664" fill="none" stroke="#14685f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

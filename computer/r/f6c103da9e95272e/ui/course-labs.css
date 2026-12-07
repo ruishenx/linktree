@@ -1,0 +1,21 @@
+.course-lab{margin-block:1.35rem;border:1px solid var(--jb-line,#ccc);border-radius:.4rem;background:var(--jb-bg,#fff);color:var(--jb-text,#37332e);overflow:hidden;}
+.course-lab .course-lab-title{margin:0;padding:.65rem .9rem;border-bottom:1px solid var(--jb-line,#ccc);background:var(--jb-surface,#f5f5f4);font-weight:650;}
+.course-lab form,.course-lab .course-disk{padding:.85rem .9rem;margin:0;}
+.course-lab .course-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.75rem;margin:0;}
+.course-lab label{display:grid;gap:.3rem;margin:0;font-size:.9rem;align-content:start;color:var(--jb-title,#292524);}
+.course-lab :is(input,select,button){min-width:0;max-width:100%;color:var(--jb-text,#44403c);background:var(--jb-bg,#fff);font:inherit;border:1px solid var(--jb-line,#ccc);border-radius:.3rem;}
+.course-lab :is(input,select){width:100%;min-height:2.35rem;padding:.3rem .45rem;}
+.course-lab button{cursor:pointer;min-height:2.25rem;padding:.3rem .8rem;margin-top:.7rem;}
+.course-lab button[type=submit]{color:#fff;border-color:#1e51aa;background:#245dbb;font-weight:550;}
+.course-lab :is(input,button,select):focus-visible{outline:2px solid var(--jb-link,#2555bc);outline-offset:2px;}
+.course-lab output,.course-lab [data-course-error]{display:block;margin:0;padding:0 .9rem .65rem;font-size:.95rem;overflow-wrap:anywhere;}
+.course-lab [data-course-error]{color:var(--sl-color-red-high,#a01815);}
+.course-lab [data-course-error]:empty,.course-lab [data-disk-result]:empty{display:none;}
+.course-lab .course-table{margin:0;padding:0 .9rem .8rem;max-height:23rem;overflow:auto;}
+.course-lab .course-table table{display:table;width:100%;margin:0;border-collapse:collapse;min-width:22rem;font-size:.875rem;}
+.course-lab .course-table :is(th,td){padding:.3rem .45rem;line-height:1.55;text-align:start;vertical-align:top;color:var(--jb-text);border-bottom:1px solid var(--jb-rule,#ddd);}
+.course-lab .course-table th{background:var(--jb-surface,#f5f5f4);}
+.course-lab .course-disk{border-top:1px solid var(--jb-rule,#ddd);display:grid;gap:.65rem;justify-items:start;}
+.course-lab .course-disk input{width:auto;}
+@media print{.course-lab{break-inside:auto}.course-lab form,.course-lab .course-disk{display:none}.course-lab .course-table{max-height:none;overflow:visible}.course-lab table{min-width:0!important}.course-lab output{padding-block-start:.5rem}}
+

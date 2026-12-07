@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookTree.astro</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>BookTree.astro</h1><a data-exact-source download="BookTree.astro" href="data:application/octet-stream;base64,LS0tCmltcG9ydCBuYXYgZnJvbSAnLi4vYnVpbGQtbmF2Lmpzb24nOwpjb25zdCByb3V0ZSA9IEFzdHJvLnVybC5wYXRobmFtZTsKLS0tCjxuYXYgY2xhc3M9ImJvb2stdHJlZSIgYXJpYS1sYWJlbD0i5pWZ5p2Q56ug6IqCIj4KICA8YSBjbGFzcz0idHJlZS1yb290IiBocmVmPSIvIiBhcmlhLWN1cnJlbnQ9e3JvdXRlPT09Jy8nPydwYWdlJzp1bmRlZmluZWR9Puiuoeeul+acuuezu+e7n+aJi+WGjDwvYT4KICB7bmF2LnNpZGViYXIubWFwKGdyb3VwID0+IDxkZXRhaWxzIG9wZW49e2dyb3VwLml0ZW1zLnNvbWUoaXRlbSA9PiBpdGVtLmxpbms9PT1yb3V0ZSkgfHwgZ3JvdXAubGFiZWwuaW5jbHVkZXMoJ+esrOS4gOivvicpfT4KICAgIDxzdW1tYXJ5Pntncm91cC5sYWJlbH08c3BhbiBhcmlhLWhpZGRlbj0idHJ1ZSI+4oC6PC9zcGFuPjwvc3VtbWFyeT4KICAgIDx1bD57Z3JvdXAuaXRlbXMubWFwKGl0ZW0gPT4gPGxpPjxhIGhyZWY9e2l0ZW0ubGlua30gYXJpYS1jdXJyZW50PXtpdGVtLmxpbms9PT1yb3V0ZT8ncGFnZSc6dW5kZWZpbmVkfT57aXRlbS5sYWJlbH08L2E+PC9saT4pfTwvdWw+CiAgPC9kZXRhaWxzPil9CjwvbmF2Pgo=">下载原文件</a><pre>---
+import nav from '../build-nav.json';
+const route = Astro.url.pathname;
+---
+&lt;nav class=&quot;book-tree&quot; aria-label=&quot;教材章节&quot;&gt;
+  &lt;a class=&quot;tree-root&quot; href=&quot;/&quot; aria-current={route==='/'?'page':undefined}&gt;计算机系统手册&lt;/a&gt;
+  {nav.sidebar.map(group =&gt; &lt;details open={group.items.some(item =&gt; item.link===route) || group.label.includes('第一课')}&gt;
+    &lt;summary&gt;{group.label}&lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/summary&gt;
+    &lt;ul&gt;{group.items.map(item =&gt; &lt;li&gt;&lt;a href={item.link} aria-current={item.link===route?'page':undefined}&gt;{item.label}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;
+  &lt;/details&gt;)}
+&lt;/nav&gt;
+</pre></html>

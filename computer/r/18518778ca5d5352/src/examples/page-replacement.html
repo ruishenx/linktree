@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>四页数据，三个页框 · 页面置换实验</title>
+<style>
+:root{color-scheme:light;--ink:#1b302c;--text:#364d46;--muted:#546963;--line:#cad6d0;--paper:#fffef9;--accent:#12674f;--hit:#deefe2;--miss:#fbe8cd}
+*{box-sizing:border-box}body{margin:0;background:#f0f3eb;color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}main{max-width:810px;margin:auto;padding:38px 20px 56px}h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.23;letter-spacing:-.035em;margin:4px 0 10px}h2{margin:0 0 10px;font-size:1.15rem}.lead{margin:0 0 22px;color:var(--text)}.card{padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:12px 0}.controls{display:grid;grid-template-columns:2.2fr .8fr 1.3fr;gap:12px}label{display:block;font-weight:650;font-size:.9rem}input,select,button{font:inherit;color:inherit}input:not([type=range]),select{background:#fff;border:1px solid #8da299;border-radius:6px;min-height:44px;width:100%;padding:6px 9px;margin-top:5px}#seq{font-family:ui-monospace,monospace;letter-spacing:.13em}button{border:1px solid #92a59b;background:white;border-radius:7px;min-height:44px;padding:6px 14px;cursor:pointer}button:disabled,input:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--accent);color:var(--accent)}:focus-visible{outline:3px solid #015e9a;outline-offset:3px}.hint{margin:12px 0 0;color:var(--muted);font-size:.9rem}.error{color:#a1301a;margin:6px 0}.error:empty{display:none}.walk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.walk label{margin-right:4px}input[type=range]{accent-color:var(--accent);min-width:100px;flex:1;height:36px}output{font-variant-numeric:tabular-nums;font-weight:bold}.status{font-size:1.12rem;line-height:1.5;margin:12px 0 3px;font-weight:680}.slots{display:flex;list-style:none;padding:0;gap:6px;flex-wrap:wrap;margin:10px 0}.slots li{min-width:37px;height:37px;display:grid;place-items:center;font:650 1.03rem ui-monospace,monospace;border:1px solid #b0bfb7;border-radius:6px}.slots li.active{border:2px solid var(--accent);background:var(--hit)}.slots li.empty{border-style:dashed;color:var(--muted)}.stats{display:flex;gap:20px;flex-wrap:wrap;color:var(--text);font-size:.94rem}.stats b{font-size:1.2rem;color:var(--ink)}table{border-collapse:collapse;width:100%;font-size:.92rem}caption{text-align:left;color:var(--muted);font-size:.85rem;margin:0 0 10px}th,td{text-align:left;padding:7px 5px;border-bottom:1px solid #dde3db}thead{color:var(--muted)}tr.now td{background:#edf3eb}td.pages{font-family:ui-monospace,monospace;letter-spacing:.12em;overflow-wrap:anywhere}.mark{display:inline-block;padding:0 6px;border-radius:3px;font-size:.84rem;white-space:nowrap}.hit{background:var(--hit)}.miss{background:var(--miss)}@media(max-width:560px){main{padding:22px 12px 36px}.controls{grid-template-columns:1fr 1.5fr}.controls label:first-child{grid-column:1/-1}.walk label{width:100%}th,td{padding:6px 3px}}
+</style>
+</head>
+<body><main>
+<header><h1>四页数据，三个页框</h1>
+<p class="lead">依次访问 A、B、C、D，再访问一遍。内存多放一页，能少搬运几次？把页框数从 3 调到 4，比较缺页次数。</p></header>
+<section class="card" aria-labelledby="configure"><h2 id="configure">设定访问条件</h2>
+<div class="controls">
+<label>页面访问顺序<input id="seq" value="ABCDABCD" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="192" aria-describedby="hint err"></label>
+<label>页框数<select id="capacity"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>淘汰策略<select id="policy"><option value="LRU">最近最少使用（LRU）</option><option value="FIFO">先进先出（FIFO）</option></select></label>
+</div>
+<p class="hint" id="hint">一个字母或数字代表一页，最多 64 次访问。可用空格或逗号分隔。每次实验从空内存开始。</p><p id="err" class="error" role="alert"></p>
+</section>
+<section class="card" aria-labelledby="play"><h2 id="play">观察每一次访问</h2>
+<div class="walk"><label for="cursor">观察进度 <output id="position" for="cursor"></output></label><input type="range" id="cursor" min="0" max="8" value="8"><button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button></div>
+<div aria-live="polite" aria-atomic="true"><p class="status" id="reason"></p><div class="stats"><span>累计缺页 <b id="misses"></b></span><span>累计命中 <b id="hits"></b></span></div></div>
+<ul class="slots" id="slots" aria-label="驻留页面及淘汰顺序"></ul><p class="hint" id="order"></p></section>
+<section class="card" aria-labelledby="hist"><h2 id="hist">访问记录</h2><table><caption>截至当前步。可拖动进度条回到任意一步。</caption><thead><tr><th scope="col">步</th><th scope="col">页面</th><th scope="col">结果</th><th scope="col">淘汰</th><th scope="col">驻留顺序</th></tr></thead><tbody id="rows"></tbody></table></section>
+<noscript>请开启 JavaScript 以在当前页面计算结果。默认输入 ABCDABCD、LRU、3 个页框时会缺页 8 次，4 个页框时会缺页 4 次。</noscript>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+let states = [];
+let step = 0;
+function simulate(pages, capacity, policy) {
+  const frames = [];
+  let misses = 0;
+  return Array.from(pages, page => {
+    const index = frames.indexOf(page);
+    const hit = index >= 0;
+    let evicted = '';
+    if (!hit) {
+      misses++;
+      if (frames.length === capacity) evicted = frames.shift();
+      frames.push(page);
+    } else if (policy === 'LRU') {
+      frames.splice(index, 1);
+      frames.push(page);
+    }
+    return {page, hit, evicted, frames:frames.slice(), misses};
+  });
+}
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function draw() {
+  const count = states.length;
+  const current = states[step - 1];
+  const valid = count > 0;
+  get('cursor').max = count;
+  get('cursor').value = step;
+  get('cursor').disabled = !valid;
+  get('prev').disabled = step === 0;
+  get('next').disabled = step === count;
+  get('position').textContent = step + ' / ' + count;
+  get('misses').textContent = valid ? (current?.misses ?? 0) : '—';
+  get('hits').textContent = valid ? step - (current?.misses ?? 0) : '—';
+  let reason = valid ? '初始状态：内存为空。' : '等待有效的访问顺序。';
+  if (current) {
+    const detail = current.hit ? '命中，该页已在内存中。' :
+      current.evicted ? '缺页，淘汰 ' + current.evicted + '，装入 ' + current.page + '。' : '缺页，装入空闲页框。';
+    reason = '访问 ' + current.page + ' · ' + detail;
+  }
+  get('reason').textContent = reason;
+  get('order').textContent = get('policy').value === 'LRU' ?
+    '左端是最久未访问的页，满时优先淘汰。命中会把该页移到右端。' :
+    '左端是最早装入的页，满时优先淘汰。命中后顺序保持原样。';
+  const frames = current?.frames ?? [];
+  const slots = Array.from({length:valid ? Number(get('capacity').value) : 0}, (_, i) =>
+    node('li', frames[i] ?? '空', !frames[i] ? 'empty' : frames[i] === current?.page ? 'active' : ''));
+  get('slots').replaceChildren(...slots);
+  const fragment = document.createDocumentFragment();
+  states.slice(0, step).forEach((s, i) => {
+    const row = node('tr', '', i === step - 1 ? 'now' : '');
+    const result = node('td', '');
+    result.append(node('span', s.hit ? '命中' : '缺页', 'mark ' + (s.hit ? 'hit' : 'miss')));
+    row.append(node('td', String(i+1)), node('td', s.page), result, node('td', s.evicted || '—'), node('td', s.frames.join(' '), 'pages'));
+    fragment.append(row);
+  });
+  get('rows').replaceChildren(fragment);
+}
+function recompute() {
+  const atEnd = step === states.length;
+  const raw = get('seq').value.replace(/[\s,，]+/g, '');
+  const valid = /^[a-zA-Z0-9]{1,64}$/.test(raw);
+  get('seq').setAttribute('aria-invalid', String(!valid));
+  get('err').textContent = valid ? '' : '请输入 1 至 64 个英文字母或数字，每个字符代表一次访问。';
+  states = valid ? simulate(raw.toUpperCase(), Number(get('capacity').value), get('policy').value) : [];
+  step = atEnd ? states.length : Math.min(step, states.length);
+  draw();
+}
+get('seq').addEventListener('input', recompute);
+for (const id of ['policy','capacity']) get(id).addEventListener('change', recompute);
+get('cursor').addEventListener('input', () => { step = Number(get('cursor').value); draw(); });
+get('prev').addEventListener('click', () => { if (step > 0) { step--; draw(); } });
+get('next').addEventListener('click', () => { if (step < states.length) { step++; draw(); } });
+recompute();
+</script></body></html>

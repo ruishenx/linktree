@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04-page-lab.md</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>04-page-lab.md</h1><a data-exact-source download="04-page-lab.md" href="data:application/octet-stream;base64,LS0tCnRpdGxlOiDpobXmoYblpJrkuIDkuKrvvIzkuLrku4DkuYjnu5PmnpzkuI3lkIzvvJ8KZGVzY3JpcHRpb246IOS/ruaUueiuv+mXrumhuuW6j+OAgemhteahhuaVsOWSjOmhtemdoue9ruaNouetlueVpe+8jOmHjeeul+WRveS4reS4jue8uumhteOAggpzbHVnOiBwYWdlLWxhYgpvcmRlcjogNApncm91cDog5LiT6aKY5a6e6aqMCm5hdjog6aG16Z2i572u5o2i5a6e6aqMCi0tLQrlr7nlkIzkuIDkuLLorr/pl64gYEFCQ0RBQkNEYO+8jOWFiOeUqOS4ieS4qumhteahhu+8jOWGjeeUqOWbm+S4quOAguS7juepuuWGheWtmOW8gOWni++8jOmHh+eUqOacgOi/keacgOWwkeS9v+eUqO+8iExSVe+8ieetlueVpe+8jOesrOS6jOasoeiuv+mXriBBIOS+v+iDveeci+WHuuWMuuWIq+OAguS4ieS4quS9jee9ruijheS4jeS4i+Wbm+S4quS4jeWQjOeahOmhtemdou+8jOi9ruWIsCBBIOaXtuWug+W3sue7j+iiq+aNouWHuuOAguWkmuWHuueahOesrOWbm+S4quS9jee9ruWImuWlveiuqSBBIOeVmeS6huS4i+adpeOAggoKOjo6bGFiIHBhZ2VzCgojIyDlr7nnhafkuKTnp43nrZbnlaUKCuaKiuiuv+mXrumhuuW6j+aUueaIkCBgQUJBQ0FCYO+8jOWuuemHj+mAiSAy44CC6YCQ5q2l5q+U6L6D56ys5LiJ5qyh6K6/6Zeu5LmL5ZCO55qE6am755WZ6aG65bqP77yM5om+5Ye65Lik56eN562W55Wl56ys5LiA5qyh5reY5rGw5LiN5ZCM6aG16Z2i55qE5L2N572u44CC6L+Z5piv54us56uL55qE6aG15pu/5o2i5qih5Z6L77yMW+WcsOWdgOe/u+ivkeWunumqjF0oL3NjaGVkdWxpbmctcGFnZXMvKee7p+e7reWxleekuue8uumhteadoeS7tuOAguacrOS5pueahOWPr+WQr+WKqOWGheaguOS9v+eUqOeJqeeQhuWMuuWfn+S/neaKpOOAggo=">下载原文件</a><pre>---
+title: 页框多一个，为什么结果不同？
+description: 修改访问顺序、页框数和页面置换策略，重算命中与缺页。
+slug: page-lab
+order: 4
+group: 专题实验
+nav: 页面置换实验
+---
+对同一串访问 `ABCDABCD`，先用三个页框，再用四个。从空内存开始，采用最近最少使用（LRU）策略，第二次访问 A 便能看出区别。三个位置装不下四个不同的页面，轮到 A 时它已经被换出。多出的第四个位置刚好让 A 留了下来。
+
+:::lab pages
+
+## 对照两种策略
+
+把访问顺序改成 `ABACAB`，容量选 2。逐步比较第三次访问之后的驻留顺序，找出两种策略第一次淘汰不同页面的位置。这是独立的页替换模型，[地址翻译实验](/scheduling-pages/)继续展示缺页条件。本书的可启动内核使用物理区域保护。
+</pre></html>

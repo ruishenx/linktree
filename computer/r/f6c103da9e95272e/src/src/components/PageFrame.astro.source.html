@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PageFrame.astro</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>PageFrame.astro</h1><a data-exact-source download="PageFrame.astro" href="data:application/octet-stream;base64,LS0tCmltcG9ydCB7IGJvb2tIcmVmLCBib29rUm91dGUgfSBmcm9tICcuL2Jvb2stdXJsLm1qcyc7CmltcG9ydCBCb29rVHJlZSBmcm9tICcuL0Jvb2tUcmVlLmFzdHJvJzsKY29uc3QgaG9tZT1ib29rUm91dGUoQXN0cm8udXJsLnBhdGhuYW1lKSA9PT0gJy8nOwotLS0KPGhlYWRlciBjbGFzcz0iYm9vay10b3AiPjxzbG90IG5hbWU9ImhlYWRlciIvPjwvaGVhZGVyPgo8ZGlhbG9nIGNsYXNzPSJib29rLWRyYXdlciIgaWQ9ImJvb2stZHJhd2VyIiBhcmlhLWxhYmVsPSLnq5nngrnlr7zoiKoiPgogIDxkaXYgY2xhc3M9ImRyYXdlci1oZWFkIj48YSBocmVmPXtib29rSHJlZignLycpfT7orqHnrpfmnLrmiYvlhow8L2E+PGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJib29rLWljb24iIGRhdGEtY2xvc2UtZHJhd2VyIGFyaWEtbGFiZWw9IuWFs+mXreWvvOiIqiI+w5c8L2J1dHRvbj48L2Rpdj4KICA8bmF2IGFyaWEtbGFiZWw9IuermeeCueagj+ebriIgY2xhc3M9ImRyYXdlci1uYXYiPjxhIGhyZWY9e2Jvb2tIcmVmKCcvY291cnNlLW1hcC8nKX0+5YWo5Lmm5a+86KeIPC9hPjxhIGhyZWY9e2Jvb2tIcmVmKCcvZ3JhZHVhdGUtZWNoby8nKX0+5Y+M5py65a6e6aqMPC9hPjxhIGhyZWY9e2Jvb2tIcmVmKCcvYnl0ZS1ub3RlYm9vay8nKX0+Tm90ZWJvb2s8L2E+PGEgaHJlZj17Ym9va0hyZWYoJy9yZXNvdXJjZXMvJyl9PuW7tuS8uOmYheivuzwvYT48YSBocmVmPXtib29rSHJlZignL3NvdXJjZS8nKX0+5bel56iL5rqQ56CBPC9hPjwvbmF2PgogIDxCb29rVHJlZS8+CjwvZGlhbG9nPgo8ZGl2IGNsYXNzOmxpc3Q9e1snYm9vay1sYXlvdXQnLHsgJ2Jvb2stbGFuZGluZyc6aG9tZSB9XX0+CiAgeyFob21lICYmIDxhc2lkZSBjbGFzcz0iYm9vay1sZWZ0Ij48Qm9va1RyZWUvPjwvYXNpZGU+fQogIDxzbG90Lz4KPC9kaXY+Cg==">下载原文件</a><pre>---
+import { bookHref, bookRoute } from './book-url.mjs';
+import BookTree from './BookTree.astro';
+const home=bookRoute(Astro.url.pathname) === '/';
+---
+&lt;header class=&quot;book-top&quot;&gt;&lt;slot name=&quot;header&quot;/&gt;&lt;/header&gt;
+&lt;dialog class=&quot;book-drawer&quot; id=&quot;book-drawer&quot; aria-label=&quot;站点导航&quot;&gt;
+  &lt;div class=&quot;drawer-head&quot;&gt;&lt;a href={bookHref('/')}&gt;计算机手册&lt;/a&gt;&lt;button type=&quot;button&quot; class=&quot;book-icon&quot; data-close-drawer aria-label=&quot;关闭导航&quot;&gt;×&lt;/button&gt;&lt;/div&gt;
+  &lt;nav aria-label=&quot;站点栏目&quot; class=&quot;drawer-nav&quot;&gt;&lt;a href={bookHref('/course-map/')}&gt;全书导览&lt;/a&gt;&lt;a href={bookHref('/graduate-echo/')}&gt;双机实验&lt;/a&gt;&lt;a href={bookHref('/byte-notebook/')}&gt;Notebook&lt;/a&gt;&lt;a href={bookHref('/resources/')}&gt;延伸阅读&lt;/a&gt;&lt;a href={bookHref('/source/')}&gt;工程源码&lt;/a&gt;&lt;/nav&gt;
+  &lt;BookTree/&gt;
+&lt;/dialog&gt;
+&lt;div class:list={['book-layout',{ 'book-landing':home }]}&gt;
+  {!home &amp;&amp; &lt;aside class=&quot;book-left&quot;&gt;&lt;BookTree/&gt;&lt;/aside&gt;}
+  &lt;slot/&gt;
+&lt;/div&gt;
+</pre></html>

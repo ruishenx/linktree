@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookTree.astro</title><style>:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;max-width:70rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.3rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,monospace}</style><h1>BookTree.astro</h1><a data-exact-source download="BookTree.astro" href="data:application/octet-stream;base64,LS0tCmltcG9ydCB7IGJvb2tIcmVmLCBib29rUm91dGUgfSBmcm9tICcuL2Jvb2stdXJsLm1qcyc7CmltcG9ydCBuYXYgZnJvbSAnLi4vYnVpbGQtbmF2Lmpzb24nOwpjb25zdCByb3V0ZSA9IGJvb2tSb3V0ZShBc3Ryby51cmwucGF0aG5hbWUpOwotLS0KPG5hdiBjbGFzcz0iYm9vay10cmVlIiBhcmlhLWxhYmVsPSLlhajkuabnm67lvZUiPgogIDxhIGNsYXNzPSJ0cmVlLXJvb3QiIGhyZWY9e2Jvb2tIcmVmKCcvJyl9IGFyaWEtY3VycmVudD17cm91dGU9PT0nLyc/J3BhZ2UnOnVuZGVmaW5lZH0+6K6h566X5py65omL5YaMPC9hPgogIHtuYXYuc2lkZWJhci5tYXAoZ3JvdXAgPT4gPGRldGFpbHMgb3Blbj17Z3JvdXAuaXRlbXMuc29tZShpdGVtID0+IGl0ZW0ubGluaz09PXJvdXRlKSB8fCBncm91cC5sYWJlbCA9PT0gJ+S4gOS4quWtl+iKgueahOadpeWOhid9PgogICAgPHN1bW1hcnk+e2dyb3VwLmxhYmVsfTxzcGFuIGFyaWEtaGlkZGVuPSJ0cnVlIj7igLo8L3NwYW4+PC9zdW1tYXJ5PgogICAgPHVsPntncm91cC5pdGVtcy5tYXAoaXRlbSA9PiA8bGk+PGEgaHJlZj17Ym9va0hyZWYoaXRlbS5saW5rKX0gYXJpYS1jdXJyZW50PXtpdGVtLmxpbms9PT1yb3V0ZT8ncGFnZSc6dW5kZWZpbmVkfT57aXRlbS5sYWJlbH08L2E+PC9saT4pfTwvdWw+CiAgPC9kZXRhaWxzPil9CjwvbmF2Pgo=">下载原文件</a><pre>---
+import { bookHref, bookRoute } from './book-url.mjs';
+import nav from '../build-nav.json';
+const route = bookRoute(Astro.url.pathname);
+---
+&lt;nav class=&quot;book-tree&quot; aria-label=&quot;全书目录&quot;&gt;
+  &lt;a class=&quot;tree-root&quot; href={bookHref('/')} aria-current={route==='/'?'page':undefined}&gt;计算机手册&lt;/a&gt;
+  {nav.sidebar.map(group =&gt; &lt;details open={group.items.some(item =&gt; item.link===route) || group.label === '一个字节的来历'}&gt;
+    &lt;summary&gt;{group.label}&lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/summary&gt;
+    &lt;ul&gt;{group.items.map(item =&gt; &lt;li&gt;&lt;a href={bookHref(item.link)} aria-current={item.link===route?'page':undefined}&gt;{item.label}&lt;/a&gt;&lt;/li&gt;)}&lt;/ul&gt;
+  &lt;/details&gt;)}
+&lt;/nav&gt;
+</pre></html>

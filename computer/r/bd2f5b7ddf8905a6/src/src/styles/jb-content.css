@@ -1,0 +1,90 @@
+/* A shared Jupyter Book / MyST reading surface. All colors follow the reading theme. */
+:root {
+  --jb-panel:var(--jb-surface); --jb-strong:var(--jb-title); --jb-ink:var(--jb-text);
+  --jb-faint:var(--jb-muted); --jb-code:var(--jb-surface);
+  --jb-note:#2767a5; --jb-warning:#98621e; --jb-tip:#23715e;
+  --jb-kw:#794286; --jb-string:#276446; --jb-num:#26599e; --jb-comment:#536878;
+}
+:root[data-theme="dark"] {
+  --jb-note:#78b6fb; --jb-warning:#e5ae63; --jb-tip:#59bea4;
+  --jb-kw:#d3a4fb; --jb-string:#9ed5ac; --jb-num:#95bffa; --jb-comment:#a0b3c1;
+}
+.sl-markdown-content {color:var(--jb-ink);font-size:1rem;line-height:1.82;overflow-wrap:break-word}
+.sl-markdown-content :is(h2,h3,h4) {color:var(--jb-strong);line-height:1.35;font-weight:650;letter-spacing:-.017em;scroll-margin-top:5.5rem}
+.sl-markdown-content h2:not(:first-child) {margin-block:2.25rem .75rem}
+.sl-markdown-content h3 {margin-block:1.6rem .55rem}
+.sl-markdown-content p,.sl-markdown-content li {max-width:80ch}
+.sl-markdown-content li+li {margin-block-start:.32rem}
+.sl-markdown-content :is(ul,ol):not([class]) {padding-inline-start:1.65rem}
+.sl-markdown-content p a,.sl-markdown-content li a,.sl-markdown-content td a {color:var(--jb-link);text-decoration-thickness:.07em;text-underline-offset:.18em}
+.sl-markdown-content blockquote {margin:1.35rem 0;padding:.15rem 1.05rem;border-inline-start:3px solid var(--jb-line);color:var(--jb-faint)}
+.sl-markdown-content blockquote p {margin:.3rem 0}
+.sl-markdown-content :not(pre)>code {padding:.11em .3em;background:var(--jb-code);border:1px solid var(--jb-line);border-radius:.22rem;font-family:var(--sl-font-mono);font-size:.91em}
+.sl-markdown-content table {display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.3rem 0;font-size:.94rem}
+.sl-markdown-content th,.sl-markdown-content td {padding:.48rem .85rem;border:1px solid var(--jb-line);vertical-align:top}
+.sl-markdown-content th {background:var(--jb-panel);color:var(--jb-strong);font-weight:630}
+.sl-markdown-content .jb-table-scroll {overflow:auto}
+.jb-figure,.jb-output-figure {margin:1.5rem 0;text-align:center}
+.jb-figure img,.jb-output-figure img {display:block;max-width:100%;height:auto;margin:0 auto}
+.jb-figure figcaption,.jb-output-figure figcaption {margin:.5rem auto 0;max-width:72ch;font-size:.87rem;line-height:1.55;color:var(--jb-faint)}
+.sl-markdown-content .katex-display,.jb-equation {display:block;margin:1.25rem 0;overflow:auto;text-align:center;padding:.45rem;font-size:1.2em}
+.sl-markdown-content math[display="block"],.jb-equation math {display:block;margin:.9rem auto;max-width:100%;overflow-x:auto;color:var(--jb-strong)}
+.jb-cell,.jb-code-example {margin:1.4rem 0;min-width:0}
+.jb-cell-input,.jb-cell-output {display:grid;grid-template-columns:4.35rem minmax(0,1fr);align-items:start;gap:.45rem}
+.jb-cell-output+.jb-cell-output {margin-block-start:.25rem}
+.jb-prompt {font: .8rem/1.6 var(--sl-font-mono);color:var(--jb-faint);text-align:right;padding-block:.8rem .15rem;white-space:nowrap}
+.jb-input-main,.jb-output-main,.jb-code-example {min-width:0}
+.jb-cell .jb-input-main,.jb-code-example {border:1px solid var(--jb-line);border-radius:.4rem;background:var(--jb-code);position:relative;overflow:hidden}
+.jb-cell .jb-input-main,.jb-cell .jb-output-main,.jb-cell pre,.jb-cell-output .jb-prompt,.jb-cell-output .jb-output-figure,.jb-cell-output .jb-table-scroll,.jb-code-example pre,.jb-code-example figcaption {margin-top:0}
+.jb-cell .jb-cell-output {margin-top:.2rem}
+.jb-cell pre,.jb-code-example pre {display:block;max-width:100%;background:transparent;color:var(--jb-strong);border:0;margin:0;padding:.8rem .95rem;overflow:auto;tab-size:4;font:.9rem/1.62 var(--sl-font-mono);white-space:pre}
+.jb-cell .jb-input-main pre {padding-inline-end:3.4rem}
+.jb-cell pre code,.jb-code-example pre code {font:inherit;color:inherit;border:0;padding:0;background:transparent}
+.jb-cell pre.jb-stream {padding:.65rem .95rem;line-height:1.6}
+.jb-stream samp {font:inherit}
+.jb-tty,.jb-cell .jb-stream {border-inline-start:2px solid var(--jb-line)}
+.jb-cell .jb-output-figure {padding:.55rem .25rem}
+.jb-cell .jb-toolbar {position:absolute;inset-block-start:.45rem;inset-inline-end:.4rem;margin:0}
+.jb-code-example figcaption {display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--jb-line);padding:.4rem .85rem;color:var(--jb-faint);font-size:.84rem;line-height:1.5}
+.jb-copy {border:1px solid var(--jb-line);border-radius:.25rem;padding:.22rem .48rem;background:var(--jb-panel);font:500 .8rem/1.4 var(--sl-font);color:var(--jb-faint);cursor:pointer}
+.jb-copy:hover,.jb-copy:focus-visible {color:var(--jb-link);border-color:currentColor}
+.jb-copy[hidden] {display:none}
+.jb-cell .jb-toolbar,.jb-code-example figcaption .jb-copy {margin-top:0}
+:is(.jb-cell,.jb-code-example) :is(.tok-k,.tok-kc,.tok-kd,.tok-kn,.tok-kr,.tok-kp,.tok-kt,.tok-ow) {color:var(--jb-kw)}
+:is(.jb-cell,.jb-code-example) :is(.tok-s,.tok-s1,.tok-s2,.tok-sd,.tok-sa,.tok-si,.tok-se) {color:var(--jb-string)}
+:is(.jb-cell,.jb-code-example) :is(.tok-mi,.tok-mf,.tok-mh,.tok-mo,.tok-mb,.tok-nf,.tok-nb) {color:var(--jb-num)}
+:is(.jb-cell,.jb-code-example) :is(.tok-c,.tok-c1,.tok-cm) {color:var(--jb-comment);font-style:italic}
+.jb-callout {--jb-mark:var(--jb-note);display:block;border:1px solid var(--jb-line);border-inline-start:4px solid var(--jb-mark);border-radius:.35rem;background:var(--jb-panel);margin:1.1rem 0;overflow:hidden}
+.jb-callout.jb-warning,.jb-callout.jb-caution {--jb-mark:var(--jb-warning)}
+.jb-callout.jb-tip {--jb-mark:var(--jb-tip)}
+.jb-callout-title {display:flex;align-items:center;gap:.55rem;color:var(--jb-mark);font-weight:650;background:color-mix(in srgb,var(--jb-mark) 8%,var(--jb-panel));padding:.45rem .9rem}
+.jb-callout-title span {display:inline-grid;place-items:center;width:1.1rem;height:1.1rem;border:1.5px solid currentColor;border-radius:50%;font:700 .82rem/1 var(--sl-font)}
+.jb-callout>p,.jb-callout>ul,.jb-callout>ol {margin:.6rem .95rem .75rem}
+.sl-markdown-content .footnotes {font-size:.88rem;line-height:1.65;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--jb-line)}
+.sl-markdown-content [data-footnote-ref],.sl-markdown-content [data-footnote-backref] {color:var(--jb-link)}
+.jb-uart {background:var(--jb-panel);border:1px solid var(--jb-line);border-radius:.4rem;padding:1rem}
+.jb-uart-controls {display:grid;grid-template-columns:2fr 1fr;gap:.9rem}
+.jb-uart label,.jb-uart-results span {display:block;font-size:.9rem;font-weight:610}
+.jb-uart :is(input,select) {width:100%;min-height:2.65rem;border:1px solid var(--jb-line);border-radius:.3rem;background:var(--sl-color-bg);color:var(--jb-strong);padding:.35rem .55rem;font:inherit}
+.jb-uart #uart-help {margin:.5rem 0;color:var(--jb-faint);font-size:.88rem}
+.jb-uart-results {display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem;border-top:1px solid var(--jb-line);padding-top:.65rem}
+.jb-uart-results :is(div,output,span,p) {margin-top:0}
+.jb-uart-results span {font-size:.82rem;font-weight:500;color:var(--jb-faint)}
+.jb-uart output {font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums}
+.jb-uart [data-uart-error] {grid-column:1/-1;color:var(--jb-warning);font-size:.88rem}
+.jb-uart [data-uart-error]:empty {display:none}
+@media(max-width:38rem){
+ .jb-cell-input,.jb-cell-output {grid-template-columns:minmax(0,1fr);gap:.15rem}
+ .jb-prompt {text-align:start;padding:.15rem 0}
+ .jb-cell .jb-cell-output {margin-top:.55rem}
+ .jb-uart-controls {grid-template-columns:minmax(0,1fr) minmax(6rem,.7fr)}
+ .jb-uart-results {grid-template-columns:1fr 1fr}
+ .jb-uart-results>div:first-child {grid-column:1/-1}
+}
+@media print {
+ .jb-copy,.jb-toolbar,.jb-uart-controls {display:none!important}
+ .jb-cell pre,.jb-code-example pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#111}
+ .jb-cell-input,.jb-cell-output,.jb-code-example,.jb-callout,.jb-figure,.jb-output-figure {break-inside:avoid}
+ .jb-cell .jb-input-main,.jb-code-example,.jb-callout,.jb-uart {background:white;color:#111;border-color:#aaa}
+ .jb-equation,.jb-stream,.sl-markdown-content table {overflow:visible}
+}
