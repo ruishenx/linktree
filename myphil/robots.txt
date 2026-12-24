@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://ruishenx.github.io/linktree/er/sitemap-index.xml

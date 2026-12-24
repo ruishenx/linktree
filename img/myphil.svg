@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120" role="img">
+  <title>我的哲学 · 先天八卦</title>
+  <style>
+    @keyframes turn {to{transform:rotate(360deg)}}
+    .taiji,.bagua {transform-origin:60px 60px}
+    .taiji {animation:turn 9.6s infinite linear}
+    .bagua {animation:turn 19.2s infinite linear reverse}
+    @media(prefers-reduced-motion:reduce){.taiji,.bagua{animation:none}}
+  </style>
+  <circle cx="60" cy="60" r="60" fill="white"/>
+  <g class="taiji">
+    <circle cx="60" cy="60" r="32.1" fill="#000"/>
+    <path d="M60 89 A29 29 0 0 1 60 31 A14.5 14.5 0 0 0 60 60 A14.5 14.5 0 0 1 60 89Z" fill="#fff"/>
+    <circle cx="60" cy="45.5" r="5.35" fill="#fff"/>
+    <circle cx="60" cy="74.5" r="5.35" fill="#000"/>
+  </g>
+  <g class="bagua" fill="none" stroke="black" stroke-width="4.35" stroke-linecap="butt">
+    <g transform="rotate(0 60 60)" aria-label="乾">
+      <path d="M47 7H73"/>
+      <path d="M47 14H73"/>
+      <path d="M47 21H73"/>
+    </g>
+    <g transform="rotate(45 60 60)" aria-label="巽">
+      <path d="M47 7H73"/>
+      <path d="M47 14H73"/>
+      <path d="M47 21H57 M63 21H73"/>
+    </g>
+    <g transform="rotate(90 60 60)" aria-label="坎">
+      <path d="M47 7H57 M63 7H73"/>
+      <path d="M47 14H73"/>
+      <path d="M47 21H57 M63 21H73"/>
+    </g>
+    <g transform="rotate(135 60 60)" aria-label="艮">
+      <path d="M47 7H73"/>
+      <path d="M47 14H57 M63 14H73"/>
+      <path d="M47 21H57 M63 21H73"/>
+    </g>
+    <g transform="rotate(180 60 60)" aria-label="坤">
+      <path d="M47 7H57 M63 7H73"/>
+      <path d="M47 14H57 M63 14H73"/>
+      <path d="M47 21H57 M63 21H73"/>
+    </g>
+    <g transform="rotate(225 60 60)" aria-label="震">
+      <path d="M47 7H57 M63 7H73"/>
+      <path d="M47 14H57 M63 14H73"/>
+      <path d="M47 21H73"/>
+    </g>
+    <g transform="rotate(270 60 60)" aria-label="离">
+      <path d="M47 7H73"/>
+      <path d="M47 14H57 M63 14H73"/>
+      <path d="M47 21H73"/>
+    </g>
+    <g transform="rotate(315 60 60)" aria-label="兑">
+      <path d="M47 7H57 M63 7H73"/>
+      <path d="M47 14H73"/>
+      <path d="M47 21H73"/>
+    </g>
+  </g>
+</svg>

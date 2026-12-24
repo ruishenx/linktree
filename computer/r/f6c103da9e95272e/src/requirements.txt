@@ -1,3 +1,0 @@
-# Optional: re-execute notebooks and compare their saved outputs.
-nbformat>=5.10,<6
-ipykernel>=6.29,<8

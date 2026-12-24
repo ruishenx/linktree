@@ -1,0 +1,48 @@
+/* Original homepage font stack. Balsamiq Sans covers Latin and punctuation.
+   Chinese glyphs follow the browser's cursive fallback, as in the source. */
+@font-face {
+  font-family: 'Balsamiq Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/balsamiq-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Balsamiq Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/balsamiq-sans-latin-700-normal.woff2") format("woff2");
+}
+:root { color-scheme: light; --paper:#fff; --ink:#000; --tile:#eaeaea; --button:#f1f1f1; }
+[data-theme=dark] { color-scheme:dark; --paper:#1e1e1e; --ink:#fff; --tile:#fff; --button:#333; }
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16px 'Balsamiq Sans',cursive;
+  transition:background-color .3s,color .3s;
+}
+main {width:680px;max-width:90%;margin:0 auto;padding:48px 0 max(64px,env(safe-area-inset-bottom));text-align:center}
+.display-image {display:block;margin:auto;width:96px;height:96px;object-fit:cover;border-radius:50%}
+h1 {font-size:18px;font-weight:700;margin:16px 0 0}
+p {margin:12px 0 0;font-size:16px;font-weight:500;line-height:22px;text-wrap:balance}
+nav {display:grid;gap:16px;margin-top:24px}
+nav a {
+  display:flex;justify-content:center;align-items:center;
+  position:relative;min-height:60px;border-radius:30px;
+  padding:10px 56px;text-decoration:none;background:var(--tile);color:#000;
+  font:400 16px 'Balsamiq Sans',cursive;
+  transition:transform .15s cubic-bezier(.17,.67,.29,2.71),background-color .3s;
+}
+nav img {position:absolute;left:9px;width:43px;height:43px;object-fit:cover;border-radius:50%}
+nav span {text-align:center;overflow-wrap:anywhere}
+@media(hover:hover) {nav a:hover{transform:scale(1.015)}}
+nav a:active {transform:scale(.99)}
+body .tools button, [data-theme=dark] body .tools button {
+  background:var(--button);color:var(--ink);border:0;
+  font:700 16px 'Balsamiq Sans',cursive;
+  box-shadow:0 2px 6px #0003;
+}
+@media(min-width:920px){.home .tools{position:fixed;top:16px;right:16px}}
+@media(max-width:768px){.home main{width:90%}}
+@media(max-width:440px){.home main{padding-top:62px}}

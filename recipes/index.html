@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title data-en="Everyday Recipes">日常食谱</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="../img/favicon.ico">
+  <link rel="stylesheet" href="../ui.css">
+  <script src="../ui.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="tools on-dark" data-language-only></div>
+
+<div class="wrapper">
+
+  <h2 data-en="Recipes">食谱</h2>
+
+  <div class="buttons-container">
+    <a href="#" class="button button--is-active" data-target="stapleMenu">
+      <span class="highlight"></span>
+      <span data-en="Staples">主食</span>
+    </a>
+    <a href="#" class="button" data-target="meatMenu">
+      <span class="highlight"></span>
+      <span data-en="Meat">肉食</span>
+    </a>
+    <a href="#" class="button" data-target="vegetarianMenu">
+      <span class="highlight"></span>
+      <span data-en="Vegetables">素食</span>
+    </a>
+    <a href="#" class="button" data-target="soupMenu">
+      <span class="highlight"></span>
+      <span data-en="Soups">汤羹</span>
+    </a>
+  </div>
+
+  <!-- 主食 -->
+  <div class="menu menu--is-visible" id="stapleMenu">
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Clear Broth Noodles">清汤面条</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="noodles, pressed tofu sheets, dried bean curd sticks, tomato, carrot, napa cabbage, tofu, shiitake mushrooms, enoki mushrooms, light soy sauce, sesame oil">
+        面条 千张 腐竹 番茄 胡萝卜 白菜 豆腐 香菇 金针菇 生抽 香油
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Egg Fried Rice">蛋炒饭</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="rice, eggs, carrot, light soy sauce">米饭 鸡蛋 胡萝卜 生抽</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Steamed Buns">蒸包子</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="90 min" data-zh="90 分钟">90min</span>
+      </div>
+      <p class="item__description" data-en="flour, eggs, shiitake mushrooms, carrot, napa cabbage, garlic chives, light soy sauce, sesame oil">面粉 鸡蛋 香菇 胡萝卜 白菜 韭菜 生抽 香油</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Wontons">馄饨</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="90 min" data-zh="90 分钟">90min</span>
+      </div>
+      <p class="item__description" data-en="flour, eggs, shiitake mushrooms, carrot, napa cabbage, tofu, kelp, laver, wood ear mushrooms, winter melon, light soy sauce, sesame oil">面粉 鸡蛋 香菇 胡萝卜 白菜 豆腐 海带 紫菜 木耳 冬瓜 生抽 香油</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Roujiamo">肉夹馍</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="120 min" data-zh="120 分钟">120min</span>
+      </div>
+      <p class="item__description" data-en="flour, eggs, chicken breast, leg of lamb, lamb rib meat, beef rib meat, beef chuck roll, light soy sauce, sesame oil">面粉 鸡蛋 鸡胸肉 羊后腿肉 羊肋条 牛肋条 牛上脑 生抽 香油</p>
+    </div>
+  </div>
+
+  <!-- 肉食 -->
+  <div class="menu" id="meatMenu">
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Stir-Fried Diced Chicken">炒鸡丁</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="chicken breast, shiitake mushrooms, carrot, green pepper, light soy sauce">
+        鸡胸肉 香菇 胡萝卜 青椒 生抽
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Cumin Meat Slices">孜然肉片</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="leg of lamb, lamb tenderloin, beef tenderloin, beef chuck roll, cilantro, light soy sauce, ground pepper">羊后腿肉 羊里脊 牛里脊 牛上脑 香菜 生抽 胡椒粉</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Steamed Shrimp">清蒸虾</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="shrimp, light soy sauce, vinegar">虾 生抽 食醋</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Steamed Fish">清蒸鱼</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="fish with a single backbone, chopped scallions, cilantro, light soy sauce">独刺鱼 葱花 香菜 生抽</p>
+    </div>
+  </div>
+
+  <!-- 素食 -->
+  <div class="menu" id="vegetarianMenu">
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Tomato & Eggs">番茄炒鸡蛋</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="eggs, tomato, chopped scallions, light soy sauce">
+        鸡蛋 番茄 葱花 生抽
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Stir-Fried Greens">炒青菜</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="shiitake mushrooms, leafy greens, carrot, garlic, light soy sauce">香菇 青菜 胡萝卜 蒜 生抽</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Stir-Fried Broccoli">炒西兰花</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="shiitake mushrooms, broccoli, carrot, garlic, light soy sauce">香菇 西兰花 胡萝卜 蒜 生抽</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Shredded Potato Stir-Fry">炒土豆丝</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="potato, carrot, chopped scallions, garlic, light soy sauce">土豆 胡萝卜 葱花 蒜 生抽</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Mixed Vegetable Salad">凉拌蔬菜</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="enoki mushrooms, red cabbage, cucumber, wood ear mushrooms, cilantro, vinegar">金针菇 紫甘蓝 黄瓜 木耳 香菜 食醋</p>
+    </div>
+  </div>
+
+  <!-- 汤羹 -->
+  <div class="menu" id="soupMenu">
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Tomato & Egg Soup">番茄鸡蛋汤</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="eggs, tomato, wood ear mushrooms, cilantro, starch, light soy sauce, sesame oil">
+        鸡蛋 番茄 木耳 香菜 淀粉 生抽 香油
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Seaweed Egg Drop Soup">紫菜蛋花汤</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="20 min" data-zh="20 分钟">20min</span>
+      </div>
+      <p class="item__description" data-en="eggs, enoki mushrooms, leafy greens, laver, starch, light soy sauce, sesame oil">鸡蛋 金针菇 青菜 紫菜 淀粉 生抽 香油</p>
+    </div>
+
+    <div class="item">
+      <div class="item__header">
+        <h3 class="item__title" data-en="Winter Melon & Kelp Soup">冬瓜海带汤</h3>
+        <span class="item__dots"></span>
+        <span class="item__time" data-en="30 min" data-zh="30 分钟">30min</span>
+      </div>
+      <p class="item__description" data-en="tofu, pressed tofu sheets, winter melon, kelp, corn, wood ear mushrooms, light soy sauce, sesame oil">豆腐 千张 冬瓜 海带 玉米 木耳 生抽 香油</p>
+    </div>
+  </div>
+    
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.button');
+  const menus = document.querySelectorAll('.menu');
+
+  buttons.forEach(button => {
+    button.setAttribute("aria-current",String(button.classList.contains("button--is-active")));
+    button.addEventListener('click', e => {
+      e.preventDefault();
+
+      buttons.forEach(b => b.classList.remove('button--is-active'));
+      menus.forEach(m => m.classList.remove('menu--is-visible'));
+
+      buttons.forEach(b => b.setAttribute("aria-current",String(b===button)));
+      button.classList.add('button--is-active');
+      document
+        .getElementById(button.dataset.target)
+        .classList.add('menu--is-visible');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,208 +1,35 @@
-<!DOCTYPE html>
-<html lang="en" >
+<!doctype html>
+<html lang="zh-CN" data-start-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>深 Robert</title>
-  <link rel="shortcut icon" href="img/favicon.ico"/>
-  <link rel="stylesheet" href="./linktree_style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-en="Robert">深</title>
+  <link rel="icon" href="./img/favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./ui.css">
+  <script src="./ui.js"></script>
 </head>
-<body>
-  <!-- 主题切换按钮 -->
-  <button id="theme-toggle" class="theme-toggle">🌙</button>
-
-<!-- partial:index.partial.html -->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-<title>深 Robert</title>
-<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
-
-<div class="min-h-full flex-h-center" id="background_div">
-    <input type="hidden" value="https://foras.ca" id="app-url">
-    <input type="hidden" value="null" id="is-featured">
-    <input type="hidden" value="" id="enabled_subscribers">
-
-    <div class="mt-48 page-full-wrap relative ">
-        <input type="hidden" value="creator-page" id="page-type">
-        <img class="display-image m-auto" data-src="./img/01bdd6.png"
-            alt="">
-        <h2 class="page-title page-text-color page-text-font mt-16 text-center">深 Robert</h2>
-        <div class="page-bioline text-fs-16 page-text-color page-text-font mt-12 ln-h-22 text-center">观察者 Perceiver · 记录者 Archivist · 思考者 Thinker · 落实者 Executor</div>
-
-
-    <div class="flex-both-center flex-wrap mt-16">
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Email" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="mailto:xxx@xxx.xx"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/Mail.png"
-                    style="width:30px;height:30px;">
-        </div>
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Linkedin" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="https://www.linkedin.com/"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/LinkedIn.png"
-                    style="width:30px;height:30px;">
-        </div>
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Twitter" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="https://twitter.com/"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/X.png"
-                    style="width:30px;height:30px;">
-        </div>
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Instagram" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="https://www.instagram.com//"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/Instagram.png"
-                    style="width:30px;height:30px;">
-
-        </div>
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Facebook" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="https://www.facebook.com/"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/Facebook.png"
-                    style="width:30px;height:30px;">
-
-        </div>
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Tiktok" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="https://www.tiktok.com/"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/TikTok.png"
-                    style="width:30px;height:30px;">
-
-        </div>
-
-
-
-        <div class="page-social relative">
-            <a class="social-icon-anchor" data-id="Whatsapp" data-type="social_link" target="_blank"
-                    rel="noopener nofollow" href="tel:0010000000"></a>
-            <img class="social-icon-fill" src="https://foras.ca/wp-content/uploads/2024/07/Whatsapp.png"
-                    style="width:30px;height:30px;">
-
-        </div>
-
-    </div>
-
-        <div class="mt-24">
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./rsj/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-book.gif"
-                        src="./img/icons8-book.gif" alt="RSJ">
-                    <span class=" item-title text-center">睿深日志 Ruishen Journal</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./myphil/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/myphil.png"
-                        src="./img/myphil.png" alt="myphil">
-                    <span class=" item-title text-center">我的哲学 My Philosophy</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./computer/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-math.gif"
-                        src="./img/icons8-math.gif" alt="computer">
-                    <span class=" item-title text-center">计算机手册 The Computer Brochure</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./to/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-film.gif"
-                        src="./img/icons8-film.gif" alt="Films">
-                    <span class=" item-title text-center">科技乐观主义 Technological Optimism</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./am/_build/html/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/Bank.gif"
-                        src="./img/Bank.gif" alt="R&R_AM">
-                    <span class=" item-title text-center">睿深资产管理 R&R Asset Management</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./frontierx/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/01bdd6.png"
-                        src="./img/01bdd6.png" alt="frontierx">
-                    <span class=" item-title text-center">睿深前沿探索 Ruishen FrontierX</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./_sports/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-run.gif"
-                        src="./img/icons8-run.gif" alt="Sports">
-                    <span class=" item-title text-center">体育 Sports</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./_recipes/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-chopsticks-96.png"
-                        src="./img/icons8-chopsticks-96.png" alt="Recipes">
-                    <span class=" item-title text-center">菜谱 Recipes</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./_animations/cn/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-dragon-64.png"
-                        src="./img/icons8-dragon-64.png" alt="Animations">
-                    <span class=" item-title text-center">动画 Animations</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./_animations/ae/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-usa-58.png"
-                        src="./img/icons8-usa-58.png" alt="Animations">
-                    <span class=" item-title text-center">动画 Animations</span>
-                </a>
-            </div>
-            <div class="page-item-wrap relative">
-                <div class="page-item flex-both-center absolute"></div>
-                <a target="_blank" rel="noopener nofollow" class="page-item-each py-10 flex-both-center"
-                    href="./_films/index.html" data-id="" data-type="page_item">
-                    <img class="link-each-image" data-src="./img/icons8-film.gif"
-                        src="./img/icons8-film.gif" alt="Films">
-                    <span class=" item-title text-center">影视 Films</span>
-                </a>
-            </div>
-            
-
-        </div>
-
-    </div>
-
-
-
-
-
-
-</div>
-<!-- partial -->
-  <script  src="./linktree_script.js"></script>
-
+<body class="home">
+  <div class="tools"></div>
+  <main>
+    <img class="display-image" src="./img/01bdd6.png" alt="">
+    <h1 data-en="Robert">深</h1>
+    <p data-en="Perceiver · Archivist · Thinker · Executor">观察者 · 记录者 · 思考者 · 实践者</p>
+    <nav>
+      <a id="pdg" href="./pdg/index.html" target="_blank" rel="noopener nofollow"><img src="./img/pdg.svg" alt=""><span data-en="Project Digital Genesis">数字创世计划</span></a>
+      <a id="rsj" href="./rsj/index.html" target="_blank" rel="noopener nofollow"><img src="./img/rsj.svg" alt=""><span data-en="Ruishen Journal">睿深日志</span></a>
+      <a id="myphil" href="./myphil/index.html" target="_blank" rel="noopener nofollow"><img src="./img/myphil.svg" alt=""><span data-en="My Philosophy">我的哲学</span></a>
+      <a id="llm" href="./llm/index.html" target="_blank" rel="noopener nofollow"><img src="./img/llm.svg" alt=""><span data-en="LLM Brochure">大语言模型手册</span></a>
+      <a id="to" href="./to/index.html" target="_blank" rel="noopener nofollow"><img src="./img/to.svg" alt=""><span data-en="Technological Optimism">科技乐观主义</span></a>
+      <a id="sports" href="./sports/index.html" target="_blank" rel="noopener nofollow"><img src="./img/sports.svg" alt=""><span data-en="Sports">体育</span></a>
+      <a id="recipes" href="./recipes/index.html" data-pref target="_blank" rel="noopener nofollow"><img src="./img/recipes.svg" alt=""><span data-en="Recipes">菜谱</span></a>
+      <a id="cn" href="./animations/cn/index.html" data-pref target="_blank" rel="noopener nofollow"><img src="./img/cn.svg" alt=""><span data-en="Chinese Animation">中国动画</span></a>
+      <a id="ae" href="./animations/ae/index.html" data-pref target="_blank" rel="noopener nofollow"><img src="./img/ae.svg" alt=""><span data-en="International Animation">海外动画</span></a>
+      <a id="films" href="./films/index.html" data-pref target="_blank" rel="noopener nofollow"><img src="./img/films.svg" alt=""><span data-en="Films">影视</span></a>
+    </nav>
+  </main>
+  <script src="./icon-paths.js"></script>
+  <script src="./icon-selection.js"></script>
+  <script src="./script.js"></script>
 </body>
 </html>

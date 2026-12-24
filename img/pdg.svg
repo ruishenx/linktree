@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="480" height="480" role="img" aria-labelledby="legacy-title">
+  <title id="legacy-title">数字创世计划 · 传承</title>
+  <defs>
+    <clipPath id="rim"><circle cx="627" cy="627" r="626"/></clipPath>
+    <g id="hinge">
+      <circle r="24" fill="#002b70"/>
+      <circle r="18" fill="#0066db"/>
+      <circle r="11" fill="#009fff"/>
+    </g>
+  </defs>
+  <style>
+    .machine, .digit, .thumb, .hand, .finger, .light {animation-duration:4.8s;animation-timing-function:cubic-bezier(.45,0,.4,1);animation-iteration-count:infinite;transform-box:view-box}
+    .machine{transform-origin:153px 492px;animation-name:metal-reach}
+    .digit{transform-origin:419px 473px;animation-name:joint}
+    .thumb{transform-origin:224px 515px;animation-name:thumb}
+    .hand{transform-origin:1130px 578px;animation-name:reach}
+    .finger{transform-origin:910px 574px;animation-name:extend}
+    .light{transform-origin:637px 605px;animation-name:glint}
+    @keyframes metal-reach{0%,100%{transform:translate(-30px,-10px) rotate(-1.8deg)}48%,55%{transform:translate(-5px,0) rotate(0)}}
+    @keyframes joint{0%,100%{transform:rotate(5deg)}48%,55%{transform:rotate(0)}}
+    @keyframes thumb{0%,100%{transform:rotate(4deg)}50%{transform:rotate(0)}}
+    @keyframes reach{0%,100%{transform:translate(30px,9px) rotate(-1.3deg)}48%,55%{transform:translate(5px,0) rotate(0)}}
+    @keyframes extend{0%,100%{transform:rotate(-2deg)}48%,55%{transform:rotate(0)}}
+    @keyframes glint{0%,100%{transform:scale(.74);opacity:.88}40%{transform:scale(.96);opacity:1}52%{transform:scale(1.05);opacity:1}65%{transform:scale(.92);opacity:1}}
+    @media(prefers-reduced-motion:reduce){.machine,.digit,.thumb,.hand,.finger,.light{animation:none}}
+  </style>
+  <g clip-path="url(#rim)">
+    <circle cx="627" cy="627" r="627" fill="#002d86"/>
+    <g class="machine">
+      <!-- Forearm and rotary wrist -->
+      <path fill="#001e65" d="M-70 426L107 360Q176 338 248 385L293 475L201 565L146 538Q8 605 -68 703Z"/>
+      <path fill="#12d5e9" d="M-83 433C34 342 135 360 183 386Q141 424 130 469Q22 506 -85 551Z"/>
+      <path fill="#65f6fc" d="M-83 433C28 354 106 354 183 386Q161 402 126 419L-85 501Z"/>
+      <path fill="#33eaef" d="M-80 580L115 499L138 528Q33 564 -80 690Z"/>
+      <path fill="#08bbdb" d="M-80 596L123 510L138 528Q10 584 -80 690Z"/>
+      <path fill="#45ecfb" d="M98 363Q165 340 274 388L221 402Q163 362 98 363Z"/>
+      <path fill="#0076e8" d="M184 391Q148 418 137 474Q105 509 181 544L222 475L219 396Z"/>
+      <circle cx="157" cy="494" r="32" fill="#007ef3"/>
+      <circle cx="157" cy="494" r="19" fill="#001c61"/>
+      <circle cx="157" cy="494" r="13" fill="#129bff"/>
+      <!-- Far three fingers -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M349 486L381 554L363 634L305 702" stroke="#002263" stroke-width="47"/>
+        <path d="M349 486L381 553M379 571L365 628M357 650L305 702" stroke="#008ab5" stroke-width="37"/>
+        <path d="M355 654L305 702" stroke="#14d5e9" stroke-width="34"/>
+        <path d="M378 486L416 558L441 621L428 716" stroke="#002263" stroke-width="52"/>
+        <path d="M381 496L411 547M419 570L440 617M440 636L428 716" stroke="#00abc6" stroke-width="41"/>
+        <path d="M403 486L470 545L509 612L502 687" stroke="#002263" stroke-width="54"/>
+      </g>
+      <use href="#hinge" transform="translate(381 555) scale(.7)"/>
+      <use href="#hinge" transform="translate(441 623) scale(.75)"/>
+      <path fill="#04b4c8" d="M376 509L415 489L481 531L455 563Q438 582 415 558Z"/>
+      <path fill="#22deeb" d="M451 561L489 539L532 612L487 618Z"/>
+      <path fill="#00b3d2" d="M451 561L465 553L504 615L487 618Z"/>
+      <path fill="#12daee" d="M488 626Q510 633 531 619L522 687C517 719 482 712 481 678Z"/>
+      <path fill="#48f3ff" d="M514 630L531 619L522 687Q520 701 508 703Q502 690 507 661Z"/>
+      <use href="#hinge" transform="translate(470 548) scale(.82)"/>
+      <use href="#hinge" transform="translate(510 617) scale(.79)"/>
+      <!-- Back of hand -->
+      <path fill="#08d0e2" d="M185 460Q215 359 304 398C373 426 428 414 450 451L410 503Q374 518 335 535Q292 484 214 493Z"/>
+      <path fill="#3eecf4" d="M185 460Q215 359 304 398C373 426 428 414 450 451L403 455Q374 482 323 494Q278 478 217 489Z"/>
+      <path fill="#71f8fc" d="M237 418C303 430 351 459 405 437Q434 434 447 451C397 439 414 477 358 481L323 494C272 468 243 470 237 418Z"/>
+      <path fill="#002466" d="M391 445Q432 433 442 459L402 498Q393 475 407 456Z"/>
+      <!-- Thumb, crossing the curled fingers -->
+      <g class="thumb">
+        <path fill="#0ed5e4" d="M188 548Q177 477 253 488Q304 492 326 555L289 606Q237 596 188 548Z"/>
+        <path fill="#64f6ff" d="M217 491Q291 478 326 555L300 584Q246 555 217 491Z"/>
+        <path fill="#15def1" d="M295 592L323 564Q364 594 399 609L376 660Q349 661 292 606Z"/>
+        <path fill="#62f7ff" d="M312 584L323 564Q365 594 399 609L385 637Q356 625 312 584Z"/>
+        <use href="#hinge" transform="translate(301 579) scale(1.08)"/>
+        <use href="#hinge" transform="translate(395 639) scale(.93)"/>
+        <path fill="#0ad4eb" d="M393 625Q409 616 423 633Q454 673 430 684Q416 693 375 656Q377 641 393 625Z"/>
+        <path fill="#56f6ff" d="M391 627Q414 612 435 655Q443 671 433 681Q414 650 386 636Z"/>
+      </g>
+      <!-- Articulated reaching index -->
+      <g class="digit">
+        <path fill="#06cee6" d="M417 449Q472 472 521 483L514 533L425 519Q404 516 406 494Z"/>
+        <path fill="#67faff" d="M421 450L521 483L516 505Q459 494 416 473Z"/>
+        <path fill="#15deef" d="M529 492Q546 496 579 553L558 581Q506 551 510 525Z"/>
+        <path fill="#61f7ff" d="M533 494Q551 502 584 555L570 568L529 524Z"/>
+        <use href="#hinge" transform="translate(418 476) scale(1.06)"/>
+        <use href="#hinge" transform="translate(521 509) scale(.95)"/>
+        <use href="#hinge" transform="translate(571 571) scale(.78)"/>
+        <path fill="#11d8ef" d="M555 584Q562 563 586 563L608 602Q616 617 600 622Q571 624 555 584Z"/>
+        <path fill="#64faff" d="M564 573Q571 563 586 563L608 602Q615 615 604 620Q580 614 564 573Z"/>
+      </g>
+    </g>
+    <g class="hand">
+      <!-- Pinky, ring finger, middle finger -->
+      <path fill="#ca6f3e" d="M965 696L1008 698Q999 748 970 773Q980 825 950 844Q930 853 927 827L920 787Q918 768 928 754Z"/>
+      <path fill="#ffa667" d="M963 705Q996 732 945 765Q969 777 957 797Q967 823 946 844Q929 845 927 827L920 787Q918 768 928 754Z"/>
+      <path fill="#df7e48" d="M908 676L960 703Q949 734 907 761Q910 790 893 805Q902 847 878 861Q852 873 852 845L850 787Q849 752 870 722Z"/>
+      <path fill="#ffaf75" d="M908 676L933 698Q921 744 891 749Q900 780 875 794Q891 808 879 844Q874 857 859 852L855 806Q845 776 870 722Z"/>
+      <path fill="#da7846" d="M837 688L871 708Q859 765 836 794Q853 843 828 860Q805 874 799 848L791 791Q788 776 800 751Z"/>
+      <path fill="#ffbb83" d="M837 695L845 726Q836 768 810 782Q826 794 821 815Q825 849 807 856Q801 856 799 844L791 791Q788 776 800 751Z"/>
+      <!-- Forearm and hand plane -->
+      <path fill="#ffb47d" d="M1321 454Q1229 453 1144 487Q1119 496 1070 493C978 483 963 535 890 537L852 608Q885 673 918 687Q985 749 1033 711Q1083 695 1120 657Q1159 620 1321 674Z"/>
+      <path fill="#d87944" d="M886 630L927 680L979 719Q1012 736 1036 710Q1076 700 1120 657Q1159 620 1321 674L1321 567C1215 630 1160 520 1094 617Q1058 669 1011 665L961 631Z"/>
+      <path fill="#f29861" d="M914 615L963 647Q987 655 1011 642L1002 669Q1064 671 1097 614C1154 529 1213 636 1321 567L1321 515C1204 589 1162 482 1105 574Q1054 648 1013 631L980 591Z"/>
+      <path fill="#ffc591" d="M853 552Q897 538 914 534C958 528 992 478 1070 493C1150 503 1177 451 1321 454V479C1186 489 1175 536 1073 517Q1036 511 984 538Q943 554 937 582L870 584Z"/>
+      <path fill="#ffae73" d="M930 687Q968 667 1013 704Q983 736 930 687Z"/>
+      <!-- Nearly horizontal human index -->
+      <g class="finger">
+        <path fill="#ffb883" d="M948 531C903 529 863 547 830 548Q804 551 779 549C751 547 736 566 701 573L677 581C653 588 654 606 674 615Q696 626 728 614Q758 616 789 605L856 614L912 637L957 580Z"/>
+        <path fill="#ffc997" d="M937 534Q891 534 853 545C822 554 811 550 781 549C752 547 728 569 704 572C674 579 653 588 661 604Q682 590 713 589L752 571Q772 561 803 565C857 569 866 550 923 551Z"/>
+        <path fill="#e78a50" d="M659 599C669 621 719 620 728 602Q758 606 777 585Q776 597 781 608Q750 616 728 614C695 628 658 616 659 599Z"/>
+        <path fill="#ed935c" d="M770 573Q801 598 852 577Q836 592 861 618L846 613Q828 598 778 605Q785 590 770 573Z"/>
+        <path fill="#ffd6aa" d="M668 591Q688 582 704 584Q714 587 715 595Q697 607 672 604Q663 601 668 591Z"/>
+      </g>
+      <!-- Thenar crease and thumb, in front of the other fingers -->
+      <path fill="#e98c52" d="M849 591Q867 607 889 615L882 596L918 620L895 571Q939 580 975 552C952 570 946 608 916 639L882 649Q852 628 849 591Z"/>
+      <path fill="#ffba87" d="M1012 565C983 583 955 614 927 630C901 647 876 650 856 661L812 689Q792 701 804 722C821 747 852 740 879 728C903 715 909 696 939 685Q960 675 991 665Q1036 643 1012 565Z"/>
+      <path fill="#e68952" d="M803 715C816 739 856 727 877 710Q900 685 920 682C960 657 982 654 1011 623Q1019 648 991 665L939 685C909 696 903 715 879 728C852 740 819 749 804 722Z"/>
+      <path fill="#ffc994" d="M853 663Q867 658 878 667Q881 683 895 687Q880 708 850 716L811 722Q793 707 812 689Z"/>
+      <path fill="#f79d69" d="M811 695C826 683 844 671 855 683Q872 706 828 722Q811 727 804 709Q801 702 811 695Z"/>
+      <path fill="#ffe1be" d="M809 696Q835 677 848 687Q864 703 827 718Q810 721 806 708Q803 701 809 696Z"/>
+    </g>
+    <g class="light">
+      <path fill="#ffb51a" d="M637 561C640 591 645 601 670 605C645 609 640 618 637 649C634 618 629 609 604 605C629 601 634 591 637 561Z"/>
+      <path fill="#ffe991" d="M637 583Q639 603 652 605Q639 607 637 627Q635 607 622 605Q635 603 637 583Z"/>
+    </g>
+  </g>
+</svg>
