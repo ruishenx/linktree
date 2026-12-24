@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;position:relative;isolation:isolate;font-family:system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#banner,.carousel{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+.grabbing{cursor:grabbing!important}
+.jump{transition:none!important}
+.btn-group{position:absolute;z-index:100;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2vw,24px);color:var(--controls,#182030)}
+.btn-group button{border-radius:100%;width:clamp(44px,6.6vh,60px);aspect-ratio:1;display:grid;place-items:center;border:1px solid currentColor;background:#ffffffdc;color:#171d26;cursor:pointer;transition:transform .25s,background-color .25s,color .25s;touch-action:manipulation}
+.btn-group svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.next svg{transform:rotate(180deg)}
+output{font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn-group button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.btn-group button:enabled:hover{transform:scale(1.08);background:#191f31;color:white}}
+@media(max-height:500px){.btn-group{bottom:max(1.5%,env(safe-area-inset-bottom))}.btn-group button{width:40px}}
