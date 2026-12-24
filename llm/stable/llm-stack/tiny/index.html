@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/"><head><meta charset="utf-8"><link rel="alternate" hreflang="zh-CN" href="/stable/llm-stack/tiny/"><link rel="alternate" hreflang="en" href="/en/stable/llm-stack/tiny/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从选择模型、理解语言模型到验收计算机系统的交互式手册。"><link rel="icon" href="/brand/favicon.svg"><title>从随机数到会续写的 1,536 个参数 — 大语言模型{手册}</title><link rel="stylesheet" href="/stack/stack.css"><link rel="stylesheet" href="/stack/tiny.css"><script defer src="/stack/examples/minigpt.js"></script><script defer src="/stack/tiny.js"></script><script defer src="/stack/book.js"></script><script>
+      try {
+        const mode = localStorage.getItem('book-theme');
+        document.documentElement.classList.toggle(
+          'dark',
+          mode === 'dark' || (!mode && matchMedia('(prefers-color-scheme: dark)').matches),
+        );
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/Shell.Wukn55Me.css"></head><body class="reading"><a class="skip" href="#main">跳转到正文</a><header class="top"><nav class="top-inner" aria-label="主导航"><div class="brand-slot"><button class="menu-btn" data-menu aria-controls="sidebar" aria-label="打开目录" aria-expanded="false"><svg class="ic ic-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button><a class="brand" href="/" aria-label="大语言模型{手册} 首页"><img class="light-logo" src="/brand/logo.svg" alt="大语言模型{手册}"><img class="dark-logo" src="/brand/logo-dark.svg" alt="大语言模型{手册}"></a></div><div class="top-links"><a href="/stable/workflow/">LLM 能力工作流</a><a href="/stable/llm-stack/">LLM 技术栈</a><a href="/stable/computer-stack/">计算机技术栈</a></div><button class="search-btn" aria-label="搜索" aria-haspopup="dialog"><svg class="ic ic-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"></path></svg><span>搜索</span><kbd class="ctrl">CTRL</kbd><kbd>K</kbd></button><a class="language-link" data-headings="{&quot;在本页运行完整模型&quot;:&quot;run-the-complete-model-on-this-page&quot;,&quot;一次训练究竟动了什么&quot;:&quot;what-changes-in-one-training-step&quot;,&quot;从吃的向量读到鱼&quot;:&quot;from-the-eat-vector-to-fish&quot;,&quot;为什么损失总有一点降不下去&quot;:&quot;why-loss-never-quite-reaches-zero&quot;,&quot;与经典实现对照&quot;:&quot;compare-classic-implementations&quot;}" href="/en/stable/llm-stack/tiny/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.4"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.4"></ellipse><path d="M3 9h18M3 15h18"></path></svg>EN</a><button class="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="ic ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"></path></svg><svg class="ic ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z"></path></svg></button></nav></header><div class="shade" hidden></div><div class="frame book-grid"><aside class="sidebar" id="sidebar" aria-label="文章目录"><nav class="tree" aria-label="目录"><div class="drawer-head"><a href="/">大语言模型<span class="curly">{</span>手册<span class="curly">}</span></a><button data-menu aria-label="关闭目录"><svg class="ic ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div><div class="mobile-links"><a href="/stable/workflow/">LLM 能力工作流</a><a href="/stable/llm-stack/">LLM 技术栈</a><a href="/stable/computer-stack/">计算机技术栈</a></div><a class="book-title" href="/stable/llm-stack/">LLM 技术栈</a><ul><li><div class="branch"><a href="/stable/llm-stack/world/">00　人与世界</a></div></li><li><div class="branch"><a href="/stable/llm-stack/data/">01　语料与目标</a><button class="arrow" data-toggle aria-label="展开或折叠 01　语料与目标" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/bigram/">从计数开始</a></div></li><li><div class="branch"><a href="/stable/llm-stack/corpus/">语料清理与泄漏</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/token/">02　分词与编码</a><button class="arrow" data-toggle aria-label="展开或折叠 02　分词与编码" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/bpe/">手推 BPE</a></div></li><li><div class="branch"><a href="/stable/llm-stack/math/">向量与矩阵</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/embedding/">03　嵌入与位置</a><button class="arrow" data-toggle aria-label="展开或折叠 03　嵌入与位置" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/position/">位置与 RoPE</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/attention/">04　注意力</a><button class="arrow" data-toggle aria-label="展开或折叠 04　注意力" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/cache/">KV 缓存</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/block/">05　Transformer 层</a><button class="arrow" data-toggle aria-label="展开或折叠 05　Transformer 层" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/moe/">混合专家 MoE</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/train/">06　训练与损失</a><button class="arrow" data-toggle aria-label="展开或折叠 06　训练与损失" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/gradient/">梯度反传与 Adam</a></div></li><li><div class="branch"><a href="/stable/llm-stack/scale/">规模、预算与并行</a></div></li></ul></div></li><li><div class="branch ancestor"><a href="/stable/llm-stack/generation/">07　生成与采样</a><button class="arrow" data-toggle aria-label="展开或折叠 07　生成与采样" aria-expanded="true"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children"><ul><li><div class="branch exact"><a href="/stable/llm-stack/tiny/" aria-current="page">从零训练小 GPT</a></div></li><li><div class="branch"><a href="/stable/llm-stack/serve/">量化与推理部署</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/align/">08　后训练与偏好</a><button class="arrow" data-toggle aria-label="展开或折叠 08　后训练与偏好" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/tune/">微调与 LoRA</a></div></li><li><div class="branch"><a href="/stable/llm-stack/reason/">推理与验证</a></div></li><li><div class="branch"><a href="/stable/llm-stack/evaluate/">识别幻觉</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/multi/">09　多模态</a><button class="arrow" data-toggle aria-label="展开或折叠 09　多模态" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/vision/">视觉与图块</a></div></li><li><div class="branch"><a href="/stable/llm-stack/audio/">听觉与采样</a></div></li><li><div class="branch"><a href="/stable/llm-stack/body/">触觉、本体觉与运动</a></div></li><li><div class="branch"><a href="/stable/llm-stack/chem/">嗅觉与味觉</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/tools/">10　工具调用</a><button class="arrow" data-toggle aria-label="展开或折叠 10　工具调用" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/retrieval/">检索增强生成</a></div></li><li><div class="branch"><a href="/stable/llm-stack/mcp/">MCP 与工具接入</a></div></li><li><div class="branch"><a href="/stable/llm-stack/boundary/">画图时谁在工作</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/agent/">11　智能体循环</a><button class="arrow" data-toggle aria-label="展开或折叠 11　智能体循环" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/memory/">记忆与上下文</a></div></li><li><div class="branch"><a href="/stable/llm-stack/guard/">权限与验收</a></div></li><li><div class="branch"><a href="/stable/llm-stack/policy/">实作　训练动作策略</a></div></li></ul></div></li><li><div class="branch"><a href="/stable/llm-stack/skydive/">12　Skydive</a><button class="arrow" data-toggle aria-label="展开或折叠 12　Skydive" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="/stable/llm-stack/compare/">三家公开实现</a></div></li><li><div class="branch"><a href="/stable/llm-stack/claims/">拆解新闻与术语</a></div></li></ul></div></li></ul></nav></aside><main id="main" class="reader tower"><div class="toolbar"><nav class="crumbs" aria-label="面包屑"><a href="/stable/llm-stack/" title="LLM 技术栈" aria-label="LLM 技术栈"><svg class="ic ic-home" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 10v11h5v-7h4v7h5V10l-7-6Z"></path></svg></a><svg class="ic ic-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg><span>从零训练小 GPT</span></nav><div class="actions"><button data-copy-url aria-label="复制链接" title="复制页面链接"><svg class="ic ic-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"></path></svg></button><button data-print aria-label="打印或保存为 PDF" title="打印或保存为 PDF"><svg class="ic ic-print" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 15h12v7H6zM18 12h1"></path></svg></button><a href="/sources/llm-stack/tiny.md" download="tiny.md" title="下载 llm-stack/tiny.md" aria-label="下载原文件"><svg class="ic ic-download" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"></path></svg></a></div></div><article><header class="article-head"><h1>从随机数到会续写的 1,536 个参数</h1></header><details class="small-outline"><summary>本页目录</summary><a href="#%E5%9C%A8%E6%9C%AC%E9%A1%B5%E8%BF%90%E8%A1%8C%E5%AE%8C%E6%95%B4%E6%A8%A1%E5%9E%8B">在本页运行完整模型</a><a href="#%E4%B8%80%E6%AC%A1%E8%AE%AD%E7%BB%83%E7%A9%B6%E7%AB%9F%E5%8A%A8%E4%BA%86%E4%BB%80%E4%B9%88">一次训练究竟动了什么</a><a href="#%E4%BB%8E%E5%90%83%E7%9A%84%E5%90%91%E9%87%8F%E8%AF%BB%E5%88%B0%E9%B1%BC">从「吃」的向量读到「鱼」</a><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%9F%E5%A4%B1%E6%80%BB%E6%9C%89%E4%B8%80%E7%82%B9%E9%99%8D%E4%B8%8D%E4%B8%8B%E5%8E%BB">为什么损失总有一点降不下去</a><a href="#%E4%B8%8E%E7%BB%8F%E5%85%B8%E5%AE%9E%E7%8E%B0%E5%AF%B9%E7%85%A7">与经典实现对照</a></details><nav class="st-stage" aria-label="主线进度"><a href="/stable/llm-stack/#generation">← 回路线图</a><span>分支 · 07/12</span><a href="/stable/llm-stack/generation/">回到　一个个生成词元 →</a></nav><div data-stack-demo="tiny"></div><div class="prose"><p><strong>先做三个实验。</strong> 这四句是人为规定的配对，实验考察模型能否利用前文和训练材料。</p>
+<ol>
+<li>点「训练到 80 步」。句子里都有「爱吃」，切换猫和兔，观察为什么预测会从鱼变成草。再点两次「续写一字」，看它怎样把刚输出的字读回去。</li>
+<li>勾选「遮住动物」。四句都猜肉，连概率也完全一样。模型已经没有能区分这四种输入的信息。</li>
+<li>勾选「交换鱼和肉并重置」，重新训练。现在猫配肉，狗配鱼。初始参数、字符编号和训练步骤都没变，只有训练标签变了。</li>
+</ol>
+<p><strong>四题全对只证明训练集上的拟合。</strong> 这个实验没有检验它理解动物、食物或者营养。它也不认识词表外的「象」。要检验迁移能力，需要另留没训练过的组合，并提前规定评分方法。</p>
+<h2 id="在本页运行完整模型">在本页运行完整模型<a class="anchor" aria-label="Link to this section" href="#%E5%9C%A8%E6%9C%AC%E9%A1%B5%E8%BF%90%E8%A1%8C%E5%AE%8C%E6%95%B4%E6%A8%A1%E5%9E%8B">¶</a></h2><p>展开后直接运行。第一次只改 <code>80</code> 为 <code>20</code>，看模型是否已经分对四种食物，再看损失还会不会继续降低。网页上的图与下面的代码共用一份实现，代码单元独立运行，不改动上方模型。</p>
+<details class="st-cell" id="run"><summary>运行代码　<span>minigpt.js</span></summary><div class="st-codebar"><button type="button" data-eval>▶ 运行</button><button type="button" data-undo>还原</button><a href="/stack/examples/minigpt.js" download="minigpt.js">下载源码</a><small>本页可改 · JavaScript</small></div><textarea aria-label="minigpt 可编辑代码" spellcheck="false" wrap="off" rows="19">// MiniGPT · 单层、单头、字符级。无依赖。运行 node minigpt.js 即可训练。
+// 试验：只交换前两句中「鱼」「肉」的位置，再运行。不要改动句长。
+(() =&gt; {
+  &#39;use strict&#39;;
+  const corpus = [&#39;小猫爱吃鱼。&#39;, &#39;小狗爱吃肉。&#39;, &#39;小兔爱吃草。&#39;, &#39;小鸡爱吃米。&#39;];
+  const start = &#39;▸&#39;;
+  // 固定词表顺序，交换训练标签时仍使用相同的编号和初始权重。
+  const vocab = [start, ...&#39;小猫爱吃&#39;, ...&#39;鱼。狗肉兔草鸡米&#39;];
+  const T = 6, D = 12, H = 24, C = vocab.length;
+
+  // 一维数组表示向量，二维数组逐行存放。W 的每一行生成一个输出分量。
+  const rows = (n, fn) =&gt; Array.from({ length: n }, (_, i) =&gt; fn(i));
+  const zeros = n =&gt; Array(n).fill(0);
+  const dot = (x, y) =&gt; x.reduce((s, v, i) =&gt; s + v * y[i], 0);
+  const add = (x, y) =&gt; x.map((v, i) =&gt; v + y[i]);
+  function accumulate(dst, src, a = 1) {
+    for (let i = 0; i &lt; dst.length; i++) dst[i] += a * src[i];
+  }
+  function softmax(logits) {
+    const peak = Math.max(...logits);
+    const exps = logits.map(v =&gt; Math.exp(v - peak));
+    const sum = exps.reduce((s, v) =&gt; s + v, 0);
+    return exps.map(v =&gt; v / sum);
+  }
+  function rms(x) {
+    const scale = 1 / Math.sqrt(dot(x, x) / x.length + 1e-5);
+    return x.map(v =&gt; v * scale);
+  }
+  function rmsBack(x, dy) {
+    const scale = 1 / Math.sqrt(dot(x, x) / x.length + 1e-5);
+    const y = rms(x), correction = dot(dy, y) / x.length;
+    return dy.map((v, i) =&gt; scale * (v - y[i] * correction));
+  }
+  function encode(text) {
+    return [...text].map(ch =&gt; {
+      const id = vocab.indexOf(ch);
+      if (id &lt; 0) throw new Error(&#39;词表外字符：&#39; + ch);
+      return id;
+    });
+  }
+
+  function create(seed = 42, texts = corpus) {
+    // 可复现的伪随机初始化。学习率与网络宽度可以在此修改。
+    const lr = 0.025;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) &gt;&gt;&gt; 0;
+      return seed / 4294967296;
+    }
+    const shapes = {
+      token: [C, D], pos: [T, D], Q: [D, D], K: [D, D],
+      V: [D, D], O: [D, D], up: [H, D], down: [D, H], head: [C, D]
+    };
+    const keys = Object.keys(shapes);
+    function bank(init) {
+      const out = {};
+      for (const k of keys) {
+        const [n, m] = shapes[k];
+        out[k] = rows(n, () =&gt; rows(m, () =&gt; init(m)));
+      }
+      return out;
+    }
+    const W = bank(m =&gt; (2 * random() - 1) / Math.sqrt(m));
+    const G = bank(() =&gt; 0), M = bank(() =&gt; 0), V2 = bank(() =&gt; 0);
+    const count = Object.values(shapes).reduce((n, [r, c]) =&gt; n + r * c, 0);
+    let steps = 0;
+    function linear(k, x) { return W[k].map(row =&gt; dot(row, x)); }
+    function linearBack(k, x, dy) {
+      const dx = zeros(x.length);
+      for (let i = 0; i &lt; dy.length; i++) {
+        accumulate(G[k][i], x, dy[i]);   // dW += dy · xᵀ
+        accumulate(dx, W[k][i], dy[i]);  // dx  = Wᵀ · dy
+      }
+      return dx;
+    }
+
+    // 1. 一次并行预测每个位置的下一个字。hide 只供推理时的遮挡实验。
+    function forward(ids, hide = -1) {
+      if (!ids.length || ids.length &gt; T) throw new Error(&#39;输入需为 1 到 6 个符号&#39;);
+      if (hide === 0) throw new Error(&#39;第一个位置至少需要看见一个键&#39;);
+      const X = ids.map((id, i) =&gt; add(W.token[id], W.pos[i]));
+      const N = X.map(rms);
+      const Q = N.map(n =&gt; linear(&#39;Q&#39;, n));
+      const K = N.map(n =&gt; linear(&#39;K&#39;, n));
+      const V = N.map(n =&gt; linear(&#39;V&#39;, n));
+      const seq = ids.map((_, t) =&gt; {
+        // j &gt; t 的键根本不进数组。屏蔽发生在 softmax 之前。
+        const scores = rows(t + 1, j =&gt;
+          j === hide ? -Infinity : dot(Q[t], K[j]) / Math.sqrt(D));
+        const A = softmax(scores);
+        const mix = zeros(D);
+        for (let j = 0; j &lt;= t; j++) accumulate(mix, V[j], A[j]);
+        const R = add(X[t], linear(&#39;O&#39;, mix));  // 第一次残差
+        const S = rms(R);
+        const F = linear(&#39;up&#39;, S).map(v =&gt; Math.max(0, v));
+        const Y = add(R, linear(&#39;down&#39;, F));    // 第二次残差
+        const Z = rms(Y);
+        const p = softmax(linear(&#39;head&#39;, Z));
+        return { A, mix, R, S, F, Y, Z, p };
+      });
+      return { ids, X, N, Q, K, V, seq };
+    }
+
+    // 2. 按逆序求导。先合并所有查询对同一个 K、V 的梯度，再传回输入。
+    function backward(cache, targets, weight) {
+      const { ids, X, N, Q, K, V, seq } = cache;
+      const blank = () =&gt; rows(ids.length, () =&gt; zeros(D));
+      const dQ = blank(), dK = blank(), dV = blank(), dX = blank();
+      seq.forEach(({ A, mix, R, S, F, Y, Z, p }, t) =&gt; {
+        const dLogits = p.map((v, i) =&gt; weight * (v - Number(i === targets[t])));
+        const dY = rmsBack(Y, linearBack(&#39;head&#39;, Z, dLogits));
+        const dF = linearBack(&#39;down&#39;, F, dY);
+        const dS = linearBack(&#39;up&#39;, S, dF.map((v, i) =&gt; F[i] &gt; 0 ? v : 0));
+        const dR = add(dY, rmsBack(R, dS));
+        accumulate(dX[t], dR);                 // R = X + O · mix
+        const dMix = linearBack(&#39;O&#39;, mix, dR);
+        const dA = A.map((_, j) =&gt; dot(dMix, V[j]));
+        const mean = dot(A, dA);
+        for (let j = 0; j &lt;= t; j++) {
+          const dDot = A[j] * (dA[j] - mean) / Math.sqrt(D);
+          accumulate(dV[j], dMix, A[j]);
+          accumulate(dQ[t], K[j], dDot);
+          accumulate(dK[j], Q[t], dDot);
+        }
+      });
+      ids.forEach((id, i) =&gt; {
+        const dN = linearBack(&#39;Q&#39;, N[i], dQ[i]);
+        accumulate(dN, linearBack(&#39;K&#39;, N[i], dK[i]));
+        accumulate(dN, linearBack(&#39;V&#39;, N[i], dV[i]));
+        accumulate(dX[i], rmsBack(X[i], dN));
+        accumulate(G.token[id], dX[i]);        // 同字跨位置、跨样本累加
+        accumulate(G.pos[i], dX[i]);
+      });
+    }
+
+    // 3. 四句为一批，输入右边的字是目标。每个目标的权重为 1/24。
+    const batch = texts.map(text =&gt; {
+      const y = encode(text);
+      if (y.length !== T) throw new Error(&#39;每个训练样本须含六个字符&#39;);
+      return { x: encode(start + text).slice(0, -1), y };
+    });
+    function loss(grad = false) {
+      if (grad) for (const k of keys) for (const row of G[k]) row.fill(0);
+      const weight = 1 / (batch.length * T);
+      let value = 0;
+      for (const { x, y } of batch) {
+        const cache = forward(x);
+        cache.seq.forEach((r, t) =&gt; { value -= weight * Math.log(r.p[y[t]]); });
+        if (grad) backward(cache, y, weight);
+      }
+      return value;
+    }
+
+    // 4. Adam。更新完成后再调用 loss() 可读取新权重的损失。
+    function step() {
+      const previous = loss(true);
+      steps++;
+      const a = 0.9, b = 0.999, c1 = 1 - a ** steps, c2 = 1 - b ** steps;
+      for (const k of keys) {
+        W[k].forEach((row, i) =&gt; {
+          for (let j = 0; j &lt; row.length; j++) {
+            const g = G[k][i][j];
+            const m = M[k][i][j] = a * M[k][i][j] + (1 - a) * g;
+            const v = V2[k][i][j] = b * V2[k][i][j] + (1 - b) * g * g;
+            row[j] -= lr * (m / c1) / (Math.sqrt(v / c2) + 1e-8);
+          }
+        });
+      }
+      return previous;
+    }
+
+    // 5. 只取最后一行分布，选概率最大的字，拼回前缀。
+    function predict(prefix, hide = -1) {
+      const { seq } = forward(encode(start + prefix), hide);
+      const { p, A } = seq.at(-1);
+      return { p, A, next: vocab[p.indexOf(Math.max(...p))], seq };
+    }
+    function generate(prefix, hide = -1) {
+      let text = prefix;
+      while ([...text].length &lt; T &amp;&amp; !text.endsWith(&#39;。&#39;)) {
+        const { next } = predict(text, hide);
+        if (next === start) break;
+        text += next;
+      }
+      return text;
+    }
+    return { W, G, count, forward, loss, step, predict, generate, get steps() { return steps; } };
+  }
+
+  globalThis.MiniGPT = { create, vocab, corpus, encode, start, T, D, H, C };
+  // 页面图表与独立代码单元使用同一份模型。只在 Node 或 Worker 中运行下方示例。
+  if (typeof document === &#39;undefined&#39;) {
+    const net = create(42);
+    console.log(&#39;可训练参数&#39;, net.count, &#39;初始损失&#39;, net.loss().toFixed(5));
+    for (let t = 1; t &lt;= 80; t++) {
+      net.step();
+      if ([1, 10, 20, 40, 80].includes(t)) console.log(&#39;步数&#39;, t, &#39;损失&#39;, net.loss().toFixed(5));
+    }
+    for (const animal of [&#39;猫&#39;, &#39;狗&#39;, &#39;兔&#39;, &#39;鸡&#39;]) {
+      const prefix = &#39;小&#39; + animal + &#39;爱吃&#39;;
+      console.log(net.generate(prefix), &#39;遮住动物后&#39;, net.predict(prefix, 2).next);
+    }
+  }
+})();
+</textarea><pre aria-live="polite" data-log>改动参数后点运行，或按 Ctrl + Enter。</pre></details>
+<h2 id="一次训练究竟动了什么">一次训练究竟动了什么<a class="anchor" aria-label="Link to this section" href="#%E4%B8%80%E6%AC%A1%E8%AE%AD%E7%BB%83%E7%A9%B6%E7%AB%9F%E5%8A%A8%E4%BA%86%E4%BB%80%E4%B9%88">¶</a></h2><p>以「小猫爱吃鱼。」为例。每个字符占一个位置，<code>▸</code> 表示一句话的开始。把整句错开一格，变成六道题。</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>位置 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>喂入的符号</td>
+<td>▸</td>
+<td>小</td>
+<td>猫</td>
+<td>爱</td>
+<td>吃</td>
+<td>鱼</td>
+</tr>
+<tr>
+<td>要猜的下一个符号</td>
+<td>小</td>
+<td>猫</td>
+<td>爱</td>
+<td>吃</td>
+<td>鱼</td>
+<td>。</td>
+</tr>
+</tbody>
+</table></div><p>在位置 4，「吃」只能从前五个位置读取信息。训练时「鱼」虽然也在内存里，<code>rows(t + 1, ...)</code> 只枚举 0 到 4，读不到位置 5。生成时则连位置 5 的输入都得靠上一步预测得到。</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>在源码中找</th>
+<th>传进什么</th>
+<th>传出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>encode</code>、<code>batch</code></td>
+<td>四句原文</td>
+<td>四对输入与目标编号</td>
+</tr>
+<tr>
+<td><code>forward</code></td>
+<td>一句的输入编号</td>
+<td>每个位置各 13 个候选字的概率，以及反传要用的中间量</td>
+</tr>
+<tr>
+<td><code>loss(true)</code></td>
+<td>四句共 24 次预测</td>
+<td>平均交叉熵，同时调用 <code>backward</code> 累加梯度到 <code>G</code></td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>参数 <code>W</code> 和新算的梯度</td>
+<td>用 Adam 更新一遍参数，返回更新<strong>前</strong>的损失</td>
+</tr>
+<tr>
+<td><code>predict</code>、<code>generate</code></td>
+<td>手头已有的前缀</td>
+<td>末行概率、最可能的字，以及逐字续写的结果</td>
+</tr>
+</tbody>
+</table></div><p>更新后重新调用 <code>loss()</code>，才是图上的新点。点击「走 1 步」后，种子 42 的默认语料从 2.52811 降到 2.00427。下面的数据均可在本页复算。</p>
+<h2 id="从吃的向量读到鱼">从「吃」的向量读到「鱼」<a class="anchor" aria-label="Link to this section" href="#%E4%BB%8E%E5%90%83%E7%9A%84%E5%90%91%E9%87%8F%E8%AF%BB%E5%88%B0%E9%B1%BC">¶</a></h2><p>训练 80 步后输入「小猫爱吃」。<code>forward</code> 先把字符向量与位置向量相加。对每个位置做均方根归一化，再用三个矩阵分别得到查询、键、值。只看位置 4 的查询和前五个键，逐个点乘并除以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>12</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{12}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">12</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span>。</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>来源</th>
+<th style="text-align:right">▸</th>
+<th style="text-align:right">小</th>
+<th style="text-align:right">猫</th>
+<th style="text-align:right">爱</th>
+<th style="text-align:right">吃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缩放后的点积</td>
+<td style="text-align:right">0.241</td>
+<td style="text-align:right">0.018</td>
+<td style="text-align:right">0.716</td>
+<td style="text-align:right">−1.088</td>
+<td style="text-align:right">−0.828</td>
+</tr>
+<tr>
+<td>归一化权重</td>
+<td style="text-align:right">24.9%</td>
+<td style="text-align:right">19.9%</td>
+<td style="text-align:right">40.0%</td>
+<td style="text-align:right">6.6%</td>
+<td style="text-align:right">8.6%</td>
+</tr>
+</tbody>
+</table></div><p>「猫」贡献的是它的<strong>值向量乘 0.400</strong>。加上另外四项，再经过输出投影、两次残差和前馈网络，最后才得到 13 个候选字的分数。此时「鱼」的概率约 98.95%。<strong>40.0% 与 98.95% 分别回答从哪里读和要写什么。</strong></p>
+<details class="callout note"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg>参数为什么恰好是 1,536 个</summary><div class="callout-body"><p>本例使用列向量。矩阵 <code>W</code> 的一行与输入点乘，产生一个输出分量。</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>部件</th>
+<th>形状</th>
+<th style="text-align:right">参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符向量</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">13\times12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">13</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></td>
+<td style="text-align:right">156</td>
+</tr>
+<tr>
+<td>位置向量</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">6\times12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></td>
+<td style="text-align:right">72</td>
+</tr>
+<tr>
+<td>查询、键、值、注意力输出</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>12</mn><mo>×</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\times12\times12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></td>
+<td style="text-align:right">576</td>
+</tr>
+<tr>
+<td>前馈层升维与降维</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mo>×</mo><mn>12</mn><mo>+</mo><mn>12</mn><mo>×</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">24\times12+12\times24</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span></td>
+<td style="text-align:right">576</td>
+</tr>
+<tr>
+<td>独立输出头</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">13\times12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">13</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></td>
+<td style="text-align:right">156</td>
+</tr>
+</tbody>
+</table></div><p>这里没有偏置、可学习的归一化增益或权重共享。<code>G</code> 储存梯度，<code>M</code> 和 <code>V2</code> 记录优化状态，都没有计入模型参数。推理无需保存它们。</p>
+<p>在长度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>、宽度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>、词表大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>、前馈宽度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> 下，这一层的注意力配对计算用时为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>T</mi><mn>2</mn></msup><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T^2D)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mclose">)</span></span></span></span>，各投影和前馈层合计 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mi>T</mi><mi>D</mi><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(TD^2+TDH)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mclose">)</span></span></span></span>，输出头为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mi>D</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(TDC)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span></span></span></span>。每次生成都重算前缀，方便看清数据流。大模型通常会复用已经算好的键和值。</p>
+</div></details><details class="callout note"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg>遮挡为什么让四次预测完全相同</summary><div class="callout-body"><p><code>hide=2</code> 把动物所在列的注意力分数改为负无穷，softmax 后这一列权重为零。剩下的四个输入一样。位置 4 的查询、残差和可见的键值也一样。归一化和前馈层都按单个位置独立运算，所以四个输出必然相同。</p>
+<p>这个结论依赖模型只有一层，且比较的都是以「吃」结尾的同长前缀。多层模型可能在更早的一层把动物的信息传给「爱」或「吃」。仅遮住最后一层的一个键无法排除其他路径。观察注意力图可以提出猜想，验证猜想还要做干预。</p>
+</div></details><h2 id="为什么损失总有一点降不下去">为什么损失总有一点降不下去<a class="anchor" aria-label="Link to this section" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%9F%E5%A4%B1%E6%80%BB%E6%9C%89%E4%B8%80%E7%82%B9%E9%99%8D%E4%B8%8D%E4%B8%8B%E5%8E%BB">¶</a></h2><p>在位置 1，四个输入都是「▸小」，答案却分别是猫、狗、兔、鸡。若模型给猫 100% 的概率，其余三句就会受到极大惩罚。对这四个等频目标，平均对数损失最低时各占 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/4</span></span></span></span>。其余五个位置有唯一目标，理论上损失可逼近零。</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>≥</mo><mfrac><mrow><mn>4</mn><mi>ln</mi><mo>⁡</mo><mn>4</mn></mrow><mrow><mn>4</mn><mo>×</mo><mn>6</mn></mrow></mfrac><mo>≈</mo><mn>0.23105.</mn></mrow><annotation encoding="application/x-tex">L \ge \frac{4\ln 4}{4\times6}\approx 0.23105.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.23105.</span></span></span></span></span></p>
+<p>80 步的实测值为 0.23654。即使四个食物都已猜对，只要还可以提高正确字的概率，平均损失仍有下降空间。<a href="/stable/llm-stack/train/">再看交叉熵</a></p>
+<details class="callout note"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4 4 4-4 4"/></svg>如何排查反向传播写错了哪一行</summary><div class="callout-body"><p>对每个权重 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span>，保持其他值不变，算两次损失。对照手写的梯度。</p>
+<p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>h</mi><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">g_{\rm num}=\frac{L(w+h)-L(w-h)}{2h},\qquad h=10^{-6}.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">num</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">h</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></p>
+<p>用种子 42 的初始参数检查时，<code>W.head[5][0]</code> 约为 0.079329，对应梯度约为 0.011403。工程内运行 <code>node check/tiny.mjs</code> 会检查全部 1,536 个参数，允许最大绝对误差 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-7}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">7</span></span></span></span></span></span></span></span></span></span></span></span>。默认样例实测最大误差约 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.7\times10^{-10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8.7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">10</span></span></span></span></span></span></span></span></span></span></span></span>。若换种子后误差变大，先检查是否跨过了 ReLU 在零点的折角。</p>
+<p>还可以把同一句截短，只对照截断点处的概率。只要前缀相同，删除其后的输入不应改变这一行。此测试能拦截许多失效的因果掩码，单看损失很难发现它们。<a href="/stable/llm-stack/gradient/">反传与 Adam</a></p>
+</div></details><h2 id="与经典实现对照">与经典实现对照<a class="anchor" aria-label="Link to this section" href="#%E4%B8%8E%E7%BB%8F%E5%85%B8%E5%AE%9E%E7%8E%B0%E5%AF%B9%E7%85%A7">¶</a></h2><ul>
+<li><a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noreferrer" class="external">原始 Transformer 论文第 3.2 与 3.3 节</a> 介绍缩放点积注意力与逐位置前馈层。本例只保留因果自注意力路径。</li>
+<li><a href="https://github.com/openai/gpt-2/blob/master/src/model.py" target="_blank" rel="noreferrer" class="external">OpenAI GPT-2 的 model.py</a> 可对照 <code>attention_mask</code>、<code>attn</code>、<code>mlp</code> 和 <code>block</code>。本例改用<a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noreferrer" class="external">无可学习增益的 RMSNorm 简化式</a>、ReLU 和独立输出头。</li>
+<li><a href="https://karpathy.github.io/2026/02/12/microgpt/" target="_blank" rel="noreferrer" class="external">Karpathy 的 microgpt</a> 用 Python 标量自动微分展示训练全流程。<a href="https://github.com/karpathy/nanoGPT/blob/master/model.py" target="_blank" rel="noreferrer" class="external">nanoGPT</a> 展示张量批处理。本页使用独立编写的 JavaScript 数组与显式反传。</li>
+<li><a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noreferrer" class="external">Jain 与 Wallace 的实验</a> 讨论用注意力权重解释决策的局限。</li>
+</ul>
+<p><a href="/stable/llm-stack/generation/">回到生成策略</a> · <a href="/stable/llm-stack/align/">接下来，让模型听懂指令</a></p>
+</div><nav class="st-next" aria-label="接着读"><a href="/stable/llm-stack/serve/">量化与推理 ↗</a><a href="/stable/llm-stack/generation/">回主线 · 一个个生成词元 →</a></nav></article><nav class="pager" aria-label="相邻章节"><a class="prev" href="/stable/llm-stack/generation/" aria-label="上一篇 07　从一排分数到一整段话"><svg class="ic ic-left" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H3m7-7-7 7 7 7"></path></svg><span><small>LLM 技术栈</small>07　从一排分数到一整段话</span></a><a class="next" href="/stable/llm-stack/serve/" aria-label="下一篇 量化、本地部署与推理速度"><span><small>LLM 技术栈</small>量化、本地部署与推理速度</span><svg class="ic ic-right" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h17m-7-7 7 7-7 7"></path></svg></a></nav></main><nav class="outline" aria-label="本页目录"><strong><svg class="ic ic-list" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12"></path></svg>本页目录</strong><a href="#%E5%9C%A8%E6%9C%AC%E9%A1%B5%E8%BF%90%E8%A1%8C%E5%AE%8C%E6%95%B4%E6%A8%A1%E5%9E%8B">在本页运行完整模型</a><a href="#%E4%B8%80%E6%AC%A1%E8%AE%AD%E7%BB%83%E7%A9%B6%E7%AB%9F%E5%8A%A8%E4%BA%86%E4%BB%80%E4%B9%88">一次训练究竟动了什么</a><a href="#%E4%BB%8E%E5%90%83%E7%9A%84%E5%90%91%E9%87%8F%E8%AF%BB%E5%88%B0%E9%B1%BC">从「吃」的向量读到「鱼」</a><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%9F%E5%A4%B1%E6%80%BB%E6%9C%89%E4%B8%80%E7%82%B9%E9%99%8D%E4%B8%8D%E4%B8%8B%E5%8E%BB">为什么损失总有一点降不下去</a><a href="#%E4%B8%8E%E7%BB%8F%E5%85%B8%E5%AE%9E%E7%8E%B0%E5%AF%B9%E7%85%A7">与经典实现对照</a></nav></div><footer class="foot"><div><div class="signature"><a href="/">大语言模型<span class="curly">{</span>手册<span class="curly">}</span></a><small>从任务到交付</small><small class="copyright">Ruishen © 2026</small></div><div><strong><a href="/stable/workflow/">LLM 能力工作流</a></strong><a href="/stable/workflow/part4/">按任务选模型</a><a href="/stable/workflow/part5/ch10/">六种基本工作流</a><a href="/stable/workflow/tools/lab-failure/">故障恢复演练</a></div><div><strong><a href="/stable/llm-stack/">LLM 技术栈</a></strong><a href="/stable/llm-stack/token/">分词与编码</a><a href="/stable/llm-stack/train/">训练与损失</a><a href="/stable/llm-stack/agent/">智能体循环</a></div><div><strong><a href="/stable/computer-stack/">计算机技术栈</a></strong><a href="/stable/computer-stack/logic/">从开关到加法器</a><a href="/stable/computer-stack/kernel/">系统调用</a><a href="/stable/computer-stack/#brief">给 Agent 派活</a></div></div></footer><dialog id="search" aria-label="搜索手册"><div class="search-field"><svg class="ic ic-search" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"></path></svg><input type="search" placeholder="搜索专题与章节" aria-label="搜索文章" autocomplete="off" spellcheck="false"></div><div class="results" aria-live="polite"></div></dialog><button class="backtop" hidden aria-label="回到顶部"><svg class="ic ic-top" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v16"></path></svg></button><div class="toast" role="status" hidden></div><script type="module" src="/_astro/Shell.astro_astro_type_script_index_0_lang.D2d-RcqD.js"></script></body></html>

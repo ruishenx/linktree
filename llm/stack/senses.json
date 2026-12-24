@@ -1,0 +1,574 @@
+[
+  {
+    "id": "language",
+    "label": "语言",
+    "page": "world",
+    "score": 100,
+    "device": "文本接口 + 语言模型",
+    "tasks": [
+      {
+        "name": "接收短文",
+        "rating": 2,
+        "limit": "只考已传入的可读文字。",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "改写通知",
+        "rating": 2,
+        "limit": "保留时间和否定词，逐句核对。",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "提取字段",
+        "rating": 2,
+        "limit": "输出格式合法也可能填错值。",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "按例分类",
+        "rating": 2,
+        "limit": "固定标签，歧义另判。",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "追问并修订",
+        "rating": 2,
+        "limit": "保留上文，检查修订是否遗漏约束。",
+        "url": "https://openai.com/index/hello-gpt-4o/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reason": "以数字文本为基准。文字能直接复制、检索和切分，连续文本本身就提供下一词元的训练目标。FineWeb 初版含约 15 万亿个词元。",
+      "sources": [
+        [
+          "FineWeb",
+          "https://arxiv.org/abs/2406.17557"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "vision",
+    "label": "视觉",
+    "page": "vision",
+    "score": 95,
+    "device": "相机或文件 + 视觉编码器",
+    "tasks": [
+      {
+        "name": "接收照片",
+        "rating": 2,
+        "limit": "要求照明充足、图像完整。",
+        "url": "https://ai.google.dev/gemini-api/docs/image-understanding"
+      },
+      {
+        "name": "辨认常见物",
+        "rating": 2,
+        "limit": "标签受训练分布影响。",
+        "url": "https://ai.google.dev/gemini-api/docs/image-understanding"
+      },
+      {
+        "name": "读清晰截图",
+        "rating": 2,
+        "limit": "缩放后的小字可能看不清。",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "name": "定位斜放的控件",
+        "rating": 1,
+        "limit": "返回坐标有误差，须核对缩放与边界。",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "name": "密集物体精确计数",
+        "rating": 1,
+        "limit": "重复、遮挡会混淆，须分块复核。",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "reason": "相机普及，图像容易解码。LAION-5B 曾索引约 58.5 亿个图文对，但网页说明不一定标出物体位置、遮挡和变化原因。",
+      "sources": [
+        [
+          "LAION-5B",
+          "https://laion.ai/blog/laion-5b/"
+        ],
+        [
+          "Open Images",
+          "https://storage.googleapis.com/openimages/web/factsfigures_v7.html"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "audio",
+    "label": "听觉",
+    "page": "audio",
+    "score": 90,
+    "device": "麦克风或录音 + 音频模型",
+    "tasks": [
+      {
+        "name": "接收录音",
+        "rating": 2,
+        "limit": "录音必须包含目标声源。",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "转写清晰语音",
+        "rating": 2,
+        "limit": "生词和同音词要回听。",
+        "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+      },
+      {
+        "name": "辨认常见环境声",
+        "rating": 1,
+        "limit": "熟悉声类，避免由声音猜事件原因。",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "多人发言分段",
+        "rating": 1,
+        "limit": "重叠发言会干扰分离。",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "定位每个词的时刻",
+        "rating": 1,
+        "limit": "取决于工具与版本，时间边界近似。",
+        "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "reason": "麦克风与录音格式通用。AudioSet 收录约 208 万段有人工标签的十秒音频。多人重叠、远处声源和精确时间边界仍难标注。只看录音，不计音乐生成。",
+      "sources": [
+        [
+          "AudioSet",
+          "https://research.google.com/audioset/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "touch",
+    "label": "触觉",
+    "page": "body",
+    "score": 40,
+    "device": "触觉阵列或力传感器",
+    "tasks": [
+      {
+        "name": "检测接触",
+        "rating": 2,
+        "limit": "测得接触需区分静载和外力。",
+        "url": "https://assets.robotiq.com/website-assets/support_documents/document/FT_Sensor_Instruction_Manual_PDF_20190315.pdf#page=71"
+      },
+      {
+        "name": "描述接触形变",
+        "rating": 1,
+        "limit": "视传感器材质和光路而变。",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "估计受力分布",
+        "rating": 1,
+        "limit": "需校准且有量程限制。",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "识别滑移",
+        "rating": 1,
+        "limit": "依赖连续信号和接触条件。",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "任意全身多点触感迁移",
+        "rating": 0,
+        "limit": "指端传感实验不足以支持该结论。",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reason": "触觉需要专用阵列。Sparsh 使用超过 46 万帧触觉图像，连续帧可能来自同一次接触。换胶面、光路或传感器后往往需要重新校准。",
+      "sources": [
+        [
+          "Sparsh",
+          "https://sparsh-ssl.github.io/"
+        ],
+        [
+          "TacVerse",
+          "https://arxiv.org/abs/2606.25877"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "proprio",
+    "label": "本体觉",
+    "page": "body",
+    "score": 55,
+    "device": "关节编码器 + 运动学模型",
+    "tasks": [
+      {
+        "name": "读关节位置",
+        "rating": 2,
+        "limit": "先对准零点、方向与单位。",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+      },
+      {
+        "name": "算已知机械臂末端位置",
+        "rating": 2,
+        "limit": "要求连杆几何和坐标变换已知。",
+        "url": "https://github.com/ros/robot_state_publisher"
+      },
+      {
+        "name": "受力时估算关节负荷",
+        "rating": 1,
+        "limit": "设备可能不提供力矩字段。",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+      },
+      {
+        "name": "脚被绊住后调整",
+        "rating": 1,
+        "limit": "指定四足平台上的策略。",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "更换任意肢体后免标定适应",
+        "rating": 0,
+        "limit": "换了几何模型，旧参数失效。",
+        "url": "https://github.com/ros/robot_state_publisher"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "reason": "编码器记录关节状态。ROS 可统一字段和单位，机械臂的自由度与几何结构仍需对齐。DROID 在 564 个场景采集了约 7.6 万条示范。",
+      "sources": [
+        [
+          "ROS JointState",
+          "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+        ],
+        [
+          "DROID",
+          "https://droid-dataset.github.io/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "balance",
+    "label": "平衡觉",
+    "page": "body",
+    "score": 70,
+    "device": "惯性测量单元 + 状态估计器",
+    "tasks": [
+      {
+        "name": "测量转动",
+        "rating": 2,
+        "limit": "要校准零偏并检查时间戳。",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+      },
+      {
+        "name": "静止时估计倾斜",
+        "rating": 2,
+        "limit": "假设线加速度可忽略，不能据此求航向。",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+      },
+      {
+        "name": "受扰动后稳住",
+        "rating": 1,
+        "limit": "只计特定平台与策略。",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "通过松散地面",
+        "rating": 1,
+        "limit": "已有演示，地形范围有限。",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "任意载荷下从未见跌倒恢复",
+        "rating": 0,
+        "limit": "场地演示不保证任意载荷和姿态。",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "reason": "手机和手表普遍能记录加速度及角速度。单位可以统一，方向、佩戴位置与漂移仍需校正。活动标签通常没有直接标明何时失衡、如何恢复。",
+      "sources": [
+        [
+          "UCI HHAR",
+          "https://archive.ics.uci.edu/dataset/344/heterogeneity%2Bactivity%2Brecognition"
+        ],
+        [
+          "ROS IMU",
+          "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "intero",
+    "label": "内感受",
+    "page": "body",
+    "score": 55,
+    "device": "生理信号设备 + 估计程序",
+    "tasks": [
+      {
+        "name": "记录心率变化",
+        "rating": 2,
+        "limit": "光学信号受佩戴与运动影响。",
+        "url": "https://support.apple.com/en-us/120277"
+      },
+      {
+        "name": "估计睡眠呼吸频率",
+        "rating": 2,
+        "limit": "只计指定设备与状态。",
+        "url": "https://www.apple.com/ca/newsroom/2021/06/watchos-8-brings-new-access-connectivity-and-mindfulness-features-to-apple-watch/"
+      },
+      {
+        "name": "仅凭心率区分饥渴与紧张",
+        "rating": 0,
+        "limit": "代理指标无法唯一确定成因。",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      },
+      {
+        "name": "跨个体还原内脏感觉",
+        "rating": 0,
+        "limit": "测量值不能直接代表主观体验。",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      },
+      {
+        "name": "重现整套人体内稳态调节",
+        "rating": 0,
+        "limit": "几项测量与系统性调节仍相距甚远。",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "reason": "这里沿用生理信号设备的定义。心率与心电已有大规模记录，部分数据访问受限。心电波形无法直接给出口渴或饥饿的主观强度。",
+      "sources": [
+        [
+          "SensorLM",
+          "https://research.google/blog/sensorlm-learning-the-language-of-wearable-sensors/"
+        ],
+        [
+          "PTB-XL",
+          "https://physionet.org/content/ptb-xl/1.0.3/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "smell",
+    "label": "嗅觉",
+    "page": "chem",
+    "score": 25,
+    "device": "气体传感阵列 + 分类器",
+    "tasks": [
+      {
+        "name": "采集气体响应",
+        "rating": 1,
+        "limit": "实验装置需控制条件。",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "区分已知气体",
+        "rating": 1,
+        "limit": "已知气体类别有限。",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "按浓度变化比较响应",
+        "rating": 1,
+        "limit": "受传感器漂移影响。",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "任意混合气味分解",
+        "rating": 0,
+        "limit": "单分子预测无法保证混合效果。",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/"
+      },
+      {
+        "name": "跨设备长期免校准识别",
+        "rating": 0,
+        "limit": "长期漂移是独立的测试问题。",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "reason": "只计气体传感阵列实测。SmellNet 记录了 50 种基础物质与 43 种受控混合物。阵列响应会漂移，日常复杂混合气味覆盖有限。分子式和文字描述不计入。",
+      "sources": [
+        [
+          "SmellNet",
+          "https://github.com/MIT-MI/SmellNet"
+        ],
+        [
+          "UCI Gas Sensor Drift",
+          "https://archive.ics.uci.edu/dataset/270/gas%2Bsensor%2Barray%2Bdrift%2Bdataset"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "taste",
+    "label": "味觉",
+    "page": "chem",
+    "score": 20,
+    "device": "液体传感器 + 分类器",
+    "tasks": [
+      {
+        "name": "采集液体响应",
+        "rating": 1,
+        "limit": "判读样本需接触专用器件。",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "区分示例饮料",
+        "rating": 1,
+        "limit": "只计已测试的饮料类型。",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "比较样本稀释程度",
+        "rating": 1,
+        "limit": "已知配方与条件更易比较。",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "预测任意新菜的整体风味",
+        "rating": 0,
+        "limit": "风味还包含嗅觉、口感和温度。",
+        "url": "https://openstax.org/books/psychology-2e/pages/5-summary"
+      },
+      {
+        "name": "跨人群复现个体喜好",
+        "rating": 0,
+        "limit": "实验测了液体，未测每个人的偏好。",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "只计液体传感器实测。MicroBeTa 在三天内记录了 7 小时饮料信号。电极、温度和清洗流程影响读数，食谱也不能提供同一杯饮料的实测值。",
+      "sources": [
+        [
+          "MicroBeTa",
+          "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.771480/full"
+        ],
+        [
+          "Zenodo",
+          "https://zenodo.org/records/5457501"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "action",
+    "label": "运动",
+    "page": "body",
+    "score": 60,
+    "device": "动作策略 + 控制器 + 执行器",
+    "tasks": [
+      {
+        "name": "执行单关节指令",
+        "rating": 2,
+        "limit": "前提是平台支持该指令。",
+        "url": "https://www.unitree.com/opensource/"
+      },
+      {
+        "name": "按设定速度移动",
+        "rating": 2,
+        "limit": "只计约束范围内的基本控制。",
+        "url": "https://www.unitree.com/opensource/"
+      },
+      {
+        "name": "根据视觉抓取指定物体",
+        "rating": 1,
+        "limit": "需匹配训练任务与硬件。",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      },
+      {
+        "name": "物体移位后调整",
+        "rating": 1,
+        "limit": "特定机器人已有演示。",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      },
+      {
+        "name": "任意新身体即插即用",
+        "rating": 0,
+        "limit": "跨平台迁移仍需适配验证。",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "reason": "运动是输出项。只计配有观察、动作与后续状态的真实轨迹。Open X-Embodiment 汇集超过 100 万条轨迹、22 种机器人。动作含义随机构变化，失败与恢复记录也不均衡。",
+      "sources": [
+        [
+          "Open X-Embodiment",
+          "https://robotics-transformer-x.github.io/"
+        ],
+        [
+          "DROID",
+          "https://droid-dataset.github.io/droid/the-droid-dataset.html"
+        ]
+      ]
+    }
+  }
+]

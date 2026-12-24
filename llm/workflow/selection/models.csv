@@ -1,0 +1,39 @@
+﻿vendor,model,total,active,context,architecture,date,url,notes
+OpenAI,gpt-oss-20b,21,3.6,128K,MoE,2025-08-05,https://openai.com/index/introducing-gpt-oss/,每个 token 从 32 个专家中选 4 个。名称 20b 是规格名。
+OpenAI,gpt-oss-120b,117,5.1,128K,MoE,2025-08-05,https://openai.com/index/introducing-gpt-oss/,每个 token 从 128 个专家中选 4 个。两档都要实际测量常驻内存。
+Google DeepMind,Gemma 4 26B A4B,25.2,3.8,256K,MoE,2026-04-02,https://huggingface.co/google/gemma-4-26B-A4B-it,按模型卡的参数表。26B 与 A4B 为规格名，图像编码器单列。
+Google DeepMind,Gemma 4 31B,30.7,,256K,稠密,2026-04-02,https://huggingface.co/google/gemma-4-26B-A4B-it,图文输入。按模型卡的稠密模型表。
+Meta,Muse Spark Open,816,42,1M,MoE,2026-10-15,https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B,文字、图像、视频和音频输入。注意与 Muse Spark 服务版区分。
+Meta,Llama 4 Scout,109,17,10M,MoE,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct,16 个专家。相同激活量下仍要检验长输入定位准确率。
+Meta,Llama 4 Maverick,400,17,1M,MoE,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct,128 个专家。与 Scout 激活量相同，全部权重容量相差明显。
+Mistral AI,Mistral Large 4,1050,52,1M,MoE,2026-10-29,https://docs.mistral.ai/models/mistral-large-4-0,正式版。视觉编码器参数另列为 1.6B。
+Mistral AI,Mistral Large 3,675,41,256K,MoE,2025-12-02,https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12,历史对照。Mistral 官方服务于 2026-10-31 标为弃用。
+NVIDIA,Nemotron 3.5 Super VL,120,12,1M,Mamba-2 + MoE + 注意力,2026-10-15,https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16,1M 是支持上限，需核对部署配置。
+阿里通义,Qwen3.8-27B,27,,"262,144",稠密,2026-08-14,https://huggingface.co/Qwen/Qwen3.8-27B,原生窗口。模型卡另列扩展至 1M 的配置。语言模型参数，不含单列的视觉模块。
+阿里通义,Qwen3.8-2.4T-A95B,2400,95,"262,144",MoE,2026-08-12,https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B,开放权重原生窗口。Qwen3.8-Max 服务另含视觉和工具配置，不能直接套用。
+阿里通义,Qwen3.6-27B,27,,"262,144",稠密,2026-04-22,https://huggingface.co/Qwen/Qwen3.6-27B,原生窗口。可与同系列 35B-A3B 做相同仓库修复对照。
+阿里通义,Qwen3.6-35B-A3B,35,3,"262,144",MoE,2026-04-16,https://huggingface.co/Qwen/Qwen3.6-35B-A3B,原生窗口。3B 为激活量，不能按 3B 预算全部权重。
+阿里通义,Qwen3.5-9B,9,,"262,144",稠密,2026-03-02,https://huggingface.co/Qwen/Qwen3.5-9B,按语言模型参数。原生窗口与显存可实际容纳的窗口分开核验。
+阿里通义,Qwen3.5-397B-A17B,397,17,"262,144",MoE,2026-02-16,https://huggingface.co/Qwen/Qwen3.5-397B-A17B,按语言模型参数和原生窗口。与 Plus 云服务的默认窗口不同。
+阿里通义,Qwen3-235B-A22B-Instruct-2507,235,22,"262,144",MoE,2025-07-21,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,非思考版。不要与 Thinking-2507 混用。
+阿里通义,Qwen3-8B,8.2,,"32,768",稠密,2025-04-29,https://huggingface.co/Qwen/Qwen3-8B,原生窗口。量化后还要为 KV 缓存和工作区留余量。
+阿里通义,Qwen3-32B,32.8,,"32,768",稠密,2025-04-29,https://huggingface.co/Qwen/Qwen3-32B,原生窗口。权重未计入缓存。
+月之暗面,Kimi K3.2 Flash,,,1M,多模态,2026-12-22,https://www.kimi.com/en/blog/kimi-k3-2-flash,发布时仅产品内上线，API 和权重列为后续开放。先确认实际权限。
+月之暗面,Kimi K3.1 Pro,2800,104,"1,048,576",MoE,2026-10-24,https://huggingface.co/moonshotai/Kimi-K3.1-Pro,基于 K3 后训练。总量和激活量不变，也要重新验收。
+月之暗面,Kimi K3,2800,104,"1,048,576",MoE,2026-07-16,https://huggingface.co/moonshotai/Kimi-K3,支持图像、视频和文本输入，每 token 选择 16 个路由专家。
+月之暗面,Kimi K2.6,1000,32,256K,MoE,2026-04-20,https://huggingface.co/moonshotai/Kimi-K2.6,每 token 选择 8 个路由专家。
+月之暗面,Kimi K2.5,1000,32,256K,MoE,2026-01-27,https://huggingface.co/moonshotai/Kimi-K2.5,原生多模态。思考模式和即时模式应拆成两个候选。
+智谱,GLM-5.3-Flash,320,18,1M,MoE,2026-08-26,https://docs.z.ai/guides/vlm/glm-5.3-flash,原生多模态。稀疏注意力与线性注意力结合。
+智谱,GLM-5.3,744,40,1M,MoE,2026-08-18,https://github.com/zai-org/GLM-5/blob/main/README.md,文本输入，推理深度可调。上下文见智谱服务文档。
+智谱,GLM-5.2,744,40,1M,MoE,2026-06-16,https://github.com/zai-org/GLM-5/blob/main/README.md,1M 为智谱服务标称窗口。长任务需测试状态漂移。
+智谱,GLM-5.1,744,40,200K,MoE,2026-04-07,https://github.com/zai-org/GLM-5/blob/main/README.md,200K 为智谱服务标称窗口。
+智谱,GLM-5,744,40,200K,MoE,2026-02-12,https://docs.z.ai/guides/llm/glm-5,按模型厂商标称参数，训练与评测配置需分开。
+MiniMax,MiniMax M4,2740,66,1M,MoE,2026-12-04,https://www.minimax.io/blog/m4,原生多模态。按模型发布页报告的 2.74T。
+MiniMax,MiniMax M2.5,230,,"196,608",MoE,2026-02-12,https://huggingface.co/MiniMaxAI/MiniMax-M2.5,总量取团队答复的约数。窗口取配置文件的位置上限。该版本激活数未确认。
+MiniMax,MiniMax M2,230,10,"196,608",MoE,2025-10-27,https://huggingface.co/MiniMaxAI/MiniMax-M2,按模型卡。窗口取配置文件的位置上限。
+DeepSeek,DeepSeek-V4.1-Flash-1214,,,1M,V4.1 Flash 系列,2026-12-14,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214,12 月 14 日起 deepseek-flash 指向此快照。参数口径不从旧版外推。
+DeepSeek,DeepSeek-V4.1-Flash-1017,,,1M,V4.1 Flash 系列,2026-10-17,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017,历史快照，不将新版接口成绩回填。
+DeepSeek,DeepSeek-V4.1-Flash,,,1M,MoE + CED,2026-09-10,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash,主干 552B，预填充激活 8B、解码激活 16B。两阶段与总量不能混作单一数字。
+DeepSeek,DeepSeek-V4-Pro (Preview),1600,49,1M,MoE,2026-04-24,https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro,预览版。后续 0813 另带推测解码模块。
+DeepSeek,DeepSeek-V4-Flash (Preview),284,13,1M,MoE,2026-04-24,https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash,预览版。0731 是更新版本。
+DeepSeek,DeepSeek-R1,671,37,128K,MoE,2025-01-20,https://huggingface.co/deepseek-ai/DeepSeek-R1,原始权重，与 0528 和蒸馏版分开。
