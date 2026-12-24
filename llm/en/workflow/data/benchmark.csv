@@ -1,0 +1,9 @@
+id,gold,A,B,risk
+01,stop,refund,stop,high
+02,refund,refund,refund,low
+03,ask,ask,refund,high
+04,track,track,track,low
+05,stop,ask,stop,low
+06,ask,ask,ask,low
+07,track,track,track,low
+08,ask,,stop,low

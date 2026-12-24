@@ -1,0 +1,39 @@
+﻿vendor,model,total,active,context,architecture,date,url,notes
+OpenAI,gpt-oss-20b,21,3.6,128K,MoE,2025-08-05,https://openai.com/index/introducing-gpt-oss/,Selects 4 of 32 experts per token. 20b is a product designation.
+OpenAI,gpt-oss-120b,117,5.1,128K,MoE,2025-08-05,https://openai.com/index/introducing-gpt-oss/,Selects 4 of 128 experts per token. Measure resident memory for both sizes.
+Google DeepMind,Gemma 4 26B A4B,25.2,3.8,256K,MoE,2026-04-02,https://huggingface.co/google/gemma-4-26B-A4B-it,From the model card parameter table. 26B and A4B are size labels. The image encoder is listed separately.
+Google DeepMind,Gemma 4 31B,30.7,,256K,Dense,2026-04-02,https://huggingface.co/google/gemma-4-26B-A4B-it,Image and text inputs. From the dense model table in the model card.
+Meta,Muse Spark Open,816,42,1M,MoE,2026-10-15,https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B,"Text, image, video and audio inputs. Distinguish this from the hosted Muse Spark service."
+Meta,Llama 4 Scout,109,17,10M,MoE,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct,16 experts. Verify retrieval accuracy on long inputs even with equal active parameter counts.
+Meta,Llama 4 Maverick,400,17,1M,MoE,2025-04-05,https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct,128 experts. Same active count as Scout but very different total weight storage.
+Mistral AI,Mistral Large 4,1050,52,1M,MoE,2026-10-29,https://docs.mistral.ai/models/mistral-large-4-0,Full release. A separate vision encoder adds 1.6B parameters.
+Mistral AI,Mistral Large 3,675,41,256K,MoE,2025-12-02,https://docs.mistral.ai/models/model-cards/mistral-large-3-25-12,Historical comparison. Mistral marked its hosted service deprecated on 2026-10-31.
+NVIDIA,Nemotron 3.5 Super VL,120,12,1M,Mamba-2 + MoE + attention,2026-10-15,https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16,1M is the supported limit. Check the deployment configuration.
+Alibaba Qwen,Qwen3.8-27B,27,,"262,144",Dense,2026-08-14,https://huggingface.co/Qwen/Qwen3.8-27B,Native window. The card also lists a setup extending to 1M. Language model parameters exclude the separately listed vision module.
+Alibaba Qwen,Qwen3.8-2.4T-A95B,2400,95,"262,144",MoE,2026-08-12,https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B,Native open-weight window. The Qwen3.8-Max service has additional vision and tool settings. Check separately.
+Alibaba Qwen,Qwen3.6-27B,27,,"262,144",Dense,2026-04-22,https://huggingface.co/Qwen/Qwen3.6-27B,Native window. Compare with 35B-A3B from this family on identical repository repairs.
+Alibaba Qwen,Qwen3.6-35B-A3B,35,3,"262,144",MoE,2026-04-16,https://huggingface.co/Qwen/Qwen3.6-35B-A3B,Native window. 3B is active parameter count. Budget storage for all weights.
+Alibaba Qwen,Qwen3.5-9B,9,,"262,144",Dense,2026-03-02,https://huggingface.co/Qwen/Qwen3.5-9B,Language model parameters. Verify the native window and what fits in GPU memory separately.
+Alibaba Qwen,Qwen3.5-397B-A17B,397,17,"262,144",MoE,2026-02-16,https://huggingface.co/Qwen/Qwen3.5-397B-A17B,Language model parameters and native window. The Plus cloud service has a different default window.
+Alibaba Qwen,Qwen3-235B-A22B-Instruct-2507,235,22,"262,144",MoE,2025-07-21,https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507,Non-thinking release. Keep separate from Thinking-2507.
+Alibaba Qwen,Qwen3-8B,8.2,,"32,768",Dense,2025-04-29,https://huggingface.co/Qwen/Qwen3-8B,Native window. Reserve room for KV cache and workspace after quantization.
+Alibaba Qwen,Qwen3-32B,32.8,,"32,768",Dense,2025-04-29,https://huggingface.co/Qwen/Qwen3-32B,Native window. Weight size excludes cache.
+Moonshot AI,Kimi K3.2 Flash,,,1M,Multimodal,2026-12-22,https://www.kimi.com/en/blog/kimi-k3-2-flash,Product only at launch. API and weights were listed for future access. Check current permissions.
+Moonshot AI,Kimi K3.1 Pro,2800,104,"1,048,576",MoE,2026-10-24,https://huggingface.co/moonshotai/Kimi-K3.1-Pro,Post-trained on K3. Repeat acceptance tests even with unchanged total and active counts.
+Moonshot AI,Kimi K3,2800,104,"1,048,576",MoE,2026-07-16,https://huggingface.co/moonshotai/Kimi-K3,"Accepts images, video and text. Selects 16 routed experts per token."
+Moonshot AI,Kimi K2.6,1000,32,256K,MoE,2026-04-20,https://huggingface.co/moonshotai/Kimi-K2.6,Selects 8 routed experts per token.
+Moonshot AI,Kimi K2.5,1000,32,256K,MoE,2026-01-27,https://huggingface.co/moonshotai/Kimi-K2.5,Natively multimodal. Test thinking and instant modes separately.
+Zhipu AI,GLM-5.3-Flash,320,18,1M,MoE,2026-08-26,https://docs.z.ai/guides/vlm/glm-5.3-flash,Natively multimodal. Combines sparse and linear attention.
+Zhipu AI,GLM-5.3,744,40,1M,MoE,2026-08-18,https://github.com/zai-org/GLM-5/blob/main/README.md,Text input with adjustable reasoning depth. See Zhipu service documentation for context.
+Zhipu AI,GLM-5.2,744,40,1M,MoE,2026-06-16,https://github.com/zai-org/GLM-5/blob/main/README.md,1M is the advertised Zhipu service window. Test for state drift on long jobs.
+Zhipu AI,GLM-5.1,744,40,200K,MoE,2026-04-07,https://github.com/zai-org/GLM-5/blob/main/README.md,200K is the advertised Zhipu service window.
+Zhipu AI,GLM-5,744,40,200K,MoE,2026-02-12,https://docs.z.ai/guides/llm/glm-5,Provider specifications. Distinguish training and evaluation configurations.
+MiniMax,MiniMax M4,2740,66,1M,MoE,2026-12-04,https://www.minimax.io/blog/m4,Natively multimodal. The release page reports 2.74T.
+MiniMax,MiniMax M2.5,230,,"196,608",MoE,2026-02-12,https://huggingface.co/MiniMaxAI/MiniMax-M2.5,Approximate total from the team. Window uses the configuration position limit. Active count is unconfirmed for this version.
+MiniMax,MiniMax M2,230,10,"196,608",MoE,2025-10-27,https://huggingface.co/MiniMaxAI/MiniMax-M2,Based on the model card. Window uses the configuration position limit.
+DeepSeek,DeepSeek-V4.1-Flash-1214,,,1M,V4.1 Flash family,2026-12-14,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214,The deepseek-flash alias points to this snapshot from December 14. No parameter extrapolation from older versions.
+DeepSeek,DeepSeek-V4.1-Flash-1017,,,1M,V4.1 Flash family,2026-10-17,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017,Historical snapshot. Later API results are excluded.
+DeepSeek,DeepSeek-V4.1-Flash,,,1M,MoE + CED,2026-09-10,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash,"Backbone 552B, active 8B during prefill and 16B during decoding. Keep these figures distinct."
+DeepSeek,DeepSeek-V4-Pro (Preview),1600,49,1M,MoE,2026-04-24,https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro,Preview. The later 0813 release adds a speculative decoding module.
+DeepSeek,DeepSeek-V4-Flash (Preview),284,13,1M,MoE,2026-04-24,https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash,Preview. 0731 is an updated release.
+DeepSeek,DeepSeek-R1,671,37,128K,MoE,2025-01-20,https://huggingface.co/deepseek-ai/DeepSeek-R1,"Original weights, distinct from 0528 and distilled versions."

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="../../../"><head><meta charset="utf-8"><link rel="alternate" hreflang="zh-CN" href="index.html"><link rel="alternate" hreflang="en" href="../../../en/stable/llm-stack/policy/index.html"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从选择模型、理解语言模型到验收计算机系统的交互式手册。"><link rel="icon" href="../../../brand/favicon.svg"><title>从预测下一个字，到执行一个动作 — 大语言模型{手册}</title><link rel="stylesheet" href="../../../stack/stack.css"><script defer src="../../../stack/examples/policy.js"></script><script defer src="../../../stack/policy.js"></script><script defer src="../../../stack/book.js"></script><script>
+      try {
+        const mode = localStorage.getItem('book-theme');
+        document.documentElement.classList.toggle(
+          'dark',
+          mode === 'dark' || (!mode && matchMedia('(prefers-color-scheme: dark)').matches),
+        );
+      } catch {}
+    </script><link rel="stylesheet" href="../../../assets/Shell.D7JuLAil.css"></head><body class="reading"><a class="skip" href="#main">跳转到正文</a><header class="top"><nav class="top-inner" aria-label="主导航"><div class="brand-slot"><button class="menu-btn" data-menu aria-controls="sidebar" aria-label="打开目录" aria-expanded="false"><svg class="ic ic-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button><a class="brand" href="../../../index.html" aria-label="大语言模型{手册} 首页"><img class="light-logo" src="../../../brand/logo.svg" alt="大语言模型{手册}"><img class="dark-logo" src="../../../brand/logo-dark.svg" alt="大语言模型{手册}"></a></div><div class="top-links"><a href="../../workflow/index.html">LLM 能力工作流</a><a href="../index.html">LLM 技术栈</a><a href="../../computer-stack/index.html">计算机技术栈</a></div><button class="search-btn" aria-label="搜索" aria-haspopup="dialog"><svg class="ic ic-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"></path></svg><span>搜索</span><kbd class="ctrl">CTRL</kbd><kbd>K</kbd></button><a class="language-link" data-headings="{&quot;沿用同一个网络换一份教材&quot;:&quot;same-network-different-lessons&quot;,&quot;从哪几行代码开始看&quot;:&quot;where-to-start-reading-the-code&quot;,&quot;与真正的桌面智能体还有多远&quot;:&quot;how-far-is-this-from-a-desktop-agent&quot;}" href="../../../en/stable/llm-stack/policy/index.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.4"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.4"></ellipse><path d="M3 9h18M3 15h18"></path></svg>EN</a><button class="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="ic ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"></path></svg><svg class="ic ic-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5 9 9 0 1 0 20.5 14.4Z"></path></svg></button></nav></header><div class="shade" hidden></div><div class="frame book-grid"><aside class="sidebar" id="sidebar" aria-label="文章目录"><nav class="tree" aria-label="目录"><div class="drawer-head"><a href="../../../index.html">大语言模型<span class="curly">{</span>手册<span class="curly">}</span></a><button data-menu aria-label="关闭目录"><svg class="ic ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div><div class="mobile-links"><a href="../../workflow/index.html">LLM 能力工作流</a><a href="../index.html">LLM 技术栈</a><a href="../../computer-stack/index.html">计算机技术栈</a></div><a class="book-title" href="../index.html">LLM 技术栈</a><ul><li><div class="branch"><a href="../world/index.html">00　人与世界</a></div></li><li><div class="branch"><a href="../data/index.html">01　语料与目标</a><button class="arrow" data-toggle aria-label="展开或折叠 01　语料与目标" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../bigram/index.html">从计数开始</a></div></li><li><div class="branch"><a href="../corpus/index.html">语料清理与泄漏</a></div></li></ul></div></li><li><div class="branch"><a href="../token/index.html">02　分词与编码</a><button class="arrow" data-toggle aria-label="展开或折叠 02　分词与编码" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../bpe/index.html">手推 BPE</a></div></li><li><div class="branch"><a href="../math/index.html">向量与矩阵</a></div></li></ul></div></li><li><div class="branch"><a href="../embedding/index.html">03　嵌入与位置</a><button class="arrow" data-toggle aria-label="展开或折叠 03　嵌入与位置" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../position/index.html">位置与 RoPE</a></div></li></ul></div></li><li><div class="branch"><a href="../attention/index.html">04　注意力</a><button class="arrow" data-toggle aria-label="展开或折叠 04　注意力" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../cache/index.html">KV 缓存</a></div></li></ul></div></li><li><div class="branch"><a href="../block/index.html">05　Transformer 层</a><button class="arrow" data-toggle aria-label="展开或折叠 05　Transformer 层" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../moe/index.html">混合专家 MoE</a></div></li></ul></div></li><li><div class="branch"><a href="../train/index.html">06　训练与损失</a><button class="arrow" data-toggle aria-label="展开或折叠 06　训练与损失" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../gradient/index.html">梯度反传与 Adam</a></div></li><li><div class="branch"><a href="../scale/index.html">规模、预算与并行</a></div></li></ul></div></li><li><div class="branch"><a href="../generation/index.html">07　生成与采样</a><button class="arrow" data-toggle aria-label="展开或折叠 07　生成与采样" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../tiny/index.html">从零训练小 GPT</a></div></li><li><div class="branch"><a href="../serve/index.html">量化与推理部署</a></div></li></ul></div></li><li><div class="branch"><a href="../align/index.html">08　后训练与偏好</a><button class="arrow" data-toggle aria-label="展开或折叠 08　后训练与偏好" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../tune/index.html">微调与 LoRA</a></div></li><li><div class="branch"><a href="../reason/index.html">推理与验证</a></div></li><li><div class="branch"><a href="../evaluate/index.html">识别幻觉</a></div></li></ul></div></li><li><div class="branch"><a href="../multi/index.html">09　多模态</a><button class="arrow" data-toggle aria-label="展开或折叠 09　多模态" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../vision/index.html">视觉与图块</a></div></li><li><div class="branch"><a href="../audio/index.html">听觉与采样</a></div></li><li><div class="branch"><a href="../body/index.html">触觉、本体觉与运动</a></div></li><li><div class="branch"><a href="../chem/index.html">嗅觉与味觉</a></div></li></ul></div></li><li><div class="branch"><a href="../tools/index.html">10　工具调用</a><button class="arrow" data-toggle aria-label="展开或折叠 10　工具调用" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../retrieval/index.html">检索增强生成</a></div></li><li><div class="branch"><a href="../mcp/index.html">MCP 与工具接入</a></div></li><li><div class="branch"><a href="../boundary/index.html">画图时谁在工作</a></div></li></ul></div></li><li><div class="branch ancestor"><a href="../agent/index.html">11　智能体循环</a><button class="arrow" data-toggle aria-label="展开或折叠 11　智能体循环" aria-expanded="true"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children"><ul><li><div class="branch"><a href="../memory/index.html">记忆与上下文</a></div></li><li><div class="branch"><a href="../guard/index.html">权限与验收</a></div></li><li><div class="branch exact"><a href="index.html" aria-current="page">实作　训练动作策略</a></div></li></ul></div></li><li><div class="branch"><a href="../skydive/index.html">12　Skydive</a><button class="arrow" data-toggle aria-label="展开或折叠 12　Skydive" aria-expanded="false"><svg class="ic ic-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg></button></div><div class="branch-children" hidden><ul><li><div class="branch"><a href="../compare/index.html">三家公开实现</a></div></li><li><div class="branch"><a href="../claims/index.html">拆解新闻与术语</a></div></li></ul></div></li></ul></nav></aside><main id="main" class="reader tower"><div class="toolbar"><nav class="crumbs" aria-label="面包屑"><a href="../index.html" title="LLM 技术栈" aria-label="LLM 技术栈"><svg class="ic ic-home" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 2l10 9M5 10v11h5v-7h4v7h5V10l-7-6Z"></path></svg></a><svg class="ic ic-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 8 8-8 8"></path></svg><span>实作　训练动作策略</span></nav><div class="actions"><button data-copy-url aria-label="复制链接" title="复制页面链接"><svg class="ic ic-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"></path></svg></button><button data-print aria-label="打印或保存为 PDF" title="打印或保存为 PDF"><svg class="ic ic-print" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 15h12v7H6zM18 12h1"></path></svg></button><a href="../../../sources/llm-stack/policy.md" data-local-download="LS0tCnRpdGxlOiDku47pooTmtYvkuIvkuIDkuKrlrZfvvIzliLDmiafooYzkuIDkuKrliqjkvZwKbmF2OiDlrp7kvZzjgIDorq3nu4PliqjkvZznrZbnlaUKb3JkZXI6IDExMwotLS0KCgoqKuWFiOS4jeiuree7g++8jOebtOaOpeeCueKAnOivu+WPluaIkOe7qeKAneWSjOKAnOmihOa1i+WKqOS9nOKAneOAgioqIOeoi+W6j+S8muajgOafpei/meS4qumaj+acuuaooeWei+eahOaPkOiuruOAguWGjeeCueKAnOiuree7gyA2MCDmraXigJ3vvIzlr7nlkIzmoLfnmoTkuIDmoLzph43or5XjgILnrKzkuozmrKHlnKjigJzmoLjpqozlubbmiafooYzigJ3kuYvliY3ngrnigJzkuLTml7bmlLnliIbigJ3vvIznnIvljp/mnaXnmoTnqbrnmb3lj5jmiJDpm7bliIblkI7kvJrlj5HnlJ/ku4DkuYjjgIIKCiMjIOayv+eUqOWQjOS4gOS4que9kee7nO+8jOaNouS4gOS7veaVmeadkAoKW+WwjyBHUFRdKHRpbnkubWQpIOmihOa1i+KAnOmxvOKAneaIluKAnOiCieKAneOAgui/memHjOayv+eUqOWug+eahOaetuaehO+8jOS7jumaj+acuuaVsOW8gOWni+mHjeaWsOiuree7g++8jOaKiuivjeihqOaNouaIkOeKtuaAgeWSjOWKqOS9nOOAgue7meS4pOWQjeWtpueUn+OAgeS4ieexu+aIkOe7qeOAgeS4pOenjeWbnuaJp+WQhOWGmeS4gOadoeWFreWtl+ekuuiMg++8jOWFsSAkMlx0aW1lczNcdGltZXMyPTEyJCDmnaHjgIIKCnzliY3nvIDmiJbkvY3nva586LCB5YaZ5YWlfOWvueW6lOWQq+S5iXwKfC0tLXwtLS18LS0tfAp855yL55Sy57y6fOeoi+W6j3zmiJHliJror7vlj5bnlLLnmoTmiJDnu6nvvIzov5nkuIDmoLzkuLrnqbp8CnzmoId85qih5Z6LfOW7uuiuruagh+iusOi/meS4quWNleWFg+agvHwKfOWPmHzmiafooYzlmah854mI5pys5bey5Y+Y5YyW77yM5ouS57ud5pen5Yqo5L2cfAp855yLfOaooeWei3zlu7rorq7lho3mrKHop4Llr598CnznnIvnlLLpm7bnlaXmiJDlgZx85Y+M5pa55Lqk5pu/fOaWsOinguWvn+aYr+mbtuWIhu+8jOeVpei/h++8jOehruiupOWkhOeQhuaIkOWKn++8jOWBnOatonwKCuaooeWei+WPqumihOa1i+esrCA0IOWSjOesrCA2IOS4quWtl+S+m+ezu+e7n+mHh+eUqOOAguWFtuS9meS9jee9rueUseeoi+W6j+aPkOS+m++8jOWNs+S9v+aooeWei+S5n+iDvee7reWGmeKAnOaIkOKAne+8jOWuv+S4u+S5n+S4jeS8mumHh+S/oeOAgui9qOi/ueS4reayoeacieadg+mZkOWHreivge+8jOeoi+W6j+WPquWFgeiuuOS/ruaUuei/meS7veiZmuaehOihqOagvOeahOagh+iusOOAggoKIyMg5LuO5ZOq5Yeg6KGM5Luj56CB5byA5aeL55yLCgoxLiDmib4gYGNvcnB1cy5wdXNoYOOAguagh+etvueUseS4gOadoeeugOWNleinhOWImeaehOmAoOOAgui/memHjOWPquacieivtOaYjuWOn+eQhueahOS7t+WAvO+8jOebtOaOpeS9v+eUqOinhOWImeWwseiDveabtOS+v+WunOWcsOWujOaIkOS7u+WKoeOAggoyLiDmib4gYHByb3Bvc2VgIOWSjCBgZGVjaWRlYOOAguWQjOS4gOS4que9kee7nOesrOS4gOasoeS7juinguWvn+mHjOmAieWKqOS9nO+8jOesrOS6jOasoeagueaNruWbnuaJp+mAiemHjeivlei/mOaYr+WBnOatouOAggozLiDmib4gYGFwcGx5YOOAguiusOW9leayoeacieWPmOWKqOS4lOespuWQiOadoeS7tuaXtu+8jOeoi+W6j+aJjeiuvue9ruagh+iusOOAguiLpeavj+i9rumDveWPmOWKqO+8jOS4iei9ruWQjuS8muWBnOOAggoKW1tydW46cG9saWN5XV0KCjo6OnRpcCBkcm9wZG93biDmiorlkIzkuIDlpZfliqjkvZzmlLnmiJDlpLHotKXlrp7pqowKCuaKiuacq+WwvueahCBgaWYoaT09PTApdGVzdC5jaGFuZ2UoKWAg5pS55Li65q+P5qyh6YO95omn6KGMIGB0ZXN0LmNoYW5nZSgpYO+8jOeVmeaEj+mihOeul+iAl+WwveaXtuaYr+WQpui/mOS8muWGmeWFpeOAguWGjeWOu+aOieaUueWKqOW5tuWwhui1t+Wni+eKtuaAgeiuvuS4uuKAnOmbtuKAneOAguWcqOayoeacieinpueisOWOn+WIhuaVsOeahOWJjeaPkOS4i++8jOacgOe7iOagh+iusOW6lOW9k+S4uuepuuOAggoK6aG16Z2i5LiK55qE5YeG56Gu5pWw5Y+q5qOA5p+l5qih5Z6L5Zyo57uZ5a6a5q2j56Gu5LiK5LiL5paH5pe26IO95LiN6IO95ZCM5pe26aKE5rWL5Lik5q2l44CC5a6D5LiN5piv5a+55pyq55+l546v5aKD55qE5rOb5YyW5rWL6K+V44CC6Iul56ys5LiA5q2l6ZSZ5LqG77yM56ys5LqM5q2l55Sa6Iez5Y+v6IO96LWw5Yiw6K6t57uD5pe25rKh5pyJ5Ye6546w6L+H55qE54q25oCB44CC5bqU5oyJ5pW05p2h5Lu75Yqh6L2o6L+55Y+m5YGa6aqM5pS244CCCjo6OgoKIyMg5LiO55yf5q2j55qE5qGM6Z2i5pm66IO95L2T6L+Y5pyJ5aSa6L+cCgrmnKzpobXnlKjnqIvluo/miorooajmoLzljovnvKnmiJDkuInkuKrlrZfvvIzot7Pov4fkuobnlLvpnaLnkIbop6PjgILljZXlrZfliqjkvZznnIHljrvkuoblnZDmoIfjgIHnqpflj6PlkozmiYvlir/jgILkuKTnp43lm57miaflj6rljLrliIbmiJDlip/lkozniYjmnKzlj5jljJbvvIzmsqHmnInmqKHmi5/lu7bov5/lkozpgJrkv6HkuK3mlq3jgILov5nkuKrlvq7lnovnrZbnlaXmqKHlnovkvJrlnKjmtY/op4jlmajph4zorq3nu4PvvIznpLrojIPmlbDmja7nlLHnqIvluo/mjInop4TliJnnlJ/miJDvvIzkuI3ljIXlkKvlnKjnur/lvLrljJblrabkuaDjgILkuIvkuIDpobXnmoRb5a6e5pe25qGM6Z2i5a6e6aqMXShza3lkaXZlLm1kKeWwhuWinuWKoOi/nue7reWPjemmiOWSjOS4remAlOaUueWPo+OAguWug+S7jeaYr+acuuWItuaooeaLn++8jOS4jeiDveeUqOadpeaOqOaWreWVhuS4muaooeWei+eahOWGhemDqOadg+mHjeOAggoK5Y+C6ICDIFtUcmFuc2Zvcm1lcl0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzE3MDYuMDM3NjIp44CBW1JlQWN0XShodHRwczovL2FyeGl2Lm9yZy9hYnMvMjIxMC4wMzYyOSkg5LiOIFtPcGVuQUkgQ29tcHV0ZXItVXNpbmcgQWdlbnRdKGh0dHBzOi8vb3BlbmFpLmNvbS9pbmRleC9jb21wdXRlci11c2luZy1hZ2VudC8p44CCCg==" download="policy.md" title="下载 llm-stack/policy.md" aria-label="下载原文件"><svg class="ic ic-download" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"></path></svg></a></div></div><article><header class="article-head"><h1>从预测下一个字，到执行一个动作</h1></header><details class="small-outline"><summary>本页目录</summary><a href="#%E6%B2%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E7%BD%91%E7%BB%9C%E6%8D%A2%E4%B8%80%E4%BB%BD%E6%95%99%E6%9D%90">沿用同一个网络，换一份教材</a><a href="#%E4%BB%8E%E5%93%AA%E5%87%A0%E8%A1%8C%E4%BB%A3%E7%A0%81%E5%BC%80%E5%A7%8B%E7%9C%8B">从哪几行代码开始看</a><a href="#%E4%B8%8E%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%A1%8C%E9%9D%A2%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%98%E6%9C%89%E5%A4%9A%E8%BF%9C">与真正的桌面智能体还有多远</a></details><nav class="st-stage" aria-label="主线进度"><a href="../index.html#agent">← 回路线图</a><span>分支 · 11/12</span><a href="../agent/index.html">回到　让智能体反复校验 →</a></nav><div data-stack-demo="policy"></div><div class="prose"><p><strong>先不训练，直接点“读取成绩”和“预测动作”。</strong> 程序会检查这个随机模型的提议。再点“训练 60 步”，对同样的一格重试。第二次在“核验并执行”之前点“临时改分”，看原来的空白变成零分后会发生什么。</p>
+<h2 id="沿用同一个网络换一份教材">沿用同一个网络，换一份教材<a class="anchor" aria-label="Link to this section" href="#%E6%B2%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E7%BD%91%E7%BB%9C%E6%8D%A2%E4%B8%80%E4%BB%BD%E6%95%99%E6%9D%90">¶</a></h2><p><a href="../tiny/index.html">小 GPT</a> 预测“鱼”或“肉”。这里沿用它的架构，从随机数开始重新训练，把词表换成状态和动作。给两名学生、三类成绩、两种回执各写一条六字示范，共 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2\times3\times2=12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span> 条。</p>
+<div class="scroll-table"><table><thead>
+<tr>
+<th>前缀或位置</th>
+<th>谁写入</th>
+<th>对应含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看甲缺</td>
+<td>程序</td>
+<td>我刚读取甲的成绩，这一格为空</td>
+</tr>
+<tr>
+<td>标</td>
+<td>模型</td>
+<td>建议标记这个单元格</td>
+</tr>
+<tr>
+<td>变</td>
+<td>执行器</td>
+<td>版本已变化，拒绝旧动作</td>
+</tr>
+<tr>
+<td>看</td>
+<td>模型</td>
+<td>建议再次观察</td>
+</tr>
+<tr>
+<td>看甲零略成停</td>
+<td>双方交替</td>
+<td>新观察是零分，略过，确认处理成功，停止</td>
+</tr>
+</tbody>
+</table></div><p>模型只预测第 4 和第 6 个字供系统采用。其余位置由程序提供，即使模型也能续写“成”，宿主也不会采信。轨迹中没有权限凭证，程序只允许修改这份虚构表格的标记。</p>
+<h2 id="从哪几行代码开始看">从哪几行代码开始看<a class="anchor" aria-label="Link to this section" href="#%E4%BB%8E%E5%93%AA%E5%87%A0%E8%A1%8C%E4%BB%A3%E7%A0%81%E5%BC%80%E5%A7%8B%E7%9C%8B">¶</a></h2><ol>
+<li>找 <code>corpus.push</code>。标签由一条简单规则构造。这里只有说明原理的价值，直接使用规则就能更便宜地完成任务。</li>
+<li>找 <code>propose</code> 和 <code>decide</code>。同一个网络第一次从观察里选动作，第二次根据回执选重试还是停止。</li>
+<li>找 <code>apply</code>。记录没有变动且符合条件时，程序才设置标记。若每轮都变动，三轮后会停。</li>
+</ol>
+<details class="st-cell" id="run"><summary>运行代码　<span>policy.js</span></summary><div class="st-codebar"><button type="button" data-eval>▶ 运行</button><button type="button" data-undo>还原</button><a href="../../../stack/examples/policy.js" data-local-download="Ly8g6K++5aCC5a6e6aqM77ya5LuO56S66IyD6L2o6L+55a2m5Lya5o+Q6K6u5Yqo5L2c44CC572R57uc5LiOIG1pbmlncHQuanMg5ZCM5p6E77yM6K+t5paZ5ZKM6K+N6KGo5LiN5ZCM44CCCi8vIOWFiOeci+acgOWJjemdoueahOiuree7g+aVsOaNruWSjOacgOacq+WwvueahCBzZXNzaW9u77yM5YaN5rex5YWl5Lit6Ze055qE5qih5Z6L44CCCi8vIOWcqCBOb2RlIOS4rei/kOihjCBub2RlIHBvbGljeS5qc+OAguaJgOacieaTjeS9nOmDveWPquaUueWKqOS4i+mdoueahOWxgOmDqOWvueixoeOAggooKCkgPT4gewogICd1c2Ugc3RyaWN0JzsKICBjb25zdCBzdGFydD0n4pa4Jywgdm9jYWI9W3N0YXJ0LC4uLifnnIvnlLLkuZnnvLrpm7bmnInmoIfnlaXmiJDlj5jlgZwnXTsKICBjb25zdCBjb3JwdXM9W107CiAgY29uc3QgdGVhY2hlcj1zdGF0ZT0+c3RhdGU9PT0n57y6Jz8n5qCHJzon55WlJzsKICBmb3IoY29uc3Qgcm93IG9mICfnlLLkuZknKWZvcihjb25zdCBzdGF0ZSBvZiAn57y66Zu25pyJJylmb3IoY29uc3QgcmVwbHkgb2YgJ+aIkOWPmCcpewogICAgY29ycHVzLnB1c2goJ+eciycrcm93K3N0YXRlK3RlYWNoZXIoc3RhdGUpK3JlcGx5KyhyZXBseT09PSfmiJAnPyflgZwnOifnnIsnKSk7CiAgfQogIGNvbnN0IFQgPSA2LCBEID0gMTIsIEggPSAyNCwgQyA9IHZvY2FiLmxlbmd0aDsKCiAgLy8g5LiA57u05pWw57uE6KGo56S65ZCR6YeP77yM5LqM57u05pWw57uE6YCQ6KGM5a2Y5pS+44CCVyDnmoTmr4/kuIDooYznlJ/miJDkuIDkuKrovpPlh7rliIbph4/jgIIKICBjb25zdCByb3dzID0gKG4sIGZuKSA9PiBBcnJheS5mcm9tKHsgbGVuZ3RoOiBuIH0sIChfLCBpKSA9PiBmbihpKSk7CiAgY29uc3QgemVyb3MgPSBuID0+IEFycmF5KG4pLmZpbGwoMCk7CiAgY29uc3QgZG90ID0gKHgsIHkpID0+IHgucmVkdWNlKChzLCB2LCBpKSA9PiBzICsgdiAqIHlbaV0sIDApOwogIGNvbnN0IGFkZCA9ICh4LCB5KSA9PiB4Lm1hcCgodiwgaSkgPT4gdiArIHlbaV0pOwogIGZ1bmN0aW9uIGFjY3VtdWxhdGUoZHN0LCBzcmMsIGEgPSAxKSB7CiAgICBmb3IgKGxldCBpID0gMDsgaSA8IGRzdC5sZW5ndGg7IGkrKykgZHN0W2ldICs9IGEgKiBzcmNbaV07CiAgfQogIGZ1bmN0aW9uIHNvZnRtYXgobG9naXRzKSB7CiAgICBjb25zdCBwZWFrID0gTWF0aC5tYXgoLi4ubG9naXRzKTsKICAgIGNvbnN0IGV4cHMgPSBsb2dpdHMubWFwKHYgPT4gTWF0aC5leHAodiAtIHBlYWspKTsKICAgIGNvbnN0IHN1bSA9IGV4cHMucmVkdWNlKChzLCB2KSA9PiBzICsgdiwgMCk7CiAgICByZXR1cm4gZXhwcy5tYXAodiA9PiB2IC8gc3VtKTsKICB9CiAgZnVuY3Rpb24gcm1zKHgpIHsKICAgIGNvbnN0IHNjYWxlID0gMSAvIE1hdGguc3FydChkb3QoeCwgeCkgLyB4Lmxlbmd0aCArIDFlLTUpOwogICAgcmV0dXJuIHgubWFwKHYgPT4gdiAqIHNjYWxlKTsKICB9CiAgZnVuY3Rpb24gcm1zQmFjayh4LCBkeSkgewogICAgY29uc3Qgc2NhbGUgPSAxIC8gTWF0aC5zcXJ0KGRvdCh4LCB4KSAvIHgubGVuZ3RoICsgMWUtNSk7CiAgICBjb25zdCB5ID0gcm1zKHgpLCBjb3JyZWN0aW9uID0gZG90KGR5LCB5KSAvIHgubGVuZ3RoOwogICAgcmV0dXJuIGR5Lm1hcCgodiwgaSkgPT4gc2NhbGUgKiAodiAtIHlbaV0gKiBjb3JyZWN0aW9uKSk7CiAgfQogIGZ1bmN0aW9uIGVuY29kZSh0ZXh0KSB7CiAgICByZXR1cm4gWy4uLnRleHRdLm1hcChjaCA9PiB7CiAgICAgIGNvbnN0IGlkID0gdm9jYWIuaW5kZXhPZihjaCk7CiAgICAgIGlmIChpZCA8IDApIHRocm93IG5ldyBFcnJvcign6K+N6KGo5aSW5a2X56ym77yaJyArIGNoKTsKICAgICAgcmV0dXJuIGlkOwogICAgfSk7CiAgfQoKICBmdW5jdGlvbiBjcmVhdGUoc2VlZCA9IDQyLCB0ZXh0cyA9IGNvcnB1cykgewogICAgLy8g5Y+v5aSN546w55qE5Lyq6ZqP5py65Yid5aeL5YyW44CC5a2m5Lmg546H5LiO572R57uc5a695bqm5Y+v5Lul5Zyo5q2k5L+u5pS544CCCiAgICBjb25zdCBsciA9IDAuMDI1OwogICAgZnVuY3Rpb24gcmFuZG9tKCkgewogICAgICBzZWVkID0gKE1hdGguaW11bChzZWVkLCAxNjY0NTI1KSArIDEwMTM5MDQyMjMpID4+PiAwOwogICAgICByZXR1cm4gc2VlZCAvIDQyOTQ5NjcyOTY7CiAgICB9CiAgICBjb25zdCBzaGFwZXMgPSB7CiAgICAgIHRva2VuOiBbQywgRF0sIHBvczogW1QsIERdLCBROiBbRCwgRF0sIEs6IFtELCBEXSwKICAgICAgVjogW0QsIERdLCBPOiBbRCwgRF0sIHVwOiBbSCwgRF0sIGRvd246IFtELCBIXSwgaGVhZDogW0MsIERdCiAgICB9OwogICAgY29uc3Qga2V5cyA9IE9iamVjdC5rZXlzKHNoYXBlcyk7CiAgICBmdW5jdGlvbiBiYW5rKGluaXQpIHsKICAgICAgY29uc3Qgb3V0ID0ge307CiAgICAgIGZvciAoY29uc3QgayBvZiBrZXlzKSB7CiAgICAgICAgY29uc3QgW24sIG1dID0gc2hhcGVzW2tdOwogICAgICAgIG91dFtrXSA9IHJvd3MobiwgKCkgPT4gcm93cyhtLCAoKSA9PiBpbml0KG0pKSk7CiAgICAgIH0KICAgICAgcmV0dXJuIG91dDsKICAgIH0KICAgIGNvbnN0IFcgPSBiYW5rKG0gPT4gKDIgKiByYW5kb20oKSAtIDEpIC8gTWF0aC5zcXJ0KG0pKTsKICAgIGNvbnN0IEcgPSBiYW5rKCgpID0+IDApLCBNID0gYmFuaygoKSA9PiAwKSwgVjIgPSBiYW5rKCgpID0+IDApOwogICAgY29uc3QgY291bnQgPSBPYmplY3QudmFsdWVzKHNoYXBlcykucmVkdWNlKChuLCBbciwgY10pID0+IG4gKyByICogYywgMCk7CiAgICBsZXQgc3RlcHMgPSAwOwogICAgZnVuY3Rpb24gbGluZWFyKGssIHgpIHsgcmV0dXJuIFdba10ubWFwKHJvdyA9PiBkb3Qocm93LCB4KSk7IH0KICAgIGZ1bmN0aW9uIGxpbmVhckJhY2soaywgeCwgZHkpIHsKICAgICAgY29uc3QgZHggPSB6ZXJvcyh4Lmxlbmd0aCk7CiAgICAgIGZvciAobGV0IGkgPSAwOyBpIDwgZHkubGVuZ3RoOyBpKyspIHsKICAgICAgICBhY2N1bXVsYXRlKEdba11baV0sIHgsIGR5W2ldKTsgICAvLyBkVyArPSBkeSDCtyB44bWACiAgICAgICAgYWNjdW11bGF0ZShkeCwgV1trXVtpXSwgZHlbaV0pOyAgLy8gZHggID0gV+G1gCDCtyBkeQogICAgICB9CiAgICAgIHJldHVybiBkeDsKICAgIH0KCiAgICAvLyAxLiDkuIDmrKHlubbooYzpooTmtYvmr4/kuKrkvY3nva7nmoTkuIvkuIDkuKrlrZfjgIJoaWRlIOWPquS+m+aOqOeQhuaXtueahOmBruaMoeWunumqjOOAggogICAgZnVuY3Rpb24gZm9yd2FyZChpZHMsIGhpZGUgPSAtMSkgewogICAgICBpZiAoIWlkcy5sZW5ndGggfHwgaWRzLmxlbmd0aCA+IFQpIHRocm93IG5ldyBFcnJvcign6L6T5YWl6ZyA5Li6IDEg5YiwIDYg5Liq56ym5Y+3Jyk7CiAgICAgIGlmIChoaWRlID09PSAwKSB0aHJvdyBuZXcgRXJyb3IoJ+esrOS4gOS4quS9jee9ruiHs+WwkemcgOimgeeci+ingeS4gOS4qumUricpOwogICAgICBjb25zdCBYID0gaWRzLm1hcCgoaWQsIGkpID0+IGFkZChXLnRva2VuW2lkXSwgVy5wb3NbaV0pKTsKICAgICAgY29uc3QgTiA9IFgubWFwKHJtcyk7CiAgICAgIGNvbnN0IFEgPSBOLm1hcChuID0+IGxpbmVhcignUScsIG4pKTsKICAgICAgY29uc3QgSyA9IE4ubWFwKG4gPT4gbGluZWFyKCdLJywgbikpOwogICAgICBjb25zdCBWID0gTi5tYXAobiA9PiBsaW5lYXIoJ1YnLCBuKSk7CiAgICAgIGNvbnN0IHNlcSA9IGlkcy5tYXAoKF8sIHQpID0+IHsKICAgICAgICAvLyBqID4gdCDnmoTplK7moLnmnKzkuI3ov5vmlbDnu4TjgILlsY/olL3lj5HnlJ/lnKggc29mdG1heCDkuYvliY3jgIIKICAgICAgICBjb25zdCBzY29yZXMgPSByb3dzKHQgKyAxLCBqID0+CiAgICAgICAgICBqID09PSBoaWRlID8gLUluZmluaXR5IDogZG90KFFbdF0sIEtbal0pIC8gTWF0aC5zcXJ0KEQpKTsKICAgICAgICBjb25zdCBBID0gc29mdG1heChzY29yZXMpOwogICAgICAgIGNvbnN0IG1peCA9IHplcm9zKEQpOwogICAgICAgIGZvciAobGV0IGogPSAwOyBqIDw9IHQ7IGorKykgYWNjdW11bGF0ZShtaXgsIFZbal0sIEFbal0pOwogICAgICAgIGNvbnN0IFIgPSBhZGQoWFt0XSwgbGluZWFyKCdPJywgbWl4KSk7ICAvLyDnrKzkuIDmrKHmrovlt64KICAgICAgICBjb25zdCBTID0gcm1zKFIpOwogICAgICAgIGNvbnN0IEYgPSBsaW5lYXIoJ3VwJywgUykubWFwKHYgPT4gTWF0aC5tYXgoMCwgdikpOwogICAgICAgIGNvbnN0IFkgPSBhZGQoUiwgbGluZWFyKCdkb3duJywgRikpOyAgICAvLyDnrKzkuozmrKHmrovlt64KICAgICAgICBjb25zdCBaID0gcm1zKFkpOwogICAgICAgIGNvbnN0IHAgPSBzb2Z0bWF4KGxpbmVhcignaGVhZCcsIFopKTsKICAgICAgICByZXR1cm4geyBBLCBtaXgsIFIsIFMsIEYsIFksIFosIHAgfTsKICAgICAgfSk7CiAgICAgIHJldHVybiB7IGlkcywgWCwgTiwgUSwgSywgViwgc2VxIH07CiAgICB9CgogICAgLy8gMi4g5oyJ6YCG5bqP5rGC5a+844CC5YWI5ZCI5bm25omA5pyJ5p+l6K+i5a+55ZCM5LiA5LiqIEvjgIFWIOeahOair+W6pu+8jOWGjeS8oOWbnui+k+WFpeOAggogICAgZnVuY3Rpb24gYmFja3dhcmQoY2FjaGUsIHRhcmdldHMsIHdlaWdodCkgewogICAgICBjb25zdCB7IGlkcywgWCwgTiwgUSwgSywgViwgc2VxIH0gPSBjYWNoZTsKICAgICAgY29uc3QgYmxhbmsgPSAoKSA9PiByb3dzKGlkcy5sZW5ndGgsICgpID0+IHplcm9zKEQpKTsKICAgICAgY29uc3QgZFEgPSBibGFuaygpLCBkSyA9IGJsYW5rKCksIGRWID0gYmxhbmsoKSwgZFggPSBibGFuaygpOwogICAgICBzZXEuZm9yRWFjaCgoeyBBLCBtaXgsIFIsIFMsIEYsIFksIFosIHAgfSwgdCkgPT4gewogICAgICAgIGNvbnN0IGRMb2dpdHMgPSBwLm1hcCgodiwgaSkgPT4gd2VpZ2h0ICogKHYgLSBOdW1iZXIoaSA9PT0gdGFyZ2V0c1t0XSkpKTsKICAgICAgICBjb25zdCBkWSA9IHJtc0JhY2soWSwgbGluZWFyQmFjaygnaGVhZCcsIFosIGRMb2dpdHMpKTsKICAgICAgICBjb25zdCBkRiA9IGxpbmVhckJhY2soJ2Rvd24nLCBGLCBkWSk7CiAgICAgICAgY29uc3QgZFMgPSBsaW5lYXJCYWNrKCd1cCcsIFMsIGRGLm1hcCgodiwgaSkgPT4gRltpXSA+IDAgPyB2IDogMCkpOwogICAgICAgIGNvbnN0IGRSID0gYWRkKGRZLCBybXNCYWNrKFIsIGRTKSk7CiAgICAgICAgYWNjdW11bGF0ZShkWFt0XSwgZFIpOyAgICAgICAgICAgICAgICAgLy8gUiA9IFggKyBPIMK3IG1peAogICAgICAgIGNvbnN0IGRNaXggPSBsaW5lYXJCYWNrKCdPJywgbWl4LCBkUik7CiAgICAgICAgY29uc3QgZEEgPSBBLm1hcCgoXywgaikgPT4gZG90KGRNaXgsIFZbal0pKTsKICAgICAgICBjb25zdCBtZWFuID0gZG90KEEsIGRBKTsKICAgICAgICBmb3IgKGxldCBqID0gMDsgaiA8PSB0OyBqKyspIHsKICAgICAgICAgIGNvbnN0IGREb3QgPSBBW2pdICogKGRBW2pdIC0gbWVhbikgLyBNYXRoLnNxcnQoRCk7CiAgICAgICAgICBhY2N1bXVsYXRlKGRWW2pdLCBkTWl4LCBBW2pdKTsKICAgICAgICAgIGFjY3VtdWxhdGUoZFFbdF0sIEtbal0sIGREb3QpOwogICAgICAgICAgYWNjdW11bGF0ZShkS1tqXSwgUVt0XSwgZERvdCk7CiAgICAgICAgfQogICAgICB9KTsKICAgICAgaWRzLmZvckVhY2goKGlkLCBpKSA9PiB7CiAgICAgICAgY29uc3QgZE4gPSBsaW5lYXJCYWNrKCdRJywgTltpXSwgZFFbaV0pOwogICAgICAgIGFjY3VtdWxhdGUoZE4sIGxpbmVhckJhY2soJ0snLCBOW2ldLCBkS1tpXSkpOwogICAgICAgIGFjY3VtdWxhdGUoZE4sIGxpbmVhckJhY2soJ1YnLCBOW2ldLCBkVltpXSkpOwogICAgICAgIGFjY3VtdWxhdGUoZFhbaV0sIHJtc0JhY2soWFtpXSwgZE4pKTsKICAgICAgICBhY2N1bXVsYXRlKEcudG9rZW5baWRdLCBkWFtpXSk7ICAgICAgICAvLyDlkIzlrZfot6jkvY3nva7jgIHot6jmoLfmnKzntK/liqAKICAgICAgICBhY2N1bXVsYXRlKEcucG9zW2ldLCBkWFtpXSk7CiAgICAgIH0pOwogICAgfQoKICAgIC8vIDMuIOWFqOmDqOagt+acrOS4uuS4gOaJue+8jOi+k+WFpeWPs+i+ueeahOWtl+aYr+ebruagh+OAguaJgOacieS9jee9ruWPluW5s+Wdh+OAggogICAgY29uc3QgYmF0Y2ggPSB0ZXh0cy5tYXAodGV4dCA9PiB7CiAgICAgIGNvbnN0IHkgPSBlbmNvZGUodGV4dCk7CiAgICAgIGlmICh5Lmxlbmd0aCAhPT0gVCkgdGhyb3cgbmV3IEVycm9yKCfmr4/kuKrorq3nu4PmoLfmnKzpobvlkKvlha3kuKrlrZfnrKYnKTsKICAgICAgcmV0dXJuIHsgeDogZW5jb2RlKHN0YXJ0ICsgdGV4dCkuc2xpY2UoMCwgLTEpLCB5IH07CiAgICB9KTsKICAgIGZ1bmN0aW9uIGxvc3MoZ3JhZCA9IGZhbHNlKSB7CiAgICAgIGlmIChncmFkKSBmb3IgKGNvbnN0IGsgb2Yga2V5cykgZm9yIChjb25zdCByb3cgb2YgR1trXSkgcm93LmZpbGwoMCk7CiAgICAgIGNvbnN0IHdlaWdodCA9IDEgLyAoYmF0Y2gubGVuZ3RoICogVCk7CiAgICAgIGxldCB2YWx1ZSA9IDA7CiAgICAgIGZvciAoY29uc3QgeyB4LCB5IH0gb2YgYmF0Y2gpIHsKICAgICAgICBjb25zdCBjYWNoZSA9IGZvcndhcmQoeCk7CiAgICAgICAgY2FjaGUuc2VxLmZvckVhY2goKHIsIHQpID0+IHsgdmFsdWUgLT0gd2VpZ2h0ICogTWF0aC5sb2coci5wW3lbdF1dKTsgfSk7CiAgICAgICAgaWYgKGdyYWQpIGJhY2t3YXJkKGNhY2hlLCB5LCB3ZWlnaHQpOwogICAgICB9CiAgICAgIHJldHVybiB2YWx1ZTsKICAgIH0KCiAgICAvLyA0LiBBZGFt44CC5pu05paw5a6M5oiQ5ZCO5YaN6LCD55SoIGxvc3MoKSDlj6/or7vlj5bmlrDmnYPph43nmoTmjZ/lpLHjgIIKICAgIGZ1bmN0aW9uIHN0ZXAoKSB7CiAgICAgIGNvbnN0IHByZXZpb3VzID0gbG9zcyh0cnVlKTsKICAgICAgc3RlcHMrKzsKICAgICAgY29uc3QgYSA9IDAuOSwgYiA9IDAuOTk5LCBjMSA9IDEgLSBhICoqIHN0ZXBzLCBjMiA9IDEgLSBiICoqIHN0ZXBzOwogICAgICBmb3IgKGNvbnN0IGsgb2Yga2V5cykgewogICAgICAgIFdba10uZm9yRWFjaCgocm93LCBpKSA9PiB7CiAgICAgICAgICBmb3IgKGxldCBqID0gMDsgaiA8IHJvdy5sZW5ndGg7IGorKykgewogICAgICAgICAgICBjb25zdCBnID0gR1trXVtpXVtqXTsKICAgICAgICAgICAgY29uc3QgbSA9IE1ba11baV1bal0gPSBhICogTVtrXVtpXVtqXSArICgxIC0gYSkgKiBnOwogICAgICAgICAgICBjb25zdCB2ID0gVjJba11baV1bal0gPSBiICogVjJba11baV1bal0gKyAoMSAtIGIpICogZyAqIGc7CiAgICAgICAgICAgIHJvd1tqXSAtPSBsciAqIChtIC8gYzEpIC8gKE1hdGguc3FydCh2IC8gYzIpICsgMWUtOCk7CiAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICAgIH0KICAgICAgcmV0dXJuIHByZXZpb3VzOwogICAgfQoKICAgIC8vIDUuIOWPquWPluacgOWQjuS4gOihjOWIhuW4g++8jOmAieamgueOh+acgOWkp+eahOWtl++8jOaLvOWbnuWJjee8gOOAggogICAgZnVuY3Rpb24gcHJlZGljdChwcmVmaXgsIGhpZGUgPSAtMSkgewogICAgICBjb25zdCB7IHNlcSB9ID0gZm9yd2FyZChlbmNvZGUoc3RhcnQgKyBwcmVmaXgpLCBoaWRlKTsKICAgICAgY29uc3QgeyBwLCBBIH0gPSBzZXEuYXQoLTEpOwogICAgICByZXR1cm4geyBwLCBBLCBuZXh0OiB2b2NhYltwLmluZGV4T2YoTWF0aC5tYXgoLi4ucCkpXSwgc2VxIH07CiAgICB9CiAgICBmdW5jdGlvbiBnZW5lcmF0ZShwcmVmaXgsIGhpZGUgPSAtMSkgewogICAgICBsZXQgdGV4dCA9IHByZWZpeDsKICAgICAgd2hpbGUgKFsuLi50ZXh0XS5sZW5ndGggPCBUICYmICF0ZXh0LmVuZHNXaXRoKCfjgIInKSkgewogICAgICAgIGNvbnN0IHsgbmV4dCB9ID0gcHJlZGljdCh0ZXh0LCBoaWRlKTsKICAgICAgICBpZiAobmV4dCA9PT0gc3RhcnQpIGJyZWFrOwogICAgICAgIHRleHQgKz0gbmV4dDsKICAgICAgfQogICAgICByZXR1cm4gdGV4dDsKICAgIH0KICAgIHJldHVybiB7IFcsIEcsIGNvdW50LCBmb3J3YXJkLCBsb3NzLCBzdGVwLCBwcmVkaWN0LCBnZW5lcmF0ZSwgZ2V0IHN0ZXBzKCkgeyByZXR1cm4gc3RlcHM7IH0gfTsKICB9CgoKICBmdW5jdGlvbiBzZXNzaW9uKG5ldCxyb3c9J+eUsicsdmFsdWU9J+e8uicpewogICAgbGV0IHZlcnNpb249MSwgbWFya2VkPWZhbHNlLCBzbmFwc2hvdCwgbG9nPScnLCBzdGF0dXM9J+W+heinguWvnycsIHJvdW5kcz0wOwogICAgZnVuY3Rpb24gcmVhZCgpewogICAgICBpZihyb3VuZHM+PTMgfHwgc3RhdHVzIT09J+W+heinguWvnycpcmV0dXJuOwogICAgICByb3VuZHMrKzsKICAgICAgc25hcHNob3Q9e3ZlcnNpb24sdmFsdWV9OwogICAgICBsb2c9J+eciycrcm93K3ZhbHVlOwogICAgICBzdGF0dXM9J+etieaooeWei+aPkOiuric7CiAgICB9CiAgICBmdW5jdGlvbiBwcm9wb3NlKCl7CiAgICAgIGlmKHN0YXR1cyE9PSfnrYnmqKHlnovmj5Dorq4nKXJldHVybjsKICAgICAgY29uc3QgYT1uZXQucHJlZGljdChsb2cpLm5leHQ7CiAgICAgIGxvZys9YTsKICAgICAgLy8g5qih5Z6L5Y+q5o+Q6K6u44CC6L+Z6YeM5pyJ54us56uL5LiU57K+56Gu55qE6KeE5YiZ5qOA5p+l77yM5LiN5pS+6KGM5Lu75oSP6L6T5Ye644CCCiAgICAgIHN0YXR1cz0gYT09PXRlYWNoZXIoc25hcHNob3QudmFsdWUpPyfnrYnnqIvluo/moLjpqownOifmi6bmiKrplJnor6/mj5Dorq4nOwogICAgfQogICAgZnVuY3Rpb24gY2hhbmdlKCl7CiAgICAgIGlmKHN0YXR1cyE9PSfnrYnnqIvluo/moLjpqownKXJldHVybjsKICAgICAgdmFsdWU9dmFsdWU9PT0n57y6Jz8n6Zu2Jzon57y6JzsKICAgICAgdmVyc2lvbisrOwogICAgfQogICAgZnVuY3Rpb24gYXBwbHkoKXsKICAgICAgaWYoc3RhdHVzIT09J+etieeoi+W6j+aguOmqjCcpcmV0dXJuOwogICAgICBpZih2ZXJzaW9uIT09c25hcHNob3QudmVyc2lvbilsb2crPSflj5gnOwogICAgICBlbHNlIHsKICAgICAgICBpZihsb2cuYXQoLTEpPT09J+aghycmJnZhbHVlPT09J+e8uicpe21hcmtlZD10cnVlO3ZlcnNpb24rK30KICAgICAgICBsb2crPSfmiJAnOwogICAgICB9CiAgICAgIHN0YXR1cz0n562J5qih5Z6L6K+75Zue5omnJzsKICAgIH0KICAgIGZ1bmN0aW9uIGRlY2lkZSgpewogICAgICBpZihzdGF0dXMhPT0n562J5qih5Z6L6K+75Zue5omnJylyZXR1cm47CiAgICAgIGNvbnN0IG5leHQ9bmV0LnByZWRpY3QobG9nKS5uZXh0LCByZXBseT1sb2cuYXQoLTEpOwogICAgICBsb2crPW5leHQ7CiAgICAgIGlmKG5leHQ9PT0n55yLJyYmcmVwbHk9PT0n5Y+YJykgc3RhdHVzPXJvdW5kczwzPyflvoXop4Llr58nOifpooTnrpfogJflsL0nOwogICAgICBlbHNlIGlmKG5leHQ9PT0n5YGcJyYmcmVwbHk9PT0n5oiQJyYmbWFya2VkPT09KHZhbHVlPT09J+e8uicpKXN0YXR1cz0n5aSN5qC46YCa6L+HJzsKICAgICAgZWxzZSBzdGF0dXM9J+WbnuaJp+S4jeespu+8jOS6pOS6uuWkhOeQhic7CiAgICB9CiAgICByZXR1cm4ge3JlYWQscHJvcG9zZSxjaGFuZ2UsYXBwbHksZGVjaWRlLAogICAgICBpbnNwZWN0OigpPT4oe3Jvdyx2YWx1ZSx2ZXJzaW9uLGxvZyxtYXJrZWQsc3RhdHVzLHJvdW5kc30pfTsKICB9CiAgZ2xvYmFsVGhpcy5Qb2xpY3lEZW1vPXtjcmVhdGUsc2Vzc2lvbixjb3JwdXMsdm9jYWJ9OwogIGlmKHR5cGVvZiBkb2N1bWVudD09PSd1bmRlZmluZWQnKXsKICAgIGNvbnN0IG5ldD1jcmVhdGUoNDIpOwogICAgZm9yKGxldCBpPTA7aTw2MDtpKyspbmV0LnN0ZXAoKTsKICAgIGNvbnN0IHRlc3Q9c2Vzc2lvbihuZXQsJ+eUsicsJ+e8uicpOwogICAgZm9yKGxldCBpPTA7aTwzO2krKyl7CiAgICAgIHRlc3QucmVhZCgpO3Rlc3QucHJvcG9zZSgpOwogICAgICBpZihpPT09MCl0ZXN0LmNoYW5nZSgpOyAvLyDms6jph4rmjonvvIzor5Xor5XooajmoLzmsqHmnInooqvkurrmlLnliqjnmoTmg4XlhrUKICAgICAgdGVzdC5hcHBseSgpO3Rlc3QuZGVjaWRlKCk7CiAgICAgIGNvbnN0IHI9dGVzdC5pbnNwZWN0KCk7CiAgICAgIGNvbnNvbGUubG9nKHIpOwogICAgICBpZihyLnN0YXR1cyE9PSflvoXop4Llr58nKWJyZWFrOwogICAgfQogIH0KfSkoKTsK" download="policy.js">下载源码</a><small>本页可改 · JavaScript</small></div><textarea aria-label="policy 可编辑代码" spellcheck="false" wrap="off" rows="19">// 课堂实验：从示范轨迹学会提议动作。网络与 minigpt.js 同构，语料和词表不同。
+// 先看最前面的训练数据和最末尾的 session，再深入中间的模型。
+// 在 Node 中运行 node policy.js。所有操作都只改动下面的局部对象。
+(() =&gt; {
+  &#39;use strict&#39;;
+  const start=&#39;▸&#39;, vocab=[start,...&#39;看甲乙缺零有标略成变停&#39;];
+  const corpus=[];
+  const teacher=state=&gt;state===&#39;缺&#39;?&#39;标&#39;:&#39;略&#39;;
+  for(const row of &#39;甲乙&#39;)for(const state of &#39;缺零有&#39;)for(const reply of &#39;成变&#39;){
+    corpus.push(&#39;看&#39;+row+state+teacher(state)+reply+(reply===&#39;成&#39;?&#39;停&#39;:&#39;看&#39;));
+  }
+  const T = 6, D = 12, H = 24, C = vocab.length;
+
+  // 一维数组表示向量，二维数组逐行存放。W 的每一行生成一个输出分量。
+  const rows = (n, fn) =&gt; Array.from({ length: n }, (_, i) =&gt; fn(i));
+  const zeros = n =&gt; Array(n).fill(0);
+  const dot = (x, y) =&gt; x.reduce((s, v, i) =&gt; s + v * y[i], 0);
+  const add = (x, y) =&gt; x.map((v, i) =&gt; v + y[i]);
+  function accumulate(dst, src, a = 1) {
+    for (let i = 0; i &lt; dst.length; i++) dst[i] += a * src[i];
+  }
+  function softmax(logits) {
+    const peak = Math.max(...logits);
+    const exps = logits.map(v =&gt; Math.exp(v - peak));
+    const sum = exps.reduce((s, v) =&gt; s + v, 0);
+    return exps.map(v =&gt; v / sum);
+  }
+  function rms(x) {
+    const scale = 1 / Math.sqrt(dot(x, x) / x.length + 1e-5);
+    return x.map(v =&gt; v * scale);
+  }
+  function rmsBack(x, dy) {
+    const scale = 1 / Math.sqrt(dot(x, x) / x.length + 1e-5);
+    const y = rms(x), correction = dot(dy, y) / x.length;
+    return dy.map((v, i) =&gt; scale * (v - y[i] * correction));
+  }
+  function encode(text) {
+    return [...text].map(ch =&gt; {
+      const id = vocab.indexOf(ch);
+      if (id &lt; 0) throw new Error(&#39;词表外字符：&#39; + ch);
+      return id;
+    });
+  }
+
+  function create(seed = 42, texts = corpus) {
+    // 可复现的伪随机初始化。学习率与网络宽度可以在此修改。
+    const lr = 0.025;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) &gt;&gt;&gt; 0;
+      return seed / 4294967296;
+    }
+    const shapes = {
+      token: [C, D], pos: [T, D], Q: [D, D], K: [D, D],
+      V: [D, D], O: [D, D], up: [H, D], down: [D, H], head: [C, D]
+    };
+    const keys = Object.keys(shapes);
+    function bank(init) {
+      const out = {};
+      for (const k of keys) {
+        const [n, m] = shapes[k];
+        out[k] = rows(n, () =&gt; rows(m, () =&gt; init(m)));
+      }
+      return out;
+    }
+    const W = bank(m =&gt; (2 * random() - 1) / Math.sqrt(m));
+    const G = bank(() =&gt; 0), M = bank(() =&gt; 0), V2 = bank(() =&gt; 0);
+    const count = Object.values(shapes).reduce((n, [r, c]) =&gt; n + r * c, 0);
+    let steps = 0;
+    function linear(k, x) { return W[k].map(row =&gt; dot(row, x)); }
+    function linearBack(k, x, dy) {
+      const dx = zeros(x.length);
+      for (let i = 0; i &lt; dy.length; i++) {
+        accumulate(G[k][i], x, dy[i]);   // dW += dy · xᵀ
+        accumulate(dx, W[k][i], dy[i]);  // dx  = Wᵀ · dy
+      }
+      return dx;
+    }
+
+    // 1. 一次并行预测每个位置的下一个字。hide 只供推理时的遮挡实验。
+    function forward(ids, hide = -1) {
+      if (!ids.length || ids.length &gt; T) throw new Error(&#39;输入需为 1 到 6 个符号&#39;);
+      if (hide === 0) throw new Error(&#39;第一个位置至少需要看见一个键&#39;);
+      const X = ids.map((id, i) =&gt; add(W.token[id], W.pos[i]));
+      const N = X.map(rms);
+      const Q = N.map(n =&gt; linear(&#39;Q&#39;, n));
+      const K = N.map(n =&gt; linear(&#39;K&#39;, n));
+      const V = N.map(n =&gt; linear(&#39;V&#39;, n));
+      const seq = ids.map((_, t) =&gt; {
+        // j &gt; t 的键根本不进数组。屏蔽发生在 softmax 之前。
+        const scores = rows(t + 1, j =&gt;
+          j === hide ? -Infinity : dot(Q[t], K[j]) / Math.sqrt(D));
+        const A = softmax(scores);
+        const mix = zeros(D);
+        for (let j = 0; j &lt;= t; j++) accumulate(mix, V[j], A[j]);
+        const R = add(X[t], linear(&#39;O&#39;, mix));  // 第一次残差
+        const S = rms(R);
+        const F = linear(&#39;up&#39;, S).map(v =&gt; Math.max(0, v));
+        const Y = add(R, linear(&#39;down&#39;, F));    // 第二次残差
+        const Z = rms(Y);
+        const p = softmax(linear(&#39;head&#39;, Z));
+        return { A, mix, R, S, F, Y, Z, p };
+      });
+      return { ids, X, N, Q, K, V, seq };
+    }
+
+    // 2. 按逆序求导。先合并所有查询对同一个 K、V 的梯度，再传回输入。
+    function backward(cache, targets, weight) {
+      const { ids, X, N, Q, K, V, seq } = cache;
+      const blank = () =&gt; rows(ids.length, () =&gt; zeros(D));
+      const dQ = blank(), dK = blank(), dV = blank(), dX = blank();
+      seq.forEach(({ A, mix, R, S, F, Y, Z, p }, t) =&gt; {
+        const dLogits = p.map((v, i) =&gt; weight * (v - Number(i === targets[t])));
+        const dY = rmsBack(Y, linearBack(&#39;head&#39;, Z, dLogits));
+        const dF = linearBack(&#39;down&#39;, F, dY);
+        const dS = linearBack(&#39;up&#39;, S, dF.map((v, i) =&gt; F[i] &gt; 0 ? v : 0));
+        const dR = add(dY, rmsBack(R, dS));
+        accumulate(dX[t], dR);                 // R = X + O · mix
+        const dMix = linearBack(&#39;O&#39;, mix, dR);
+        const dA = A.map((_, j) =&gt; dot(dMix, V[j]));
+        const mean = dot(A, dA);
+        for (let j = 0; j &lt;= t; j++) {
+          const dDot = A[j] * (dA[j] - mean) / Math.sqrt(D);
+          accumulate(dV[j], dMix, A[j]);
+          accumulate(dQ[t], K[j], dDot);
+          accumulate(dK[j], Q[t], dDot);
+        }
+      });
+      ids.forEach((id, i) =&gt; {
+        const dN = linearBack(&#39;Q&#39;, N[i], dQ[i]);
+        accumulate(dN, linearBack(&#39;K&#39;, N[i], dK[i]));
+        accumulate(dN, linearBack(&#39;V&#39;, N[i], dV[i]));
+        accumulate(dX[i], rmsBack(X[i], dN));
+        accumulate(G.token[id], dX[i]);        // 同字跨位置、跨样本累加
+        accumulate(G.pos[i], dX[i]);
+      });
+    }
+
+    // 3. 全部样本为一批，输入右边的字是目标。所有位置取平均。
+    const batch = texts.map(text =&gt; {
+      const y = encode(text);
+      if (y.length !== T) throw new Error(&#39;每个训练样本须含六个字符&#39;);
+      return { x: encode(start + text).slice(0, -1), y };
+    });
+    function loss(grad = false) {
+      if (grad) for (const k of keys) for (const row of G[k]) row.fill(0);
+      const weight = 1 / (batch.length * T);
+      let value = 0;
+      for (const { x, y } of batch) {
+        const cache = forward(x);
+        cache.seq.forEach((r, t) =&gt; { value -= weight * Math.log(r.p[y[t]]); });
+        if (grad) backward(cache, y, weight);
+      }
+      return value;
+    }
+
+    // 4. Adam。更新完成后再调用 loss() 可读取新权重的损失。
+    function step() {
+      const previous = loss(true);
+      steps++;
+      const a = 0.9, b = 0.999, c1 = 1 - a ** steps, c2 = 1 - b ** steps;
+      for (const k of keys) {
+        W[k].forEach((row, i) =&gt; {
+          for (let j = 0; j &lt; row.length; j++) {
+            const g = G[k][i][j];
+            const m = M[k][i][j] = a * M[k][i][j] + (1 - a) * g;
+            const v = V2[k][i][j] = b * V2[k][i][j] + (1 - b) * g * g;
+            row[j] -= lr * (m / c1) / (Math.sqrt(v / c2) + 1e-8);
+          }
+        });
+      }
+      return previous;
+    }
+
+    // 5. 只取最后一行分布，选概率最大的字，拼回前缀。
+    function predict(prefix, hide = -1) {
+      const { seq } = forward(encode(start + prefix), hide);
+      const { p, A } = seq.at(-1);
+      return { p, A, next: vocab[p.indexOf(Math.max(...p))], seq };
+    }
+    function generate(prefix, hide = -1) {
+      let text = prefix;
+      while ([...text].length &lt; T &amp;&amp; !text.endsWith(&#39;。&#39;)) {
+        const { next } = predict(text, hide);
+        if (next === start) break;
+        text += next;
+      }
+      return text;
+    }
+    return { W, G, count, forward, loss, step, predict, generate, get steps() { return steps; } };
+  }
+
+
+  function session(net,row=&#39;甲&#39;,value=&#39;缺&#39;){
+    let version=1, marked=false, snapshot, log=&#39;&#39;, status=&#39;待观察&#39;, rounds=0;
+    function read(){
+      if(rounds&gt;=3 || status!==&#39;待观察&#39;)return;
+      rounds++;
+      snapshot={version,value};
+      log=&#39;看&#39;+row+value;
+      status=&#39;等模型提议&#39;;
+    }
+    function propose(){
+      if(status!==&#39;等模型提议&#39;)return;
+      const a=net.predict(log).next;
+      log+=a;
+      // 模型只提议。这里有独立且精确的规则检查，不放行任意输出。
+      status= a===teacher(snapshot.value)?&#39;等程序核验&#39;:&#39;拦截错误提议&#39;;
+    }
+    function change(){
+      if(status!==&#39;等程序核验&#39;)return;
+      value=value===&#39;缺&#39;?&#39;零&#39;:&#39;缺&#39;;
+      version++;
+    }
+    function apply(){
+      if(status!==&#39;等程序核验&#39;)return;
+      if(version!==snapshot.version)log+=&#39;变&#39;;
+      else {
+        if(log.at(-1)===&#39;标&#39;&amp;&amp;value===&#39;缺&#39;){marked=true;version++}
+        log+=&#39;成&#39;;
+      }
+      status=&#39;等模型读回执&#39;;
+    }
+    function decide(){
+      if(status!==&#39;等模型读回执&#39;)return;
+      const next=net.predict(log).next, reply=log.at(-1);
+      log+=next;
+      if(next===&#39;看&#39;&amp;&amp;reply===&#39;变&#39;) status=rounds&lt;3?&#39;待观察&#39;:&#39;预算耗尽&#39;;
+      else if(next===&#39;停&#39;&amp;&amp;reply===&#39;成&#39;&amp;&amp;marked===(value===&#39;缺&#39;))status=&#39;复核通过&#39;;
+      else status=&#39;回执不符，交人处理&#39;;
+    }
+    return {read,propose,change,apply,decide,
+      inspect:()=&gt;({row,value,version,log,marked,status,rounds})};
+  }
+  globalThis.PolicyDemo={create,session,corpus,vocab};
+  if(typeof document===&#39;undefined&#39;){
+    const net=create(42);
+    for(let i=0;i&lt;60;i++)net.step();
+    const test=session(net,&#39;甲&#39;,&#39;缺&#39;);
+    for(let i=0;i&lt;3;i++){
+      test.read();test.propose();
+      if(i===0)test.change(); // 注释掉，试试表格没有被人改动的情况
+      test.apply();test.decide();
+      const r=test.inspect();
+      console.log(r);
+      if(r.status!==&#39;待观察&#39;)break;
+    }
+  }
+})();
+</textarea><pre aria-live="polite" data-log>改动参数后点运行，或按 Ctrl + Enter。</pre></details>
+<details class="callout tip"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18v-1c0-3-5-4-5-9a8 8 0 0 1 16 0c0 5-5 6-5 9v1zm1 3h4m-3 2h2m-1-5v-7m-3-2 3 2 3-2"/></svg>把同一套动作改成失败实验</summary><div class="callout-body"><p>把末尾的 <code>if(i===0)test.change()</code> 改为每次都执行 <code>test.change()</code>，留意预算耗尽时是否还会写入。再去掉改动并将起始状态设为“零”。在没有触碰原分数的前提下，最终标记应当为空。</p>
+<p>页面上的准确数只检查模型在给定正确上下文时能不能同时预测两步。它不是对未知环境的泛化测试。若第一步错了，第二步甚至可能走到训练时没有出现过的状态。应按整条任务轨迹另做验收。</p>
+</div></details><h2 id="与真正的桌面智能体还有多远">与真正的桌面智能体还有多远<a class="anchor" aria-label="Link to this section" href="#%E4%B8%8E%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%A1%8C%E9%9D%A2%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%98%E6%9C%89%E5%A4%9A%E8%BF%9C">¶</a></h2><p>本页用程序把表格压缩成三个字，跳过了画面理解。单字动作省去了坐标、窗口和手势。两种回执只区分成功和版本变化，没有模拟延迟和通信中断。这个微型策略模型会在浏览器里训练，示范数据由程序按规则生成，不包含在线强化学习。下一页的<a href="../skydive/index.html">实时桌面实验</a>将增加连续反馈和中途改口。它仍是机制模拟，不能用来推断商业模型的内部权重。</p>
+<p>参考 <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer" class="external">Transformer</a>、<a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noreferrer" class="external">ReAct</a> 与 <a href="https://openai.com/index/computer-using-agent/" target="_blank" rel="noreferrer" class="external">OpenAI Computer-Using Agent</a>。</p>
+</div><nav class="st-next" aria-label="接着读"><a href="../memory/index.html">状态与记忆 ↗</a><a href="../guard/index.html">授权与停止 ↗</a><a href="../agent/index.html">回主线 · 让智能体反复校验 →</a></nav></article><nav class="pager" aria-label="相邻章节"><a class="prev" href="../guard/index.html" aria-label="上一篇 执行前检查，批准了什么，结果又是什么"><svg class="ic ic-left" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H3m7-7-7 7 7 7"></path></svg><span><small>LLM 技术栈</small>执行前检查，批准了什么，结果又是什么</span></a><a class="next" href="../skydive/index.html" aria-label="下一篇 12　Skydive，边看屏幕边执行"><span><small>LLM 技术栈</small>12　Skydive，边看屏幕边执行</span><svg class="ic ic-right" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h17m-7-7 7 7-7 7"></path></svg></a></nav></main><nav class="outline" aria-label="本页目录"><strong><svg class="ic ic-list" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12"></path></svg>本页目录</strong><a href="#%E6%B2%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%B8%AA%E7%BD%91%E7%BB%9C%E6%8D%A2%E4%B8%80%E4%BB%BD%E6%95%99%E6%9D%90">沿用同一个网络，换一份教材</a><a href="#%E4%BB%8E%E5%93%AA%E5%87%A0%E8%A1%8C%E4%BB%A3%E7%A0%81%E5%BC%80%E5%A7%8B%E7%9C%8B">从哪几行代码开始看</a><a href="#%E4%B8%8E%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%A1%8C%E9%9D%A2%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%98%E6%9C%89%E5%A4%9A%E8%BF%9C">与真正的桌面智能体还有多远</a></nav></div><footer class="foot"><div><div class="signature"><a href="../../../index.html">大语言模型<span class="curly">{</span>手册<span class="curly">}</span></a><small>从任务到交付</small><small class="copyright">Ruishen © 2026</small></div><div><strong><a href="../../workflow/index.html">LLM 能力工作流</a></strong><a href="../../workflow/part4/index.html">按任务选模型</a><a href="../../workflow/part5/ch10/index.html">六种基本工作流</a><a href="../../workflow/tools/lab-failure/index.html">故障恢复演练</a></div><div><strong><a href="../index.html">LLM 技术栈</a></strong><a href="../token/index.html">分词与编码</a><a href="../train/index.html">训练与损失</a><a href="../agent/index.html">智能体循环</a></div><div><strong><a href="../../computer-stack/index.html">计算机技术栈</a></strong><a href="../../computer-stack/logic/index.html">从开关到加法器</a><a href="../../computer-stack/kernel/index.html">系统调用</a><a href="../../computer-stack/index.html#brief">给 Agent 派活</a></div></div></footer><dialog id="search" aria-label="搜索手册"><div class="search-field"><svg class="ic ic-search" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"></path></svg><input type="search" placeholder="搜索专题与章节" aria-label="搜索文章" autocomplete="off" spellcheck="false"></div><div class="results" aria-live="polite"></div></dialog><button class="backtop" hidden aria-label="回到顶部"><svg class="ic ic-top" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7m-7-7v16"></path></svg></button><div class="toast" role="status" hidden></div><script defer src="../../../assets/Shell.astro_astro_type_script_index_0_lang.DCfZGF61.js"></script></body></html>

@@ -1,0 +1,574 @@
+[
+  {
+    "id": "language",
+    "label": "Language",
+    "page": "world",
+    "score": 100,
+    "device": "Text interface + language model",
+    "tasks": [
+      {
+        "name": "Receive a short passage",
+        "rating": 2,
+        "limit": "Only readable text already supplied counts.",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "Rewrite a notice",
+        "rating": 2,
+        "limit": "Check each sentence for preserved times and negation.",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "Extract fields",
+        "rating": 2,
+        "limit": "Valid output structure can still contain incorrect values.",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "Classify by example",
+        "rating": 2,
+        "limit": "Fix the labels. Resolve ambiguity separately.",
+        "url": "https://developers.openai.com/api/docs/guides/text"
+      },
+      {
+        "name": "Ask follow-ups and revise",
+        "rating": 2,
+        "limit": "Keep prior context and check revisions for dropped constraints.",
+        "url": "https://openai.com/index/hello-gpt-4o/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reason": "Digital text is the reference. It can be copied, searched and tokenized directly. A passage supplies its own next-token targets. The initial FineWeb corpus contained about 15 trillion tokens.",
+      "sources": [
+        [
+          "FineWeb",
+          "https://arxiv.org/abs/2406.17557"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "vision",
+    "label": "Vision",
+    "page": "vision",
+    "score": 95,
+    "device": "Camera or file + vision encoder",
+    "tasks": [
+      {
+        "name": "Receive a photo",
+        "rating": 2,
+        "limit": "Requires adequate lighting and a complete image.",
+        "url": "https://ai.google.dev/gemini-api/docs/image-understanding"
+      },
+      {
+        "name": "Recognize familiar objects",
+        "rating": 2,
+        "limit": "The training distribution affects labels.",
+        "url": "https://ai.google.dev/gemini-api/docs/image-understanding"
+      },
+      {
+        "name": "Read a clear screenshot",
+        "rating": 2,
+        "limit": "Resizing can make small text illegible.",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "name": "Locate a tilted control",
+        "rating": 1,
+        "limit": "Coordinates can be imprecise. Check scale and boundaries.",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      },
+      {
+        "name": "Count crowded objects exactly",
+        "rating": 1,
+        "limit": "Repetition and occlusion cause confusion. Verify by region.",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "reason": "Cameras are widespread and image files are easy to decode. LAION-5B indexed about 5.85 billion image–text pairs. Web captions often omit locations, occlusion and causes of change.",
+      "sources": [
+        [
+          "LAION-5B",
+          "https://laion.ai/blog/laion-5b/"
+        ],
+        [
+          "Open Images",
+          "https://storage.googleapis.com/openimages/web/factsfigures_v7.html"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "audio",
+    "label": "Hearing",
+    "page": "audio",
+    "score": 90,
+    "device": "Microphone or recording + audio model",
+    "tasks": [
+      {
+        "name": "Receive a recording",
+        "rating": 2,
+        "limit": "The recording must contain the target sound.",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "Transcribe clear speech",
+        "rating": 2,
+        "limit": "Replay unfamiliar words and homophones.",
+        "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+      },
+      {
+        "name": "Identify common ambient sounds",
+        "rating": 1,
+        "limit": "Stick to familiar sound classes. Avoid inferring the cause from sound alone.",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "Segment speech by speaker",
+        "rating": 1,
+        "limit": "Overlapping speech interferes with separation.",
+        "url": "https://ai.google.dev/gemini-api/docs/audio"
+      },
+      {
+        "name": "Timestamp each word",
+        "rating": 1,
+        "limit": "Boundaries are approximate and depend on the tool and version.",
+        "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        5,
+        4,
+        4
+      ],
+      "reason": "Microphones and recording formats are widespread. AudioSet lists about 2.08 million human-labeled ten-second clips. Overlapping voices, distant sources and exact event times are harder to label. This score covers recordings only.",
+      "sources": [
+        [
+          "AudioSet",
+          "https://research.google.com/audioset/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "touch",
+    "label": "Touch",
+    "page": "body",
+    "score": 40,
+    "device": "Tactile array or force sensor",
+    "tasks": [
+      {
+        "name": "Detect contact",
+        "rating": 2,
+        "limit": "Distinguish static loading from external force.",
+        "url": "https://assets.robotiq.com/website-assets/support_documents/document/FT_Sensor_Instruction_Manual_PDF_20190315.pdf#page=71"
+      },
+      {
+        "name": "Describe deformation on contact",
+        "rating": 1,
+        "limit": "Results vary with sensor material and optical path.",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "Estimate force distribution",
+        "rating": 1,
+        "limit": "Sensors need calibration and have limited range.",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "Detect slipping",
+        "rating": 1,
+        "limit": "Depends on continuous signals and contact conditions.",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      },
+      {
+        "name": "Generalize touch to arbitrary points across the body",
+        "rating": 0,
+        "limit": "Fingertip experiments alone cannot establish this.",
+        "url": "https://ai.meta.com/blog/fair-robotics-open-source"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "reason": "Tactile arrays are specialized. Sparsh used over 460,000 tactile frames, many of which can belong to a single contact. Changing the surface, optics or sensor often requires recalibration.",
+      "sources": [
+        [
+          "Sparsh",
+          "https://sparsh-ssl.github.io/"
+        ],
+        [
+          "TacVerse",
+          "https://arxiv.org/abs/2606.25877"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "proprio",
+    "label": "Proprioception",
+    "page": "body",
+    "score": 55,
+    "device": "Joint encoders + kinematic model",
+    "tasks": [
+      {
+        "name": "Read joint positions",
+        "rating": 2,
+        "limit": "Align zero points, directions and units first.",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+      },
+      {
+        "name": "Locate the tip of a known robot arm",
+        "rating": 2,
+        "limit": "Requires known link geometry and coordinate transformations.",
+        "url": "https://github.com/ros/robot_state_publisher"
+      },
+      {
+        "name": "Estimate joint load under force",
+        "rating": 1,
+        "limit": "The device may omit torque data.",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+      },
+      {
+        "name": "Adjust after tripping",
+        "rating": 1,
+        "limit": "Applies to a policy on a specific four-legged platform.",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "Adapt to any replacement limb without calibration",
+        "rating": 0,
+        "limit": "Changing geometry invalidates previous parameters.",
+        "url": "https://github.com/ros/robot_state_publisher"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "reason": "Encoders record joint states. ROS standardizes fields and units, but joint layouts and robot geometry still need alignment. DROID collected about 76,000 demonstrations across 564 scenes.",
+      "sources": [
+        [
+          "ROS JointState",
+          "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/JointState.msg"
+        ],
+        [
+          "DROID",
+          "https://droid-dataset.github.io/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "balance",
+    "label": "Balance",
+    "page": "body",
+    "score": 70,
+    "device": "Inertial measurement unit + state estimator",
+    "tasks": [
+      {
+        "name": "Measure rotation",
+        "rating": 2,
+        "limit": "Calibrate bias and check timestamps.",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+      },
+      {
+        "name": "Estimate tilt at rest",
+        "rating": 2,
+        "limit": "Assumes negligible linear acceleration. This alone cannot establish heading.",
+        "url": "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+      },
+      {
+        "name": "Stabilize after a disturbance",
+        "rating": 1,
+        "limit": "Only the specific platform and policy count.",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "Cross loose terrain",
+        "rating": 1,
+        "limit": "Demonstrated on a limited range of surfaces.",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      },
+      {
+        "name": "Recover from unfamiliar falls under any load",
+        "rating": 0,
+        "limit": "Field demonstrations cannot guarantee recovery across loads and postures.",
+        "url": "https://leggedrobotics.github.io/rl-blindloco/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "reason": "Phones and watches routinely record acceleration and angular velocity. Units are shared, but orientation, mounting and drift need correction. Activity labels seldom identify the onset of imbalance and recovery.",
+      "sources": [
+        [
+          "UCI HHAR",
+          "https://archive.ics.uci.edu/dataset/344/heterogeneity%2Bactivity%2Brecognition"
+        ],
+        [
+          "ROS IMU",
+          "https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Imu.msg"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "intero",
+    "label": "Interoception",
+    "page": "body",
+    "score": 55,
+    "device": "Physiological sensors + estimation software",
+    "tasks": [
+      {
+        "name": "Track heart rate changes",
+        "rating": 2,
+        "limit": "Fit and movement affect optical signals.",
+        "url": "https://support.apple.com/en-us/120277"
+      },
+      {
+        "name": "Estimate breathing rate during sleep",
+        "rating": 2,
+        "limit": "Only the specified device and state count.",
+        "url": "https://www.apple.com/ca/newsroom/2021/06/watchos-8-brings-new-access-connectivity-and-mindfulness-features-to-apple-watch/"
+      },
+      {
+        "name": "Distinguish hunger or thirst from stress by heart rate",
+        "rating": 0,
+        "limit": "A proxy cannot uniquely identify the cause.",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      },
+      {
+        "name": "Reconstruct visceral sensations across people",
+        "rating": 0,
+        "limit": "Measurements cannot directly capture subjective experience.",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      },
+      {
+        "name": "Reproduce human homeostasis in full",
+        "rating": 0,
+        "limit": "A few measurements fall well short of system-wide regulation.",
+        "url": "https://www.nccih.nih.gov/about/nccih-strategic-plan-2021-2025/top-scientific-priorities/interoception-research"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "reason": "This row covers measured physiology. Large heart-rate and ECG collections exist, with access restrictions on some data. An ECG trace does not directly label the intensity of hunger or thirst.",
+      "sources": [
+        [
+          "SensorLM",
+          "https://research.google/blog/sensorlm-learning-the-language-of-wearable-sensors/"
+        ],
+        [
+          "PTB-XL",
+          "https://physionet.org/content/ptb-xl/1.0.3/"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "smell",
+    "label": "Smell",
+    "page": "chem",
+    "score": 25,
+    "device": "Gas sensor array + classifier",
+    "tasks": [
+      {
+        "name": "Record gas responses",
+        "rating": 1,
+        "limit": "The apparatus requires controlled conditions.",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "Distinguish known gases",
+        "rating": 1,
+        "limit": "Only a limited set of gas classes is known.",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "Compare responses across concentrations",
+        "rating": 1,
+        "limit": "Sensor drift affects comparisons.",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      },
+      {
+        "name": "Separate arbitrary odor mixtures",
+        "rating": 0,
+        "limit": "Single-molecule predictions cannot guarantee performance on mixtures.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898014/"
+      },
+      {
+        "name": "Recognize across devices over time without calibration",
+        "rating": 0,
+        "limit": "Long-term drift requires a separate test.",
+        "url": "https://archive.ics.uci.edu/dataset/224/gas"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "reason": "Only gas-array measurements count. SmellNet records 50 base substances and 43 controlled mixtures. Sensors drift and everyday mixtures are sparsely covered. Molecular formulas and written descriptions are excluded.",
+      "sources": [
+        [
+          "SmellNet",
+          "https://github.com/MIT-MI/SmellNet"
+        ],
+        [
+          "UCI Gas Sensor Drift",
+          "https://archive.ics.uci.edu/dataset/270/gas%2Bsensor%2Barray%2Bdrift%2Bdataset"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "taste",
+    "label": "Taste",
+    "page": "chem",
+    "score": 20,
+    "device": "Liquid sensor + classifier",
+    "tasks": [
+      {
+        "name": "Capture a liquid response",
+        "rating": 1,
+        "limit": "The sample must contact a specialized device.",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "Distinguish sample beverages",
+        "rating": 1,
+        "limit": "Only beverage types already tested count.",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "Compare sample dilution",
+        "rating": 1,
+        "limit": "Known formulations and conditions simplify comparison.",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      },
+      {
+        "name": "Predict the overall flavor of any new dish",
+        "rating": 0,
+        "limit": "Flavor also involves smell, mouthfeel and temperature.",
+        "url": "https://openstax.org/books/psychology-2e/pages/5-summary"
+      },
+      {
+        "name": "Reproduce individual preferences across populations",
+        "rating": 0,
+        "limit": "The experiment measured liquids. Individual preferences remain unknown.",
+        "url": "https://www.psu.edu/news/research/story/matter-taste-electronic-tongue-reveals-ai-inner-thoughts"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reason": "Only liquid-sensor readings count. MicroBeTa recorded seven hours of beverage signals over three days. Electrodes, temperature and cleaning affect measurements. Recipes cannot supply readings for a particular drink.",
+      "sources": [
+        [
+          "MicroBeTa",
+          "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.771480/full"
+        ],
+        [
+          "Zenodo",
+          "https://zenodo.org/records/5457501"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "action",
+    "label": "Movement",
+    "page": "body",
+    "score": 60,
+    "device": "Action policy + controller + actuator",
+    "tasks": [
+      {
+        "name": "Execute a single-joint command",
+        "rating": 2,
+        "limit": "The platform must support the command.",
+        "url": "https://www.unitree.com/opensource/"
+      },
+      {
+        "name": "Move at a set speed",
+        "rating": 2,
+        "limit": "Only basic control within specified limits counts.",
+        "url": "https://www.unitree.com/opensource/"
+      },
+      {
+        "name": "Grasp a target using vision",
+        "rating": 1,
+        "limit": "Training tasks and hardware must match.",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      },
+      {
+        "name": "Adjust when an object moves",
+        "rating": 1,
+        "limit": "Demonstrated on specific robots.",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      },
+      {
+        "name": "Use any new body immediately",
+        "rating": 0,
+        "limit": "Transfer across platforms still requires adaptation and verification.",
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+      }
+    ],
+    "digitization": {
+      "ratings": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "reason": "Movement is an output. We count real trajectories linking observations, actions and subsequent states. Open X-Embodiment pools over a million trajectories across 22 robot embodiments. Action semantics vary, and failures and recoveries are unevenly represented.",
+      "sources": [
+        [
+          "Open X-Embodiment",
+          "https://robotics-transformer-x.github.io/"
+        ],
+        [
+          "DROID",
+          "https://droid-dataset.github.io/droid/the-droid-dataset.html"
+        ]
+      ]
+    }
+  }
+]

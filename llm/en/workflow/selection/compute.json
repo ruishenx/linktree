@@ -1,0 +1,196 @@
+{
+  "asOf": "2026-12-23",
+  "published": "2026-09-09",
+  "source": "Epoch AI, Data on AI chip users",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "methodology": "https://epoch.ai/data/ai-chip-users-documentation/methodology",
+  "sourceUrl": "https://epoch.ai/data/ai-chip-users",
+  "csvUrl": "https://epoch.ai/data/ai_chip_users_year_end_by_lab.csv",
+  "csvSha256": "a42673451e91a9896ed285ec74f66442473c07f9fedc89695a75ef3e4701169c",
+  "reference": "NVIDIA HGX B300, single GPU",
+  "h100SxmFP8DenseTFLOPS": 1979,
+  "b300FP8DenseTFLOPS": 4500,
+  "h100Source": "https://www.nvidia.com/en-eu/data-center/h100/",
+  "b300Source": "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5",
+  "pointOrder": [
+    "p05",
+    "median",
+    "p95"
+  ],
+  "description": "Epoch AI estimates of lab compute availability for research, training and online inference, converted by dense FP8 peak per GPU. The original H100e series uses 16-bit figures for hardware without 8-bit support. Adapted from Epoch AI. Converted estimates cannot establish procurement quantities, compute for one training run or actual throughput.",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "series": [
+    {
+      "lab": "OpenAI",
+      "points": [
+        {
+          "date": "2023-12-31",
+          "h100e": [
+            70131.45706056355,
+            102534.71096180622,
+            136201.42880654646
+          ],
+          "b300e": [
+            30842.26,
+            45092.49,
+            59898.36
+          ]
+        },
+        {
+          "date": "2024-12-31",
+          "h100e": [
+            276938.3521681225,
+            386218.7101238488,
+            486056.6393925586
+          ],
+          "b300e": [
+            121791.33,
+            169850.41,
+            213756.91
+          ]
+        },
+        {
+          "date": "2025-12-31",
+          "h100e": [
+            1251477.0828997404,
+            1743439.8493869188,
+            2185142.3455992746
+          ],
+          "b300e": [
+            550371.81,
+            766726.1,
+            960977.04
+          ]
+        }
+      ]
+    },
+    {
+      "lab": "Google DeepMind",
+      "points": [
+        {
+          "date": "2024-12-31",
+          "h100e": [
+            214143.6362592907,
+            420334.47667409095,
+            775030.4133149517
+          ],
+          "b300e": [
+            94175.61,
+            184853.76,
+            340841.15
+          ]
+        },
+        {
+          "date": "2025-12-31",
+          "h100e": [
+            1008220.4725750112,
+            1583429.9538668268,
+            2548755.702786412
+          ],
+          "b300e": [
+            443392.96,
+            696357.31,
+            1120886.12
+          ]
+        }
+      ]
+    },
+    {
+      "lab": "Anthropic",
+      "points": [
+        {
+          "date": "2024-12-31",
+          "h100e": [
+            145189.55328493097,
+            208559.98299904328,
+            298183.1495345837
+          ],
+          "b300e": [
+            63851.14,
+            91720.05,
+            131134.32
+          ]
+        },
+        {
+          "date": "2025-12-31",
+          "h100e": [
+            842241.6260268212,
+            1189573.8857074357,
+            1716534.7037994058
+          ],
+          "b300e": [
+            370399.15,
+            523148.16,
+            754893.82
+          ]
+        }
+      ]
+    },
+    {
+      "lab": "Meta Superintelligence Labs",
+      "points": [
+        {
+          "date": "2024-12-31",
+          "h100e": [
+            123667.98345628983,
+            247706.7361251794,
+            480076.0743148279
+          ],
+          "b300e": [
+            54386.43,
+            108935.92,
+            211126.79
+          ]
+        },
+        {
+          "date": "2025-12-31",
+          "h100e": [
+            606301.475799089,
+            996228.0602346028,
+            1637712.6527012342
+          ],
+          "b300e": [
+            266637.92,
+            438118.96,
+            720229.63
+          ]
+        }
+      ]
+    },
+    {
+      "lab": "SpaceXAI",
+      "points": [
+        {
+          "date": "2024-12-31",
+          "h100e": [
+            171066.07146658262,
+            203366.31755523162,
+            237382.2215257479
+          ],
+          "b300e": [
+            75231.06,
+            89435.99,
+            104395.43
+          ]
+        },
+        {
+          "date": "2025-12-31",
+          "h100e": [
+            587268.4845382306,
+            634792.6058833487,
+            786632.5928349933
+          ],
+          "b300e": [
+            258267.63,
+            279167.68,
+            345943.53
+          ]
+        }
+      ]
+    }
+  ]
+}
