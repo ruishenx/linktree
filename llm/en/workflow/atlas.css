@@ -832,3 +832,10 @@ html:has(.wf-drawer[open]) {
     padding-inline: 0;
   }
 }
+.wf-filters.fit-filters {grid-template-columns:repeat(3,minmax(0,1fr))}
+.fit-filters label,.fit-filters + .wf-output .wf-box{min-width:0;overflow-wrap:anywhere}
+.fit-filters + .wf-output .wf-box small{display:block;max-width:100%}
+@media (max-width:720px) {
+  .wf-filters.fit-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fit-filters + .wf-output .wf-box{padding:6px 3px}
+}

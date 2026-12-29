@@ -6,7 +6,7 @@ order: 10
 
 Use these starting points to discover models and verify requirements by service region, account and task. A listing does not grant access for a particular region or account.
 
-Go directly to [ARC results for 17 organizations](../part4/ch07.md), [parameters and local capacity](../part4/ch08.md) or [availability during international outages](../part5/outage.md). For mainland endpoints, separately confirm the actual inference region and upstream dependencies.
+Go directly to [ARC results by setting](../part4/ch07.md), [parameters and local capacity](../part4/ch08.md) or [availability during international outages](../part5/outage.md). For mainland endpoints, separately confirm the actual inference region and upstream dependencies.
 
 ## Check the provider, then register the version
 

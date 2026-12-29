@@ -353,68 +353,43 @@
     });
   }
   function route(el) {
-    const picker = (k, label, opts) =>
-      `<label>${label}<select name="${k}">${opts.map((x, i) => `<option value="${i}">${x}</option>`).join('')}</select></label>`;
-    el.innerHTML =
-      heading('Filter routes by constraints', guide('lab-grade', 'Find level')) +
-      `<div class="wf-filters">${picker(
-        't',
-        'Task level',
-        levels.map((x, i) => 'T' + i + ' · ' + x),
-      )}${picker('p', 'Data access', ['Local only', 'Approved cloud', 'Local and mainland China cloud'])}${picker('l', 'Local test', ['Passed', 'Failed or unknown'])}${picker('a', 'External action', ['Read or draft', 'Irreversible write'])}</div><div class="wf-output"></div>`;
-    const field = (k) => $(`[name="${k}"]`, el);
-    field('t').value = '2';
+    const {L,model,choose,assess,plan,auxOnly}=window.bookFit;
+    const picker=(k,label,options,initial=0)=>`<label>${label}<select name="${k}">${options.map((x,i)=>`<option value="${i}" ${i===initial?'selected':''}>${x}</option>`).join('')}</select></label>`;
+    el.innerHTML=heading(L('三路适配度','Compare the three routes'),guide('lab-grade',L('先判级','Find level')))+
+    '<div class="wf-filters fit-filters">'+
+    picker('t',L('任务等级','Task'),levels.map((x,i)=>'T'+i+' · '+x),2)+
+    picker('r',L('指令与参考','Evidence'),L(['R0 意图','R1 要求','R2 原件与样例','R3 反例与验收'],['R0 Intent','R1 Brief','R2 Examples','R3 Checks']),2)+
+    picker('grant',L('愿意授权','Discretion'),L(['A0 照做','A1 局部调整','A2 自选方法','A3 限步探索'],['A0 Fixed','A1 Local edits','A2 Methods','A3 Explore']),2)+
+    picker('p',L('数据范围','Data access'),L(['仅限本地','允许获批云端','本地及中国大陆云'],['Local only','Approved cloud','Local and mainland China']),1)+
+    picker('l',L('本地实测','Local test'),L(['达标','未达标或未知'],['Passed','Unknown or failed']),1)+
+    picker('a',L('外部动作','Action'),L(['只读或草稿','不可逆写入'],['Read or draft','Irreversible write']))+
+    '</div><div class="wf-output"></div>';
+    const read=k=>+$(`[name="${k}"]`,el).value;
     function paint() {
-      const grade = +field('t').value,
-        cloud = !!+field('p').value,
-        local = !+field('l').value,
-        write = !!+field('a').value,
-        normal = grade > 0 && grade < 6;
-      const scope = +field('p').value;
-      const candidates = [
-        [],
-        ['Qwen3-8B Q4_K_M', 'DeepSeek V4.1 Flash 1214 · Thinking off', 'GPT-6.2 Sol · Low'],
-        ['Qwen3.5-9B', 'DeepSeek V4.1 Flash 1214 · Low', 'Gemini 4 Neon · Low'],
-        ['Qwen3.5-9B quotes + program', 'DeepSeek V4.1 Flash 1214 · High', 'Claude Opus 5.6 · Max'],
-        ['Qwen3.5-9B + human', 'Kimi K3.1 Pro + tests', 'GPT-6.3 Astra · Max'],
-        ['Qwen3.8-27B + human', 'Qwen4-Max + Kimi K3.1 Pro', 'Gemini 4 Carbon · Medium + review'],
-        [],
-      ];
-      const items = ['Local model', 'Mainland cloud', 'Global cloud'].map((s, i) => {
-        const ok = normal && (i === 0 ? local : i === 1 ? cloud : scope === 1);
-        const text = !normal ? 'No dispatch needed' : ok ? candidates[grade][i] : i ? 'Out of scope' : 'Failed';
-        return `<div class="wf-box ${ok ? 'yes' : 'off'}">${s}<small>${text}</small></div>`;
+      const t=read('t'),r=read('r'),a=read('grant'),access=[2,0,1][read('p')],checked=1-read('l'),write=read('a');
+      const aux=auxOnly(t,r),hold=access===2&&!checked;
+      const params={tier:t,r,aLevel:a,access,checked,write};
+      const url=i=>path('part4')+'?'+new URLSearchParams({...params,zone:i});
+      const items=L(['国际云','大陆云','本地模型'],['International cloud','Mainland cloud','Local model']).map((n,i)=>{
+        const key=choose(t,r,a,i,0,0)[0], fit=assess(key,t,r,a), denied=i<access, pending=i===2&&!checked;
+        const status=denied?L('未授权','Blocked'):pending?L('待本机验收','Retest locally'):aux?L('仅辅助','Assist only'):L('可试用','Trial');
+        const value=`<strong>${n}</strong><small>${model[key].name}</small><small>${L('独立','Solo')} ${fit.direct.value} · ${L('协作','Assist')} ${fit.support.value}</small><small>${status}</small>`;
+        return denied?`<div class="wf-box off">${value}</div>`:`<a href="${url(i)}" class="wf-box ${pending?'off':'yes'}">${value}</a>`;
       });
-      const zone = [2, 0, 1][scope],
-        job = [6, 0, 1, 2, 3, 5, 7][grade];
-      const next = `<span><a href="${path('part4')}?job=${job}&zone=${zone}">Refine choice →</a> <a href="${path('outage')}?tier=${grade}&zone=${scope ? 1 : 2}">Outage test →</a></span>`;
-      const decision =
-        grade === 6
-          ? 'Owner sets goals'
-          : grade === 0
-            ? 'Deterministic program'
-            : !local && !cloud
-              ? 'Pause · Human review'
-              : `Candidate M${grade} · Matched trial`;
-      const instructions =
-        (write ? 'Require separate approval before execution. Reconcile after timeouts. ' : 'Provide verifiable output only. ') +
-        (cloud ? 'Compare approved endpoints only.' : 'No cloud fallback allowed.');
-      $('.wf-output', el).innerHTML =
-        normal && (cloud || local)
-          ? fork(`T${grade} · ${levels[grade]}`, items, decision) + msg(instructions, next)
-          : `<div class="wf-case-text">T${grade} · ${levels[grade]}</div>` +
-            fork(
-              decision,
-              normal
-                ? ['<div class="wf-box no">Wait for local recovery</div>', '<div class="wf-box no">Escalate to authorized staff</div>']
-                : [`<div class="wf-box next">${grade === 6 ? 'Sign off goals and limits' : 'Check input and assertions'}</div>`],
-            ) +
-            msg(instructions, next);
+      const decision=t===6?L('负责人确定目标','Owner sets goals'):t===0?L('程序复算','Verify in code'):r<2?L('先补材料','Request evidence'):L('同题验证','Matched trial');
+      const s=plan(t,r,a);
+      const note=(hold?L('暂停派单，先完成本地测试。','Hold. Verify locally first. '):'')+
+        (aux?s.action+' '+s.gate:L('辅助时只做“','Support scope: “')+s.label+L('”。','”. '))+
+        (write?L('任何写入先独立审批。','Approve writes separately. '):'')+
+        L('分值为 0–100 的试选建议，未授权路线仅供对照。','Fit is a 0–100 trial rubric. Blocked routes are hypothetical.');
+      const next=`<span><a href="${url(access)}">${L('细选配置与查看算式','Settings and scoring')} →</a>　<a href="${path('outage')}?${new URLSearchParams({...params,zone:access===2?2:1})}">${L('断网压测','Outage drill')} →</a></span>`;
+      $('.wf-output',el).innerHTML=fork(`T${t} · ${levels[t]} · R${r} · A${a}`,items,decision)+msg(note,next);
       schedule();
     }
-    el.onchange = paint;
+    el.onchange=paint;
     paint();
   }
+
   function failure(el) {
     const cases = [
       [

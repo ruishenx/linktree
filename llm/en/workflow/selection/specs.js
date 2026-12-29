@@ -10,9 +10,9 @@
   const presets = [
     ['Smaller, higher score', 'Qwen3.6-27B', 'Qwen3.6-35B-A3B'],
     ['Both 27B', 'Qwen3.8-27B', 'Qwen3.6-27B'],
-    ['Both activate 17B', 'Llama 4 Scout', 'Llama 4 Maverick'],
+    ['gpt-oss', 'gpt-oss-20b', 'gpt-oss-120b'],
     ['Local 16 GB', 'Qwen3-8B', 'Qwen3-32B'],
-    ['Reasoning budget', 'DeepSeek-V4-Flash (Preview)', 'DeepSeek-V4-Pro (Preview)'],
+
   ].filter(([, a, b]) => [a, b].every((name) => data.some((d) => d.model === name)));
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -165,11 +165,6 @@
       const links = node('div', 'sp-refs');
       if (d.date) links.append(node('span', '', d.date));
       links.append(link(d.url, 'Source →'));
-      if (['GLM-5.3', 'GLM-5.2', 'GLM-5.1'].includes(d.model))
-        links.append(link('https://docs.z.ai/guides/llm/' + d.model.toLowerCase(), 'Context →'));
-      if (['MiniMax M2', 'MiniMax M2.5'].includes(d.model))
-        links.append(link(d.url + '/raw/main/config.json', 'Config →'));
-      if (d.model === 'MiniMax M2.5') links.append(link(d.url + '/discussions/15', 'Team note →'));
       return links;
     });
     const [a, b] = selected;
@@ -187,9 +182,8 @@
     else if (name === 'Both 27B')
       takeaway =
         'Qwen reports Terminal Bench 2.1 scores of 73.0% for 3.8 and 63.4% for 3.6. Equal parameter counts still call for testing earlier tasks.';
-    else if (name === 'Both activate 17B')
-      takeaway =
-        'Both activate 17B per step, but Maverick has roughly 3.7 times as many parameters as Scout. Check that all weights fit before measuring tokens per second.';
+    else if (name === 'gpt-oss')
+      takeaway = 'Check the actual MXFP4 weights, cache and supported kernels before trying a longer context.';
     else if (name === 'Local 16 GB')
       takeaway =
         bits === 16
@@ -199,9 +193,7 @@
             '-bit weights alone are estimated at ' +
             fmt(size(b)) +
             ' GB. Check the actual file and free VRAM.';
-    else if (name === 'Reasoning budget')
-      takeaway =
-        'DeepSeek reports 71.2%, 87.4% and 88.1% for V4-Flash on GPQA Diamond with reasoning off, High and Max. Try High first and measure whether Max justifies its extra cost.';
+
     interpretation.replaceChildren(node('strong', '', 'Next'), document.createTextNode(takeaway));
     if (['Smaller, higher score', 'Both 27B', 'Reasoning budget'].includes(name))
       interpretation.append(link(a.url, 'Provider results →'));

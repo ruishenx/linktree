@@ -57,153 +57,10 @@
     ],
     ['Goals and values', 'Confirm the owner, trade-offs, prohibited actions and conditions for deferral.', 'Stop without authority. People retain responsibility for decisions.'],
   ];
-  const chip = {
-    d: ['DeepSeek V4.1 Flash 1214', 'High', 'ARC-2 · 78.89%', 'a2'],
-    dl: ['DeepSeek V4.1 Flash 1214', 'Low', 'ARC-2 · 73.19%', 'a2'],
-    dm: ['DeepSeek V4.1 Flash 1214', 'Max', 'ARC-2 · 80.83%', 'a2'],
-    ds: ['DeepSeek V4.1 Flash 1214', 'Thinking off', 'Test speed and quotation fidelity', 'a2'],
-    s: ['GPT-6.2 Sol', 'High', 'ARC-2 · 85.83%', 'a2'],
-    sl: ['GPT-6.2 Sol', 'Low', 'Check batch omission rates first', 'a2'],
-    g: ['Gemini 4 Neon', 'Low', 'ARC-2 · 93.75%', 'a2'],
-    o: ['Claude Opus 5.6', 'Max', 'ARC-2 · 95.42%', 'a2'],
-    ax: ['GPT-6.3 Astra', 'XHigh', 'ARC-3 standard · 73.40%', 'a3'],
-    a: ['GPT-6.3 Astra', 'Max', 'ARC-3 standard · 82.96% †', 'a3'],
-    am: ['GPT-6.3 Astra', 'Max', 'ARC-2 · 95.83% †', 'a2'],
-    u: ['Claude Opus 5.6', 'Max', 'ARC-3 standard · 81.42%', 'a3'],
-    c: ['Gemini 4 Carbon', 'Medium', 'ARC-2 · 94.17% †', 'a2'],
-    z: ['GLM-5.3-Flash', 'Max', 'ARC-2 · 65.83%', 'a2'],
-    q: [
-      'Qwen4-Max',
-      'Thinking',
-      'Test vision and tools. ARC pending',
-      'https://help.aliyun.com/zh/model-studio/qwen4-max',
-    ],
-    k: [
-      'Kimi K3.1 Pro',
-      'Fixed tools',
-      'Terminal test · 64.14%',
-      'https://www.vals.ai/benchmarks/terminal-bench-4-1',
-    ],
-    kd: [
-      'Kimi K3.1 Pro',
-      'Locate the source first',
-      'Check long citations. ARC pending',
-      'https://platform.kimi.com/docs/get-api-key',
-    ],
-    x: ['Qwen3-8B', 'Q4_K_M', 'About 5.03 GB · One short input', 'memory'],
-    y: ['Qwen3.5-9B', 'Local quantization', 'Check VRAM and vision components', 'specs'],
-    w: ['Qwen3.8-27B', 'Local quantization', 'Large memory or layer offloading', 'specs'],
-    p: ['Deterministic program', 'Fixed rules', 'Run locally and compare exactly', ''],
-    h: ['Human review', 'Owner', 'Retain originals and sign-off', ''],
-    wait: ['Pause delivery', 'Await recovery', 'Mark stale material as outdated', ''],
-  };
-  // Each pair is a starting hypothesis, not a product endorsement or a benchmark-to-M conversion.
-  const jobs = [
-    {
-      t: 1,
-      label: 'Extract receipt or email fields',
-      why: 'For fixed formats, let the model quote text and a program check the format. Reserve high reasoning effort for difficult messages.',
-      flow: 0,
-      pairs: ['ds sl', 'dl s', 'ds dl', 'dl z', 'x y', 'y x'],
-    },
-    {
-      t: 2,
-      label: 'Infer new categories',
-      why: 'Check edge cases instead of response length. Start at low effort and reserve unseen samples for the second candidate.',
-      flow: 1,
-      pairs: ['dl s', 'g o', 'dl z', 'dm q', 'x y', 'y w'],
-    },
-    {
-      t: 3,
-      label: 'Resolve conflicting documents',
-      why: 'Provide identical clauses and counterexamples. Check original quotations before judging reasoning about exceptions. Treat these failures separately.',
-      flow: 4,
-      pairs: ['s g', 'o am', 'd kd', 'kd q', 'y w', 'w y'],
-    },
-    {
-      t: 4,
-      label: 'Repository repair and testing',
-      why: 'Prepare a project copy, dependencies and evaluation scripts. Have each candidate reproduce the same error before comparing repository pass rates.',
-      flow: 3,
-      pairs: ['k u', 'a u', 'd k', 'k q', 'y h', 'w h'],
-    },
-    {
-      t: 4,
-      label: 'Explore an unfamiliar interface',
-      why: 'Allow only a test environment. Specify the goal and stopping rules. Without state feedback, let a person act and the model interpret screenshots.',
-      flow: 5,
-      pairs: ['ax u', 'u a', 'dm q', 'q k', 'y h', 'w h'],
-    },
-    {
-      t: 5,
-      label: 'Compare research hypotheses',
-      why: 'Each candidate looks for evidence that could disprove the initial hypothesis. Accept only claims verifiable against sources or experiments.',
-      flow: 2,
-      pairs: ['c kd', 'am o', 'dm kd', 'kd q', 'y h', 'w h'],
-    },
-    {
-      t: 0,
-      label: 'Calculate and verify',
-      why: 'Calculate directly with complete inputs. Gather missing source data first. Use the model only to help inspect unstructured input.',
-      flow: 0,
-      pairs: Array(6).fill('p h'),
-    },
-    {
-      t: 6,
-      label: 'Resolve goals and authorize',
-      why: 'Name an owner first. A model can list options. People decide which risks to accept.',
-      flow: 1,
-      pairs: Array(6).fill('h wait'),
-    },
-  ];
-  const jump = (k) => $('[data-jump="' + k + '"]').getAttribute('href');
   const idx = (name, n, d) => {
     const s = query.get(name);
     return s !== null && /^\d+$/.test(s) && +s < n ? +s : d;
   };
-  function picker(root) {
-    const labels = ['Approved global endpoints', 'Mainland China only', 'Existing local models'];
-    root.innerHTML = `<div class="pk-controls">${select(
-      'job',
-      'Task',
-      jobs.map((j) => 'T' + j.t + ' · ' + j.label),
-      idx('job', jobs.length, 2),
-    )}${select('zone', 'Available services', labels, idx('zone', 3, 0))}${select('priority', 'Priority', ['Control cost', 'Favor quality'], idx('priority', 2, 0))}</div><div aria-live="polite" data-plan></div>`;
-    const val = (k) => +root.querySelector('[name=' + k + ']').value;
-    function draw() {
-      const job = jobs[val('job')],
-        t = job.t,
-        zone = val('zone'),
-        p = val('priority');
-      const pair = job.pairs[zone * 2 + p].split(' '),
-        active = t > 0 && t < 6;
-      const card = (k, i) => {
-        const [name, effort, hint, ref] = chip[k];
-        const to = ref.startsWith('http')
-          ? ref
-          : ref.startsWith('a')
-            ? jump('ch07') + '?model=' + encodeURIComponent(name) + '&bench=' + ref
-            : jump('ch08') + '?view=' + ref;
-        return `<div class="pk-model"><small>${i ? (t === 5 ? 'Independent review' : 'Compare or take over') : 'Try first'} · ${effort}</small><strong>${name}</strong>${ref ? `<a href="${to}">${hint} →</a>` : `<span>${hint}</span>`}</div>`;
-      };
-      const planUrl = jump('ch09') + '?tier=' + t + '&a=' + pair[0] + '&b=' + pair[1];
-      const caveat =
-        zone === 2
-          ? 'Use downloaded, verified models only. With 16 GB of VRAM, try 8B on short inputs first. Escalate to a person if weights, memory or vision components are missing.'
-          : zone === 1
-            ? 'Assumes mainland services and authentication work. Flag unavailable overseas originals as missing.'
-            : 'Try only endpoints available to your account with approved regions and data permissions.';
-      root.querySelector('[data-plan]').innerHTML =
-        `<div class="pk-path"><div class="pk-badge">T${t} ${profiles[t][0]}${active ? ' → Test M' + t : ''}</div>
-  <div class="pk-pair">${pair.map(card).join('')}</div></div>
-  <p class="pk-intro">${job.why}</p>
-  <dl class="pk-how"><dt>Acceptance criteria</dt><dd>${profiles[t][1]}</dd><dt>When to switch</dt><dd>${profiles[t][2]}</dd></dl>
-  <div class="pk-actions">${active ? `<a class="pk-primary" href="${planUrl}">Test both candidates →</a><a href="${jump('ch10')}?flow=${job.flow}">See workflow</a>` : ''}<a href="${jump('outage')}?tier=${t}&zone=${zone === 2 ? 2 : 1}">Simulate an international outage</a></div>
-  <p class="pk-note">${active ? caveat : 'No model rating is needed here.'} ${active && zone === 2 && t >= 3 ? 'Assign local models verifiable substeps only, with human review.' : ''}${pair.some((k) => chip[k][2].includes('†')) ? ' † Coverage warning. Select the score for details.' : ''} ${active && zone !== 2 ? 'Use scores for screening only. They cannot predict success on this task.' : ''}</p>`;
-    }
-    root.addEventListener('change', draw);
-    draw();
-  }
   function memory(el) {
     el.innerHTML = `<div class="pk-controls">${select('tokens', 'Tokens per request', ['4,096', '8,192', '16,384', '32,768'], 3)}${select('lanes', 'Concurrent requests', ['1', '2', '4'])}${input('cap', 'Free VRAM (GiB)', 14, 0.1, 4096, 0.1)}</div><div data-mem-result aria-live="polite"></div>`;
     const show = () => {
@@ -221,7 +78,6 @@
     el.addEventListener('input', show);
     show();
   }
-  if ($('[data-choose]')) picker($('[data-choose]'));
   if ($('[data-memory]')) {
     memory($('[data-memory]'));
     function open(view) {
@@ -232,31 +88,29 @@
     }
     all('[data-metric]').forEach((el) => (el.onclick = () => open(el.dataset.metric)));
     const v = query.get('view');
-    open(['memory', 'specs'].includes(v) ? v : 'power');
+    open(['power', 'specs'].includes(v) ? v : 'memory');
   }
 
   // Compare the exact two approved configurations on one task family. No data leaves the page.
   function testbench(el) {
-    const tier = idx('tier', 6, 3) || 3;
-    const name = (key, defaultName) => {
-      const k = query.get(key);
-      return Object.hasOwn(chip, k) ? chip[k].slice(0, 2).join(' · ') : defaultName;
-    };
+    const tier = idx('tier', 7, 3);
+    const brief = window.bookTrial;
+    const name = (k,fallback) => brief.labels?.[k==='a'?0:1] || fallback;
     const row = (id, field, def, min = 0, step = 1, max = 1e9) =>
       `<tr><th scope="row">${field}</th>${['a', 'b'].map((key, i) => `<td><input type="number" aria-label="${key.toUpperCase()} ${field}" required name="${id + key}" min="${min}" max="${max}" step="${step}" value="${def[i]}"></td>`).join('')}</tr>`;
     el.innerHTML = `<form class="pk-form">
    <div class="pk-controls">${select(
      'tier',
-     'Test task',
-     profiles.slice(1, 6).map((x, i) => 'T' + (i + 1) + ' · ' + x[0]),
-     tier - 1,
+     'Task (change to reselect)',
+     profiles.map((x, i) => 'T' + i + ' · ' + x[0]),
+     tier,
    )}
    ${input('n', 'Jobs in batch', 100, 1)}${input('goal', 'Min. accepted %', 95, 0, 100, 0.1)}
    ${input('time', 'P95 limit (s)', 60, 0.01, 1e9, 0.01)}${input('hour', 'Review rate (CNY/h)', 60, 0, 1e9, 0.01)}
    <label>Sample and version notes<input name="note" type="text" placeholder="Batch, tools, date" maxlength="200"></label></div>
    <div class="pk-rubric"></div>
    <table class="pk-matrix"><thead><tr><th>Two setups</th>${['a', 'b'].map((k, i) => `<th scope="col"><input aria-label="Candidate ${k.toUpperCase()} version and effort" maxlength="100" name="name${k}" value="${escape(name(k, i ? 'Candidate B' : 'Candidate A'))}" required></th>`).join('')}</tr></thead>
-   <tbody>${row('pass', 'Accepted', ['', ''])}${row('bad', 'Hard-limit violations', ['', ''])}${row('p95', 'P95 latency (s)', ['', ''], 0, 0.01)}${row('cost', 'Call cost (CNY)', ['', ''], 0, 0.0001)}${row('human', 'Review minutes', ['', ''], 0, 0.01)}</tbody></table>
+   <tbody>${row('pass', 'Accepted', ['', ''])}${row('bad', 'Hard-limit violations', ['', ''])}${row('p95', 'P95 latency (s)', ['', ''], 0, 0.01)}${row('cost', 'Batch extras (CNY)', ['', ''], 0, 0.0001)}${row('fixed', 'Monthly share (CNY)', [0, 0], 0, 0.01)}${row('volume', 'Jobs per month', [100,100], 1)}${row('human', 'Review minutes', ['', ''], 0, 0.01)}</tbody></table>
    <div class="pk-actions">${button('sample', 'Load fictional example')}${button('reset', 'Clear')}${button('save', 'Export trial JSON')}</div>
    <div class="pk-result" aria-live="polite"></div>
    <p class="pk-note">Accepted jobs exclude hard-limit violations. Count retries, tools and fallback costs. Avoid charging review minutes twice. P95 is the time within which 95% of requests finish. Inputs stay on this page.</p>
@@ -268,13 +122,16 @@
     form.onsubmit = (e) => e.preventDefault();
     let example = false;
     const draw = () => {
-      const t = v('tier') + 1;
-      el.querySelector('.pk-rubric').textContent = 'M' + t + ' Candidate · ' + profiles[t][1];
+      const t = v('tier');
+      el.querySelector('.pk-rubric').textContent = brief.assist
+        ? 'Count accepted support outputs only. The full task requires a separate check.'
+        : t===5&&window.bookFit.demand(t,brief.r,brief.a).brainstorm?'Screen for variety, flag unsupported assumptions and time the human review.':profiles[t][1];
       const fail = (msg) => {
         out.textContent = msg;
         el.querySelector('[data-do=save]').disabled = true;
         return null;
       };
+      if ((v('fixeda')>0&&v('volumea')<v('n'))||(v('fixedb')>0&&v('volumeb')<v('n'))) return fail('Monthly jobs must cover the batch.');
       if (!form.checkValidity())
         return fail('Enter two sets of measurements or load the example to explore how violations, latency and review change your choice.');
       const n = v('n'),
@@ -283,29 +140,33 @@
         const passed = v('pass' + k),
           critical = v('bad' + k),
           latency = v('p95' + k),
-          cost = v('cost' + k),
+          extras = v('cost' + k), fixed = v('fixed' + k), volume = v('volume' + k),
+          cost = extras + n * fixed / volume,
           minutes = v('human' + k),
           name = f('name' + k).value.trim();
         if (!name || passed + critical > n)
           return fail('Complete the model names. Accepted jobs plus violations cannot exceed the batch size.');
         const per = passed ? (cost + (minutes * v('hour')) / 60) / passed : null;
         const issues = [];
+        if (!brief.assist && brief.r < 2) issues.push('Incomplete brief');
         if (critical) issues.push('Hard limit violated');
         if (passed * 100 < n * v('goal') || !passed) issues.push('Quality too low');
         if (latency > v('time')) issues.push('Too slow');
-        records.push({ name, passed, critical, latency, cost, minutes, per, issues, key: k.toUpperCase() });
+        records.push({ name, passed, critical, latency, extras, fixed, volume, cost, minutes, per, issues, key: k.toUpperCase() });
       }
       const sorted = records.filter((r) => !r.issues.length).sort((a, b) => a.per - b.per);
       const decision = !sorted.length
         ? 'Both failed. Inspect errors before decomposing the task.'
         : sorted.length === 2 && Math.abs(sorted[0].per - sorted[1].per) < 1e-9
           ? 'Both pass at equal cost per accepted job. Compare new failures.'
-          : `Retest ${sorted[0].key} · ${sorted[0].name} first. Treat it as an M${t} candidate only for this T${t} task.`;
+          : `Retest ${sorted[0].key} · ${sorted[0].name} for “${brief.scope}” only.`;
       out.innerHTML = `<b>${example ? 'Fictional example · ' : ''}${escape(decision)}</b>${records.map((r) => `<p>${r.key} ${pct(r.passed / n)} accepted · ${r.per === null ? 'none accepted' : '¥' + short(r.per) + '/accepted job'} · ${r.issues.join(', ') || 'Meets criteria'}</p>`).join('')}`;
       el.querySelector('[data-do=save]').disabled = false;
       return {
         example,
-        task: 'T' + t,
+        task: 'T' + t, judgment: window.judgment?.meta(window.judgment.input), referenceLevel:brief.r, requestedFreedom:brief.a, trialLimit:brief.cap, access:brief.zone,
+        permittedFrom:brief.access,scope:brief.scope,supportOnly:brief.assist,
+        trialFit: !example && records.every((v,i)=>v.name===brief.labels[i]) ? brief.scores : null,
         n,
         minPercent: v('goal'),
         p95Limit: v('time'),
@@ -316,6 +177,13 @@
       };
     };
     form.oninput = draw;
+    f('tier').onchange=()=>{
+      const back=new URL(document.querySelector('[data-jump="part4"]').href);
+      const {ca,cb,mode,ra0,rb0,ra1,rb1,ra2,rb2,...settings}=brief.params;
+      back.search=new URLSearchParams({...settings,basis:0,tier:v('tier')});
+      location.href=back.href;
+    };
+    f('tier').parentElement.title='Changing tasks returns to selection';
     form.onclick = (e) => {
       const action = e.target.dataset.do;
       if (action === 'sample') {
@@ -351,42 +219,46 @@
   if ($('[data-testbench]')) testbench($('[data-testbench]'));
 
   const recovery = [
-    [
-      'Full substitution with program and data',
-      'Run local boundary cases and checksums first. Give a cutoff time if live inputs are missing.',
-      'Recompute with identical code and inputs.',
-    ],
-    [
-      'Try substitution first',
-      'DeepSeek V4.1 Flash 1214 with thinking off extracts fields. Verify amounts with a program.',
-      'Qwen3-8B Q4_K_M. Compare each field with the source.',
-    ],
-    [
-      'Limit labels first',
-      'DeepSeek V4.1 Flash 1214 High versus GLM-5.3-Flash Max. Escalate ambiguity.',
-      'Qwen3.5-9B with local labeled examples. Abstain at low confidence.',
-    ],
-    [
-      'Separate evidence from rules',
-      'Qwen4-Max and MiniMax M4 extract and check evidence respectively. A program applies rules.',
-      '8B/9B extracts, a program applies rules. Cross-check with 27B if already deployed.',
-    ],
-    [
-      'Partial, environment-dependent',
-      'For repositories, start with Kimi K3.1 Pro and have Qwen4-Max review. Rerun hidden tests without remote dependencies.',
-      'The model suggests changes and a person applies them step by step. Without a build cache, provide a draft patch only.',
-    ],
-    [
-      'Keep verifiable research steps',
-      'Kimi K3.1 Pro and Qwen4-Max propose competing hypotheses independently. A person checks the originals and decides.',
-      'Use existing papers and models for critical review. Without fresh sources, supply only hypotheses with a cutoff date.',
-    ],
-    ['People retain authority', 'The owner revisits priorities, risks and acceptable delays.', 'The owner signs off under the offline plan.'],
-  ];
+  [
+    "Recompute in code",
+    "Check local inputs and scripts.",
+    "Repeat boundary tests offline."
+  ],
+  [
+    "Preserve extraction",
+    "Use DeepSeek V4.1 Flash in WorkBuddy for quotes.",
+    "Extract with Qwen3-8B Q4_K_M."
+  ],
+  [
+    "Keep fixed labels",
+    "Try Kimi K3.2 Flash Standard. Escalate ambiguity.",
+    "Retest DeepSeek-R1-Distill-Qwen-14B on local examples."
+  ],
+  [
+    "Deliver evidence",
+    "Use DeepSeek V4 Pro and Qwen4-Max in WorkBuddy for exceptions.",
+    "gpt-oss-20b lists evidence. Code applies agreed rules."
+  ],
+  [
+    "Troubleshoot on a copy",
+    "Kimi K3.1 Pro High drafts a patch. A human runs hidden tests.",
+    "gpt-oss-20b suggests a fix. A human executes. Missing dependencies mean draft only."
+  ],
+  [
+    "Keep verifiable research",
+    "Kimi K3.1 Pro and Qwen4-Max propose opposite hypotheses.",
+    "Qwen3-8B finds counterexamples in dated local sources."
+  ],
+  [
+    "Owner decides",
+    "Obtain approval of goals and limits.",
+    "Check offline authorization."
+  ]
+];
   function outage(el) {
     const demoSteps = [0, 1, 2, 3, 5, 7, 0];
     const i = idx('tier', 7, 4),
-      local = query.get('zone') === '2';
+      local = window.bookTrial.zone === 2;
     el.innerHTML = `<div class="pk-controls">${select(
       'tier',
       'Task',
@@ -405,30 +277,8 @@
       out = el.querySelector('[data-impact]'),
       find = (k) => el.querySelector('[name=' + k + ']'),
       v = (k) => +find(k).value;
-    const observations = [
-      ['With identical code and input, switching models causes no gap.', 'If the fixed program runs, all existing data can be recomputed locally.'],
-      [
-        'MiniMax-M3 trails Grok 4.3 Medium by 0.4 points on the same IFBench table. Lenient scoring cannot replace strict field checks.',
-        'Qwen3.5-9B scored 91.5 on provider-reported IFEval. Measure strict field acceptance on the local quantized release.',
-      ],
-      [
-        'No directly comparable Chinese classification test is available here. Retest paired examples the baseline distinguished and count new mistakes.',
-        'Use local samples and labels. Measure backlog from escalated ambiguities separately. General instruction scores cannot establish classification accuracy.',
-      ],
-      [
-        'MiniMax-M4 beats GPT-6.3 Astra by 0.72 points in financial research and trails by 5.40 in Excel modeling. Both allow partial credit.',
-        'Qwen3.5-9B scored 55.2 on provider-reported LongBench v2. Extract by segment before accepting conclusions about a whole document.',
-      ],
-      [
-        'In terminal testing Kimi K3.1 Pro trails GPT-6.3 Astra by 7.58 points. MiniMax-M4 trails by 26.77.',
-        'In provider-reported Terminal Bench 2.1 results Qwen3.8-27B trails Opus 4.6 Max by 5.2 points. Reproduction on one 16 GB GPU remains unverified.',
-      ],
-      [
-        'Financial research tests one step. Open-ended work lacks matched end-to-end tests and requires blind review and reproducible experiments.',
-        'Archived sources help challenge existing claims. Jobs requiring current overseas originals with no local copy fail under the original standard.',
-      ],
-      ['Models may organize options only. Pause if the owner is absent without an authorized alternate.', 'Check offline authorization, signing and later synchronization.'],
-    ];
+    const observations = profiles.map(row=>[row[1],row[1]]);
+    if(window.bookTrial.access===2)find('zone').options[0].disabled=true;
     const overview = el.querySelector('[data-overview]'),
       rows = el.querySelector('[data-risks]');
     const settings = [null, null];
@@ -482,8 +332,23 @@
           : blocked
             ? 'Restore prerequisites or obtain approval to change the delivery standard. Archived material can support an older account only. Keep the original task open.'
             : recovery[t][zone + 1] + (deps === 1 ? ' List jobs missing dependencies separately.' : '');
+      const brief=window.bookTrial;
+      const link=document.querySelector('.tr-context a');
+      const target=new URL(document.querySelector('[data-jump="part4"]').href);
+      const after=zone===1||brief.access===2?2:1;
+      target.search=new URLSearchParams({...window.judgment.meta(window.judgment.input),basis:t===i?window.judgment.input.basis:0,tier:t,r:brief.r,aLevel:brief.a,zone:after,access:after,checked:brief.checked,write:brief.write,mem:brief.params.mem,priority:brief.params.priority});
+      link.href=target.href;
+      const {choose,assess,model,plan}=window.bookFit;
+      const modelKey=choose(t,brief.r,brief.a,after,brief.params.mem,brief.params.priority)[0];
+      const fit=assess(modelKey,t,brief.r,Math.min(brief.a,[0,1,2,2,1,1,0][t]));
+      const cap=Math.min(fit.allowed,[0,1,2,2,1,1,0][t]);
+      document.querySelector('.tr-context').firstChild.textContent='T'+t+' · R'+brief.r+' · A'+brief.a+' → A'+cap+' · ';
+      const routeFit=`<div class="pk-proof">${model[modelKey].name} · Solo ${fit.direct.value} / Assist ${fit.support.value} points (trial only)</div>`;
+      const advice=plan(t,brief.r,brief.a);
       el.querySelector('.pk-recovery').innerHTML =
-        `<b>${heading}</b><p>${body}</p>${blocked ? '' : '<div class="pk-proof">Evidence · ' + observations[t][zone] + '</div>'}`;
+        `<b>${heading}</b><p>${brief.r<2?'Pause for sources. Simulation only. ':''}${body}</p>${blocked ? '' : '<div class="pk-proof">Evidence · ' + observations[t][zone] + '</div>'}`;
+      el.querySelector('.pk-recovery').insertAdjacentHTML('beforeend',routeFit+
+        (blocked||deps===3?'<p>Hypothetical comparison only. LLM routing is unavailable.</p>':(brief.r<2||t===0||t===6?'<p>'+advice.action+' '+advice.gate+'</p>':'')));
       overview.hidden = true;
       scenario.hidden = measured || t === 0 || t === 6;
       pair.hidden = !measured;

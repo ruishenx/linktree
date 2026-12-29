@@ -1,0 +1,113 @@
+/* Keep the paper guide independent of the narrative. */
+.security{--spruce:#125b52;--icy:#eef6f3;--ochre:#97500c;--honey:#f3c45e;--fir:#123e3c;--light-ink:#334943}
+.dark .security{--spruce:#80dcca;--icy:#172f30;--ochre:#ffcc74;--light-ink:#c8d8d3}
+@media screen and (min-width:1280px){
+  .book-grid:has(.sec-sheet,.sec-panorama){grid-template-columns:244px minmax(0,850px);max-width:1210px;gap:46px}
+}
+@media screen and (min-width:768px) and (max-width:1279px){
+ .book-grid:has(.sec-sheet,.sec-panorama){max-width:min(850px,94vw)}
+}
+.reader:has(.sec-sheet){padding-top:14px}
+.sec-sheet{margin:10px auto 0;border-top:6px solid var(--spruce);border-bottom:3px solid var(--spruce);background:var(--paper);padding:17px 0 20px}
+.sec-folio,.sec-position,.sec-actions,.sec-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.sec-folio{font-size:14px;letter-spacing:.09em;color:var(--spruce);font-weight:600}
+.sec-folio b::before{content:'';display:inline-block;height:.78em;width:.78em;background:var(--honey);margin-right:10px}
+.sec-sheet h1{font-size:clamp(2rem,4.1vw,3rem);letter-spacing:-.025em;margin:15px 0}
+.sec-rules{counter-reset:rule;line-height:1.62;color:var(--body)}
+.sec-rules>p:first-child{font-size:clamp(1.05rem,1.8vw,1.22rem);color:var(--ink);font-weight:500}
+.sec-rules>p+p{margin:9px 0 19px;color:var(--spruce);font-size:1.08rem}
+.sec-rules h2{padding:12px 0 4px;font-size:.89rem;color:var(--spruce);letter-spacing:.045em;border-top:1px solid var(--strong-edge)}
+.sec-rules .anchor{display:none}
+.sec-rules ul{padding:0 0 15px;display:grid;gap:5%;grid-template-columns:1fr 1fr;list-style:none}
+.sec-rules li{padding-left:36px;position:relative;counter-increment:rule}
+.sec-rules li::before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;top:.16rem;color:var(--ochre);font:600 1rem/1.45 var(--mono)}
+.sec-rules li strong{display:block;font-size:1.12rem;color:var(--ink);margin-bottom:2px}
+.sec-check{color:var(--ink);padding:15px 19px;background:var(--icy);border-left:4px solid var(--honey);line-height:1.65}
+.sec-check p:first-child{color:var(--spruce);font-weight:700;font-size:14px;margin-bottom:3px}
+.sec-check p+p{font-size:1.1rem;font-weight:600}
+.sec-actions{justify-content:flex-start;gap:14px 23px;margin-top:21px}
+.sec-actions a,.sec-actions button,.sec-position a,.sec-back{font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.sec-actions .sec-main,.sec-lab .sec-primary{color:#fff;background:#135f55;border-radius:5px;padding:10px 16px;text-decoration:none;font-weight:600}
+.sec-actions .sec-main:hover,.sec-lab .sec-primary:hover{background:#09453d}
+.sec-status{font-size:.9rem}
+.sec-position{color:var(--muted);font-size:.925rem;padding:9px 0;border-block:1px solid var(--edge)}
+.sec-position span:last-child{font:500 .9rem var(--mono);margin-left:auto}
+.sec-panorama{display:block;width:100%;height:auto;border-radius:4px}
+.security .prose blockquote{padding:14px 20px;background:var(--icy);border-left:4px solid var(--spruce);color:var(--light-ink)}
+.security .prose blockquote p{margin:0}
+.security .prose blockquote strong{color:var(--spruce)}
+.sec-route{display:grid;grid-template-columns:1fr 1fr;gap:23px 34px;margin-bottom:32px}
+.sec-route h3{font-size:1.1rem;border-top:2px solid var(--spruce);padding:12px 0 8px}
+.sec-route h3 small,.sec-route a span{display:inline-block;min-width:2rem;font:.89rem var(--mono);color:var(--ochre)}
+.sec-route a{display:flex;align-items:baseline;padding:9px 0;border-top:1px solid var(--edge);color:var(--link)}
+.sec-route a:hover{text-decoration:underline}
+.sec-lab{border:1px solid var(--strong-edge);border-top:3px solid var(--spruce);padding:18px 20px;margin:20px 0 30px;color:var(--body);background:var(--panel);line-height:1.6;overflow-wrap:anywhere}
+.sec-lab h3{font-size:1.12rem;color:var(--ink)}
+.sec-lab h4{font-size:1rem;color:var(--spruce);margin:12px 0 5px}
+.sec-lab .sec-line small,.sec-lab small{color:var(--muted);font-size:.875rem}
+.sec-lab .sec-line button{font-size:.91rem;color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.sec-inputs{margin-top:8px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.sec-lab label{display:grid;align-content:start;font-size:.925rem;color:var(--muted);gap:4px;min-width:0}
+.sec-lab :is(input,select,textarea){width:100%;max-width:100%;accent-color:var(--spruce);min-width:0;font:inherit;font-size:1rem}
+.sec-lab :is(select,textarea){background-color:var(--paper);color:var(--ink);border:1px solid var(--strong-edge);border-radius:4px;padding:8px;min-height:44px}
+.sec-lab select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) center,calc(100% - 12px) center;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;white-space:normal}
+.sec-lab input[type=range]{margin:0;height:42px}
+.sec-lab output{color:var(--spruce);font-weight:700}
+.sec-lab label.sec-tick{display:flex;align-items:center;gap:10px;min-height:42px;color:var(--ink)}
+.sec-lab .sec-tick input{width:19px;height:19px;flex-shrink:0;margin:0}
+.sec-lab .sec-report{margin-top:18px}
+.sec-metrics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));margin:12px 0}
+.sec-metrics div{border-top:1px solid var(--strong-edge);padding:8px 0 3px}
+.sec-metrics b{display:block;color:var(--ink);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.sec-strip{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.sec-strip span{font-size:.9rem;border:1px solid var(--edge);padding:5px 10px;background:var(--paper);border-radius:4px}
+.sec-result{padding:12px 15px;border-left:3px solid var(--spruce);background:var(--icy);color:var(--light-ink);margin-top:12px}
+.sec-result strong{color:var(--spruce)}
+.sec-lab button:not(.sec-line button){min-height:42px;padding:7px 12px;border:1px solid var(--strong-edge);border-radius:5px}
+.sec-lab button:not(.sec-primary):hover{text-decoration:underline;color:var(--link)}
+.sec-lab :disabled{opacity:.6;cursor:default}
+.sec-lab .sec-choices{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.sec-lab .sec-choices button:enabled:hover{background:var(--icy)}
+.sec-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 0;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.sec-row>strong{text-align:right;color:var(--ink)}
+.sec-row>small,.sec-row>.sec-bar{grid-column:1/-1}
+.sec-bar{background:var(--edge);height:10px;display:flex;overflow:hidden;border-radius:2px}
+.sec-bar span{background:#247f75}
+.sec-bar span+span{background:#d79a38}
+.sec-bar span+span+span{background:#8093b1}
+.sec-bar span+span+span+span{background:#ae5873}
+.sec-form label{margin:12px 0}
+.sec-form textarea{resize:vertical;min-height:72px}
+.sec-form progress{width:100%;height:10px;accent-color:var(--spruce)}
+.sec-form details{margin:18px 0;padding:11px 14px;background:var(--icy)}
+.sec-form summary{font-weight:600;color:var(--spruce)}
+@media screen and (max-width:640px){
+ .sec-rules ul,.sec-route{grid-template-columns:1fr;gap:12px}
+ .sec-rules li{padding-left:30px}
+ .sec-lab{padding:12px 14px}
+ .sec-actions{gap:12px 16px}
+ .sec-folio{font-size:.8rem}
+ .sec-position{gap:6px 12px}
+ .sec-check{padding:12px 14px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ .sec-actions,.sec-back,.sec-position,.sec-line button{display:none!important}
+ .sec-sheet{margin:0;padding:3mm 0;color:#152e2b;--spruce:#125b52;--ochre:#844400;--icy:#edf4f2;print-color-adjust:exact;break-inside:avoid}
+ .sec-sheet h1{font-size:27pt;margin:3mm 0}
+ .sec-sheet .sec-rules{font-size:10.6pt;line-height:1.42}
+ .sec-sheet .sec-rules h2{padding-top:3mm}
+ .sec-sheet .sec-rules ul{padding-bottom:3mm}
+ .sec-sheet .sec-rules li strong{font-size:12pt}
+ .sec-check p+p,.sec-rules>p:first-child,.sec-rules>p+p{font-size:12pt}
+}
+@media print{
+ .sec-sheet .sec-rules>p{font-size:11pt;margin:2mm 0}
+ .sec-sheet .sec-rules h2{padding:1.8mm 0 .6mm;font-size:9pt}
+ .sec-sheet .sec-rules ul{padding:0 0 2.2mm}
+ .sec-sheet .sec-rules li{font-size:9.6pt;padding-left:21px;line-height:1.3}
+ .sec-sheet .sec-rules li strong{font-size:11pt}
+ .sec-sheet .sec-rules li::before{font-size:9pt}
+ .sec-check{padding:2.5mm}
+ .sec-sheet h1{font-size:23pt;margin:2mm 0}
+}

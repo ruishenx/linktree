@@ -10,9 +10,9 @@
   const presets = [
     ['总参少，得分高', 'Qwen3.6-27B', 'Qwen3.6-35B-A3B'],
     ['同为 27B', 'Qwen3.8-27B', 'Qwen3.6-27B'],
-    ['同样激活 17B', 'Llama 4 Scout', 'Llama 4 Maverick'],
+    ['gpt-oss', 'gpt-oss-20b', 'gpt-oss-120b'],
     ['本地 16 GB', 'Qwen3-8B', 'Qwen3-32B'],
-    ['推理预算', 'DeepSeek-V4-Flash (Preview)', 'DeepSeek-V4-Pro (Preview)'],
+
   ].filter(([, a, b]) => [a, b].every((name) => data.some((d) => d.model === name)));
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -165,11 +165,6 @@
       const links = node('div', 'sp-refs');
       if (d.date) links.append(node('span', '', d.date));
       links.append(link(d.url, '查原文 ↗'));
-      if (['GLM-5.3', 'GLM-5.2', 'GLM-5.1'].includes(d.model))
-        links.append(link('https://docs.z.ai/guides/llm/' + d.model.toLowerCase(), '窗口 ↗'));
-      if (['MiniMax M2', 'MiniMax M2.5'].includes(d.model))
-        links.append(link(d.url + '/raw/main/config.json', '配置 ↗'));
-      if (d.model === 'MiniMax M2.5') links.append(link(d.url + '/discussions/15', '团队说明 ↗'));
       return links;
     });
     const [a, b] = selected;
@@ -187,9 +182,8 @@
     else if (name === '同为 27B')
       takeaway =
         'Qwen 自测 Terminal Bench 2.1，3.8 版得 73.0%，3.6 版得 63.4%。参数相同也要重测旧任务。';
-    else if (name === '同样激活 17B')
-      takeaway =
-        '两者每步都激活 17B，但 Maverick 的总参数量约为 Scout 的 3.7 倍。先看完整权重能否装下，再测每秒生成量。';
+    else if (name === 'gpt-oss')
+      takeaway = '确认运行时能加载 MXFP4 权重，测量实际占用和缓存后，再延长上下文。';
     else if (name === '本地 16 GB')
       takeaway =
         bits === 16
@@ -199,9 +193,7 @@
             ' 位权重估算已达 ' +
             fmt(size(b)) +
             ' GB，须另核实际文件与可用显存。';
-    else if (name === '推理预算')
-      takeaway =
-        'DeepSeek 自测 V4-Flash 的 GPQA Diamond，非思考、High、Max 依次为 71.2%、87.4%、88.1%。先试 High，实测 Max 的增益是否覆盖额外成本。';
+
     interpretation.replaceChildren(node('strong', '', '下一步'), document.createTextNode(takeaway));
     if (['总参少，得分高', '同为 27B', '推理预算'].includes(name))
       interpretation.append(link(a.url, '厂商测试表 ↗'));
