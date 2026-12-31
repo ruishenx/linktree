@@ -115,6 +115,11 @@
    <div class="pk-result" aria-live="polite"></div>
    <p class="pk-note">合格件不含红线违规。计入所有重试、工具和兜底费用，人工分钟不要重复折入调用费。P95 指 95% 请求能在该时长内完成。全部输入只留在此页。</p>
  </form>`;
+    const ledger=document.createElement('a');
+    ledger.href=document.querySelector('[data-jump="ch12"]').href;
+    ledger.className='tr-link';
+    ledger.textContent='14 导入验收结果，核算人机保本 →';
+    el.append(ledger);
     const form = el.querySelector('form'),
       f = (k) => form.elements.namedItem(k),
       v = (k) => Number(f(k).value),

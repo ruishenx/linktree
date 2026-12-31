@@ -48,23 +48,31 @@
     return {gate,d:t===0||t===6?d:Math.max(d,[1,2,3,4][gate]),target,brainstorm,challenge};
   }
   function choose(t,r,a,z,mem,priority,settings) {
-    // T0 needs a checkable calculation procedure. T6 needs a decision brief.
-    // At R0/R1 the only deliverable is a list of questions or missing material.
-    let band = t===6?3:demand(t,r,a,settings).d;
-    if (r<2) band = t>=3 ? 2 : 1;
-    else if (t===4 && limit(t,r,a)===3) band=5;
-    else if (t===3 && r===2 && a===2) band=4;
-    else if ((t===2 || t===3) && a===0) band--;
-    const menu=[
-      [['l0','l1','s0'],['l2','s1','s2'],['s2','a1','a2'],['s3','a2','a3'],['s4','a3','a4']],
-      [['df','ki','kf0'],['kf0','df','kf1'],['dp','qw','kp0'],['kp1','qw','kp2'],['kp1','kp2','qw']],
-      mem?[['q8','r14','o20L'],['r14','o20M','o120L'],['q27','o120M','o120H'],['o120M','q27','o120H'],['q27','o120H','o120M']]:
-        [['q8','r14','o20L'],['r14','o20M','o20H'],['o20M','r14','o20H'],['o20H','r14','o20M'],['o20H','r14','o20M']]
-    ][z][band-1];
-    if(t===0&&r>=2&&z===0) return priority?['s1','s2']:['l1','s1'];
-    if(t===6&&r>=2&&z===0) return priority?['a2','a3']:['s2','a2'];
-    if(t===4&&r===2&&a>=2&&z===0)return priority?['a2','a3']:['s3','a3'];
-    return menu.slice(priority,priority+2);
+    // Each row defines two matched trials and one escalation candidate per route.
+    // Choose a task-specific deliverable, then apply capability and hardware bounds.
+    const {d,brainstorm,challenge}=demand(t,r,a,settings);
+    const menu={
+      ask:  ['l0 l1 s0','ki df kf0','q8 o20L r14','q8 o20L r14'],
+      brief:['l1 s1 s2','kf0 df qw','r14 o20M o20H','r14 o120L q27'],
+      calc: ['l1 s1 s2','df kf0 qw','q8 r14 o20M','q8 r14 o120L'],
+      quote:['ln l0 l1','df kf0 ki','q8 o20L r14','q8 o20L r14'],
+      infer:['l1 s1 s2','kf0 df kf1','r14 o20M o20H','r14 o120L q27'],
+      rule: ['s2 a2 a3','df dp qw','o20M o20H r14','q27 o120M o120H'],
+      loop: ['s3 a3 a4','kp1 kp2 qw','o20H r14 o20M','o120M o120H q27'],
+      deep: ['s4 a4 a3','kp1 kp2 qw','o20H r14 o20M','o120H q27 o120M'],
+      ideas:['l1 l2 s1','kf0 kf1 df','r14 o20M o20H','r14 o120L q27'],
+      trade:['s2 a2 a3','qw dp kp0','o20M o20H r14','q27 o120M o120H']
+    };
+    let role;
+    if(r<2)role=t<3?'ask':'brief';
+    else if(t===0)role='calc';
+    else if(t===6)role='trade';
+    else if(t===4||challenge||d>=4)role=limit(t,r,a)===3?'deep':'loop';
+    else if(t===5&&brainstorm)role='ideas';
+    else if(d>=3)role='rule';
+    else role=d>=2?'infer':'quote';
+    const set=menu[role][z===2&&mem?3:z].split(' ');
+    return set.slice(priority,priority+2);
   }
   // Four visible factors. A model can be overqualified without receiving extra credit.
   function assess(k,t,r,a,settings) {

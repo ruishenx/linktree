@@ -14,16 +14,18 @@
     '目标与价值',
   ];
   const key = 'book.workflow.chapters.v1';
+  // Stable IDs preserve bookmarks and progress when visible numbers change.
+  const chapters = new Set($('[data-workflow-chapters]').dataset.workflowChapters.split(' '));
   let read = new Set();
   const persisted = () => {
     try {
       read = new Set(
-        JSON.parse(localStorage.getItem(key) || '[]').filter((k) => /^ch(0[1-9]|1[0-5])$/.test(k)),
+        JSON.parse(localStorage.getItem(key) || '[]').filter((k) => chapters.has(k)),
       );
     } catch {}
   };
   function sync() {
-    for (const a of all('[data-item^="ch"]')) {
+    for (const a of all('.wf-books [data-item]')) {
       a.classList.toggle('wf-read', read.has(a.dataset.item));
       a.setAttribute('aria-label', a.textContent.trim() + (read.has(a.dataset.item) ? '（已读）' : ''));
     }
@@ -75,7 +77,7 @@
         e.preventDefault();
         const id = node.dataset.item,
           group = node.closest('.wf-level'),
-          chapter = id.startsWith('ch'),
+          chapter = chapters.has(id),
           practice = id.startsWith('lab-');
         const title = node.textContent.trim().replace(/^(\d\d)(\D)/, '$1　$2');
         $('[data-kind]', dialog).textContent =

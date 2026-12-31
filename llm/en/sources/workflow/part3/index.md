@@ -4,7 +4,7 @@ workflowId: part3
 nav: "III Tasks and capability"
 order: 30
 lab: brief
-date: "2026-12-29"
+date: "2026-12-31"
 description: "Identify delegated judgments, change the division of labor and compare how the curve moves."
 ---
 
@@ -20,6 +20,6 @@ description: "Identify delegated judgments, change the division of labor and com
 
 ## Cheap ideas and expensive tests
 
-A teacher may find one promising lesson among a hundred suggestions. Demonstrating its value requires a pilot, observation and revision. If the teacher keeps screening and final judgment, the time and expertise still come from the teacher.
+A designer may shortlist two of a hundred packaging proposals. To show that a redesign reduces damage, control carton size, routes and loading, then revise after trial shipments. Human screening still costs time.
 
 [05 Boundaries and weights](ch05.md) explains the grid. [06 The curve and human selection](ch06.md) works through five domains. Continue to IV above to carry the current assessment forward.

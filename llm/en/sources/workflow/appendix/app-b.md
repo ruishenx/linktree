@@ -18,6 +18,8 @@ Align currencies, units and dates before entering values. Append snapshots as pr
 
 ## Audit one charge
 
-Pick a request ID and compare response usage with the bill item by item. Count each cached and uncached token once. Document any differences from separate platform charges. Use the [sample price snapshot](/workflow/data/prices.csv) as a template and mark every example row as illustrative.
+Pick a request ID and compare response usage with the bill item by item. Count each cached and uncached token once. Document any differences from separate platform charges. Use the [sample price snapshot](/workflow/data/prices.csv) as a template. The first row is illustrative. The remaining four record official CNY API prices on Dec 31, 2026. Account for monthly plans separately.
 
-[Calculate cost per accepted job](../part6/ch12.md) · [Rate-limit fields](https://developers.openai.com/api/docs/guides/rate-limits)
+[Calculate cost per accepted job](../tools/lab-cost.md) · [Rate-limit fields](https://developers.openai.com/api/docs/guides/rate-limits)
+
+[Compare peak rates and supply costs](../part6/supply.md) · [Subscription break-even](../part6/ch12.md)

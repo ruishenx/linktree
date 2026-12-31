@@ -9,17 +9,17 @@ const num=(c,labels)=>labels.map((b,i)=>c+i+' · '+b);
 const status=L(['常规处理另验精度、语义和遗漏。','用一个未见样本检验规律能否迁移。','只改一个条件，看例外与优先级是否改变结论。','保留动作前的预测、真实返回与改变下一步的理由。'],['Verify accuracy, meaning and omissions separately.','Check transfer on a held-out case.','Change one condition to test exceptions and precedence.','Keep the prediction, observed return and reason to change course.']);
 const ranges=x=>x.lo===x.hi?String(x.m):x.lo+'–'+x.hi;
 const situations=L([
- ['算法课','想 20 种前缀和课的开场，教师看学生基础筛到 2 种。允许设想不成熟，事实仍须核实。','核对课时冲突，依试教反馈换讲法，再用新题验证。教学目标和采用权由教师保留。'],
+ ['包装设计','列出 20 种缓冲内衬，设计师挑两种打样。','核对箱规和材料成本，根据试运破损记录调整方案，再换路线验证。'],
  ['创业方向','按用户群列出十种痛点，创业者筛掉已有成熟替代的方向。','核一手证据，设计试用，再根据流失原因调整定位。投入预算仍由人决定。'],
  ['科研选题','为异常现象给出相互冲突的解释，由研究者初筛。','检查已有论文是否反驳假设，依据新实验结果改选下一组对照。'],
- ['投资研究','给同一组数据列几种解释，由研究者排除口径错误。','检查数据口径与样本外表现，按新证据追查异常。风险限额和实际决定由人负责。'],
+ ['仓储布局','列出三种拣货路径，由仓库主管初筛。','回放订单，根据拥堵位置重新分区，复核工时和安全距离。'],
  ['软件架构','给出三套模块边界，团队审查依赖和维护成本。','运行隔离原型，按压测结果变更设计，再检查迁移和回滚。'],
  ['艺术创作','探索多种叙事和构图，由创作者盲筛草案。','先定受众与评审维度，再根据试映反馈修订。保留审美分歧。']
 ],[
- ['Algorithms','Generate 20 openings for a prefix-sum lesson. The teacher keeps two. Rough ideas are welcome, facts still need checking.','Check time constraints, revise after a pilot and test transfer. Teachers keep the goals and final choice.'],
+ ['Packaging','Suggest 20 inserts. A designer selects two prototypes.','Check carton size and cost. Adjust after a trial shipment and verify on a new route.'],
  ['Business','List ten customer problems. The founder rules out those already solved.','Check sources, pilot a solution and change positioning after observing churn. People set the budget.'],
  ['Research','Suggest competing explanations. Researchers shortlist them.','Check prior work for counterevidence and use new observations to choose another control.'],
- ['Investment research','List interpretations. A researcher checks data definitions.','Examine out-of-sample results and investigate anomalies as evidence arrives. People own risk limits and decisions.'],
+ ['Warehouse','Sketch three picking routes for a supervisor.','Replay orders, revise zones after congestion and check time and clearances.'],
  ['Architecture','Offer three module boundaries. The team screens dependencies and costs.','Prototype in isolation, revise after load tests and verify migration and rollback.'],
  ['Art','Explore different narratives and compositions. A creator screens blind.','Specify audience and criteria, adapt after a screening and preserve differences of taste.']
 ]);

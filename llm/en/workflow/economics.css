@@ -1,0 +1,73 @@
+/* Shared compact workbook for the three economic decisions. */
+.reader article:has(.econ){max-width:940px;margin-inline:auto}
+.econ{margin:1.2rem 0 2rem;font-size:14px;line-height:1.6;color:var(--ink);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.econ *{box-sizing:border-box}
+.econ .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.econ form{margin:0}
+.econ h2,.econ h3{font-size:17px;line-height:1.4;margin:22px 0 9px;letter-spacing:normal;font-weight:650}
+.econ p{margin:8px 0}
+.econ .note,.econ label,.econ small{color:var(--muted);font-size:13px;line-height:1.55}
+.econ .grid,.econ .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:10px 14px;margin:10px 0}
+.econ .summary{grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--edge);padding:12px 0}
+.econ .summary div{min-width:0}
+.econ .summary strong{display:block;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.03em;line-height:1.25;margin:3px 0}
+.econ .summary span{display:block;font-size:12px;color:var(--muted)}
+.econ .summary div.preferred strong{color:var(--link)}
+.econ label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0}
+.econ input,.econ select,.econ button,.econ .tools a,.econ .upload{font-family:inherit;font-size:14px;line-height:1.35;border:1px solid var(--strong-edge);background:var(--paper);color:var(--ink);border-radius:5px;padding:7px 9px;min-height:34px}
+.econ .tools a{text-decoration:none}
+.econ input,.econ select{width:100%;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+.econ input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.econ input::-webkit-inner-spin-button{appearance:none}
+.econ input:focus,.econ select:focus,.econ summary:focus-visible,.econ .upload:focus-within{outline:2px solid var(--link);outline-offset:1px}
+.econ input:user-invalid{border-color:var(--code)}
+.econ button,.econ .upload,.econ .tools a{color:var(--link);cursor:pointer;font-size:13px;position:relative;font-weight:600}
+.econ button:hover,.econ .upload:hover,.econ .tools a:hover{background:var(--soft);border-color:var(--link)}
+.econ .upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.econ button:disabled{opacity:.55;cursor:default}
+.econ .wide{overflow-x:auto;max-width:100%;margin:7px 0}
+.econ table{width:100%;border-spacing:0;border-collapse:collapse;text-align:right;font-size:13px;line-height:1.5}
+.econ table tr{border-bottom:1px solid var(--edge)}
+.econ td,.econ th{padding:7px 6px;vertical-align:middle}
+.econ th{font-weight:600}
+.econ th:first-child,.econ td:first-child{text-align:left}
+.econ thead,.econ tr.total{background:var(--soft);font-weight:600}
+.econ td:not(:first-child){white-space:nowrap}
+.econ .sheet{table-layout:fixed}
+.econ .sheet th:first-child{width:31%}
+.econ .sheet input{text-align:right;padding:6px 5px;min-height:31px}
+.econ .sheet td,.econ .sheet th{padding:4px}
+.econ .sheet th{font-size:13px;text-align:left}
+.econ .sheet td{white-space:normal}
+.econ .sheet tr.out td{font-weight:650}
+.econ .band{height:9px;display:block;background:var(--edge);margin:4px 0;min-width:60px}
+.econ i{background:var(--link);display:block;height:100%}
+.econ .accent{background:#ce8e16}
+.econ .flag{padding:11px 14px;border-left:3px solid #d8a800;background:var(--panel);margin:12px 0}
+.econ .bad{color:var(--code)}
+.econ .good{color:var(--link)}
+.econ details{border-block-start:1px solid var(--edge);margin-top:12px;padding:9px 0}
+.econ summary{color:var(--link);cursor:pointer;font-size:14px;font-weight:600}
+.econ [hidden]{display:none!important}
+.econ .figure{display:flex;gap:2px;height:14px;margin:16px 0}
+.econ .figure i{min-width:0}
+.econ .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.econ .twocol>div{min-width:0}
+@media(max-width:650px){
+.econ .twocol{grid-template-columns:1fr;gap:0}
+.econ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.econ .summary{gap:7px}
+.econ .summary strong{font-size:clamp(14px,4vw,20px)}
+.econ .summary small,.econ .summary span,.econ .note,.econ label{font-size:12px}
+.econ td,.econ th,.econ .sheet th{font-size:12px;padding:5px 2px}
+.econ .sheet input{font-size:13px;padding:5px 2px}
+.econ .sheet td,.econ .sheet th{padding:4px 2px}
+.econ .sheet th:first-child{width:30%}
+.econ .sheet td{white-space:normal;overflow-wrap:anywhere}
+.econ .sheet td input{min-width:0}
+.econ .tools{gap:5px}
+.econ .tools button,.econ .upload{font-size:12px;padding:6px}
+}
+@media print{.econ .tools{display:none}.econ .wide{overflow:visible}.econ tr{break-inside:avoid}}
+
+@media(min-width:651px){.econ #ec-compare .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.econ #ec-compare .grid label:first-child{grid-column:span 2}}

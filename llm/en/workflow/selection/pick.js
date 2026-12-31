@@ -115,6 +115,11 @@
    <div class="pk-result" aria-live="polite"></div>
    <p class="pk-note">Accepted jobs exclude hard-limit violations. Count retries, tools and fallback costs. Avoid charging review minutes twice. P95 is the time within which 95% of requests finish. Inputs stay on this page.</p>
  </form>`;
+    const ledger=document.createElement('a');
+    ledger.href=document.querySelector('[data-jump="ch12"]').href;
+    ledger.className='tr-link';
+    ledger.textContent='14 Import results and test break-even →';
+    el.append(ledger);
     const form = el.querySelector('form'),
       f = (k) => form.elements.namedItem(k),
       v = (k) => Number(f(k).value),

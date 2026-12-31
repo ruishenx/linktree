@@ -1,2 +1,6 @@
 type,as_of,region,currency,unit,input,cache_hit,output,source
-illustration,,,CNY,per_million,2,0.5,8,ch12
+illustration,,,CNY,per_million,2,0.5,8,lab-cost
+DeepSeek-V4.1-Flash-1214_off_peak,2026-12-31,CN,CNY,per_million,1,0.02,4,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+DeepSeek-V4.1-Flash-1214_peak,2026-12-31,CN,CNY,per_million,2,0.04,8,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+DeepSeek-V4-Pro-0813_off_peak,2026-12-31,CN,CNY,per_million,4.5,0.15,13.5,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+DeepSeek-V4-Pro-0813_peak,2026-12-31,CN,CNY,per_million,9,0.30,27,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/

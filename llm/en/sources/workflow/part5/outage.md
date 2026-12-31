@@ -1,9 +1,9 @@
 ---
-title: How much work survives an international outage?
+title: "12 How much work survives an international outage?"
 workflowId: outage
 lab: outage
 order: 40
-nav: Stress test · International outage
+nav: "12 International outage drill"
 date: "2026-12-27"
 description: Assume all international links fail. Check domestic sign-in, data, models and tools. Then switch to local only. Defaults are illustrative.
 ---

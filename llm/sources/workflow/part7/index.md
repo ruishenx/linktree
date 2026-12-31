@@ -10,4 +10,4 @@ children: list
 
 ## 本节产物
 
-用 [14 个人私有 Benchmark](ch14.md) 做一次盲测，用 [15 能力画像与持续迭代](ch15.md) 决定是否扩大范围。配套 [对照 Notebook](../experiments/nb-eval.ipynb) 可以先用合成样本验证流程。
+用 [17 个人私有 Benchmark](ch14.md) 做一次盲测，用 [18 能力画像与持续迭代](ch15.md) 决定是否扩大范围。配套 [对照 Notebook](../experiments/nb-eval.ipynb) 可以先用合成样本验证流程。

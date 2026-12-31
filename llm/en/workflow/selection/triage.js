@@ -26,7 +26,7 @@ const numbered=(arr,c)=>arr.map((v,i)=>c+i+' · '+v);
 const axes=(t,r,a)=>select('task',L('任务难度','Task'),numbered(tasks,'T'),t)+select('refs',L('指令与参考','Instructions and evidence'),numbered(refs,'R'),r)+select('grant',L('愿意授权','Discretion offered'),numbered(grants,'A'),a);
 const pct=x=>x==null?'—':x.toFixed(2)+'%';
 const usd=x=>x==null?'—':'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const link=(k,label,params,primary=false)=>`<a class="${primary?'pk-primary':'tr-link'}" href="${href(k)}?${new URLSearchParams(params)}">${label} →</a>`;
+const link=(k,label,params,primary=false)=>`<a class="${primary?'pk-primary':'tr-link'}" href="${href(k)}${Object.keys(params).length?'?'+new URLSearchParams(params):''}">${label} →</a>`;
 const val=k=>+root.querySelector('[name="'+k+'"]').value;
 
 function retained(){
@@ -160,6 +160,29 @@ function routeComment(t,r,a,allowed,z,assist){
  const text=L('两套同题试验的共同上限','Shared trial cap')+' A'+ceiling+'　'+(stop?L('只做指定的一步。','One prescribed step only.'):scope)+' '+pending+extra;
  return `<p class="pk-note">${text}</p>`;
 }
+function economicsAdvice(t,r,a,mode,z,pair,demand,bound) {
+ const notes=L([
+  '用脚本对拍空值、单位和舍入。只有读备注或写测试时才花模型费。',
+  '逐项核对出处、金额与否定。先算每百条的校对分钟，漏字段就测上一档。',
+  '固定一批相近反例，记录误转、弃答与人工兜底。先补有区分度的样本。',
+  '先给同一版规则和生效日期。按漏掉的例外估计返工成本，保留冲突表。',
+  '先保证有可运行副本和真实返回。统计整条轨迹的步数、回归和等待成本。',
+  demand.brainstorm?'按每个入围创意分摊生成和人工盲筛费。限制批量，避免筛选时间吞掉节省。':demand.challenge?'把反证实验、取数与复核单列。只给需要更新假设的步骤更高推理预算。':'先核对约束和实施代价。只有需要试验反馈才升级探索配置。',
+  '比较各方案的代价与最坏后果。只验比较材料，最终权重和决定由负责人签署。'
+ ],[
+  'Check nulls, units and rounding in code. Pay for interpreting notes or drafting tests only.',
+  'Verify citations, amounts and negations. Time review per hundred items and escalate omissions.',
+  'Use matched counterexamples and track misrouting, abstention and handoffs. Improve examples first.',
+  'Fix the rule version and effective dates. Price missed exceptions and retain a conflict log.',
+  'Provide a runnable copy and real observations. Count trajectory steps, regressions and waiting time.',
+  demand.brainstorm?'Allocate generation and blind screening time per shortlisted idea. Cap the batch.':demand.challenge?'Budget falsification, data and review separately. Reserve extra effort for updating hypotheses.':'Check constraints and cost first. Escalate only when experiments must change the plan.',
+  'Compare costs and downside. Test only the brief. The owner signs off on values and the decision.'
+ ]);
+ const msg=r<2?L('只付澄清与补件成本。补齐证据前，暂停整单报价。','Budget clarification only. Defer quoting the full job until sources arrive.'):notes[t];
+ const missing=!mode&&(demand.target>bound||pair.some(k=>model[k].m<demand.d));
+ const extra=missing?L('共同授权或候选能力低于独立目标。先保留人工接管，用同题结果确认是否需要升级。','The shared cap or a candidate falls short of the solo target. Keep a human fallback and test the gap.'):L('合格率、时限都过线后，再比较整批增量收益。','Once quality and latency pass, compare incremental net on the batch.');
+ return '<div class="fit-note"><strong>'+L('怎样判定这两套方案谁更值','How to choose between these two')+'</strong><div>'+msg+'</div><div class="fit-gate">'+extra+'</div></div>';
+}
 function draw(change='init'){
  const t=val('task'),r=val('refs'),a=val('grant'),permit=val('access'),mem=val('mem'),priority=val('priority');
  const z=Math.max(permit,val('zone'));
@@ -193,6 +216,7 @@ function draw(change='init'){
  <div>${step.action}</div><div class="fit-gate">${step.gate}</div></div>`;
  html+=cards(pair,opts(z,mem),params,t,r,a);
  html+=routeComment(t,r,a,bound,z,mode);
+ html+=economicsAdvice(t,r,a,mode,z,pair,demand,bound);
  if(!only)html+=`<div class="fit-scope"><span>${L('验收对象','Test scope')}</span>${L(['原任务','仅辅助步骤'],['Original task','Support only']).map((n,i)=>`<button type="button" aria-pressed="${mode===i}" data-mode-fit="${i}">${n}</button>`).join('')}</div>`;
  if(only)html+=`<p class="fit-safeguard">${reason} · ${L('只验收辅助步骤，不放行原任务。','Test only the support step. Keep the original on hold.')}</p>`;
  if(mode)html+=instruction;
@@ -201,9 +225,11 @@ function draw(change='init'){
   html+=`<details class="fit-rule"><summary>${L('如果模型不能独立完成，怎样继续用 LLM？','If solo work is unsuitable, what can an LLM do?')}</summary>${instruction}</details>`;
  }
  const buttons=[];
+ buttons.push('<button type="button" class="pk-btn" data-fit-csv>'+L('导出 112 种起测组合','Export 112 trial pairs')+'</button>');
  buttons.push(link('part5',L('带入 V 编排任务','Plan the workflow in V'),params,true));
  buttons.push(link('ch09',mode?L('直接验收辅助步骤','Test support only'):L('直接同题对照','Compare directly'),params));
  if(z===2)buttons.push(link('ch08',L('估算显存','Memory'),{view:'memory'}));
+ buttons.push(link('ch12',L('试算人机保本','Break-even'),{}));
  buttons.push(link('outage',L('中断演练','Outage drill'),params));
  if(only)buttons.push(link(t===6?'ch05':'ch11',t===6?L('查看授权边界','Review limits'):L('拆出可验证的步骤','Break down the task'),params));
  root.querySelector('[data-plan]').innerHTML=html+'<div class="pk-actions">'+buttons.join('')+'</div>';
@@ -222,6 +248,27 @@ root.onclick=e=>{
  const btn=e.target.closest('button');
  if(!btn||btn.disabled)return;
  const data=btn.dataset;
+ if(btn.hasAttribute('data-fit-csv')){
+  // The complete grid uses the selected review policy and eight-case basis.
+  const mem=val('mem'),priority=val('priority'),access=val('access');
+  const settings={...profile,basis:0};
+  const headers=['T','R','A',L('任务','Task'),L('分工','Review'),L('步骤','Scope'),L('优先级','Priority'),L('本机内存','Memory')];
+  for(const z of zones)for(const col of L(['权限','候选 A','候选 B','A 独立分','A 辅助分','B 独立分','B 辅助分','共同授权上限'],['Access','Trial A','Trial B','A solo','A support','B solo','B support','Shared cap']))headers.push(z+' '+col);
+  const sheet=[headers];
+  for(let i=0;i<112;i++){
+   const [t,r,a]=J.triple(i);
+   const task=auxOnly(t,r)?plan(t,r,a,settings).label:t===5&&window.bookFit.demand(t,r,a,settings).brainstorm?L('人工筛选候选','Human-screened ideas'):result[t];
+   const row=['T'+t,'R'+r,'A'+a,tasks[t],J.policies[settings.review],task,get('priority').selectedOptions[0].textContent,mem?'128 GB':'16 GB'];
+   for(const z of [0,1,2]){
+    const pair=choose(t,r,a,z,mem,priority,settings),scores=pair.map(k=>assess(k,t,r,a,settings));
+    row.push(z<access?L('未授权','Blocked'):L('可试验','Trial'),...pair.map(k=>model[k].name),
+      ...scores.flatMap(p=>[p.direct.value,p.support.value]),'A'+(auxOnly(t,r)?0:Math.min(...scores.map(p=>p.allowed))));
+   }
+   sheet.push(row);
+  }
+  const csv=sheet.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  J.download('\uFEFF'+csv,'LLM-112-trial-pairs.csv','text/csv;charset=utf-8');return;
+ }
  if(data.route!=null){   get('zone').value=data.route;change('zone');
    root.querySelector('[data-route="'+data.route+'"]').focus({preventScroll:true});
  }else if(data.modeFit!=null){

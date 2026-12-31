@@ -10,4 +10,4 @@ Draw de-identified samples from real traffic and separately retain rare high-los
 
 ## Outputs
 
-Use [14 A private benchmark](ch14.md) for a blind trial and [15 Capability profiles and iteration](ch15.md) to decide whether to expand. First verify the process with synthetic examples in the [comparison notebook](../experiments/nb-eval.ipynb).
+Use [17 A private benchmark](ch14.md) for a blind trial and [18 Capability profiles and iteration](ch15.md) to decide whether to expand. First verify the process with synthetic examples in the [comparison notebook](../experiments/nb-eval.ipynb).

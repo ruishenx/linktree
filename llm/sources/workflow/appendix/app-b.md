@@ -18,6 +18,8 @@ order: 20
 
 ## 抽查一笔费用
 
-固定请求 ID，拿响应 usage 和账单逐项核对。未命中与命中 token 只计算一次。若平台另行计费，保留账单差额说明。用 [价格快照样表](/workflow/data/prices.csv) 建立自己的快照，示例行一律标为演算数据。
+固定请求 ID，拿响应 usage 和账单逐项核对。未命中与命中 token 只计算一次。若平台另行计费，保留账单差额说明。用 [价格快照样表](/workflow/data/prices.csv) 建立自己的快照，首行为假设，后四行为 2026-12-31 官网人民币 API 快照。个人月付请另记录账单，不需同时支付两种费率。
 
-[试算每合格件成本](../part6/ch12.md) · [限流字段](https://developers.openai.com/api/docs/guides/rate-limits)
+[试算每合格件成本](../tools/lab-cost.md) · [限流字段](https://developers.openai.com/api/docs/guides/rate-limits)
+
+[对照 DeepSeek 峰谷费率和供给成本](../part6/supply.md) · [订阅能否保本](../part6/ch12.md)

@@ -4,9 +4,33 @@ workflowId: part4
 nav: "Ⅳ　挑选模型"
 lab: picker
 order: 40
-date: "2026-12-29"
+date: "2026-12-31"
 description: "点分支切换候选。试选分用于安排测试顺序，真实可靠性用同一批任务检验。"
 ---
+
+## 逐类复核后的起测组合
+
+下表固定 R3、节省额度优先。每格为 **A 与 B 同题对照**，不是经过你业务数据验证的排名。先看左列应由谁负责，再看是否值得测试模型。若助手不会接收图片、调用所需工具或保留状态，直接剔除不满足条件的配置。
+
+|任务与分工|国际云|大陆云 · 免费或月付|16 GB 本地|
+|---|---|---|---|
+|T0 A0 订单算术交程序，助手拟测试|Luna Medium / Sol Medium|V4.1 Flash / K3.2 Flash 标准|Qwen 8B / R1 蒸馏 14B|
+|T1 A1 逐字摘录|Luna None / Low|V4.1 Flash / K3.2 Flash 标准|Qwen 8B / OSS 20B Low|
+|T2 A1 客服意图归类|Luna Medium / Sol Medium|K3.2 Flash 标准 / V4.1 Flash|R1 蒸馏 14B / OSS 20B Medium|
+|T3 A2 采购条款冲突|Sol High / Astra High|V4.1 Flash / V4 Pro 专家|OSS 20B Medium / High|
+|T4 A2 让日志改变排障路径|Sol XHigh / Astra XHigh|K3.1 Pro 进阶 / 极致|OSS 20B High / R1 蒸馏 14B|
+|T4 A3 多轮修复与回归|Sol MAX / Astra MAX|K3.1 Pro 进阶 / 极致|OSS 20B High / R1 蒸馏 14B|
+|T5 A3 人工筛选创意|Luna Medium / High|K3.2 Flash 标准 / 进阶|R1 蒸馏 14B / OSS 20B Medium|
+|T5 A3 委托试验和修订|Sol MAX / Astra MAX|K3.1 Pro 进阶 / 极致|OSS 20B High / R1 蒸馏 14B|
+|T6 A0 人决定取舍，只比较材料|Sol High / Astra High|Qwen4-Max / V4 Pro 专家|OSS 20B Medium / High|
+
+表内 OSS 指 gpt-oss，Qwen 8B 指 Qwen3-8B Q4_K_M。切到 128 GB，T3 优先比较 Qwen3.8-27B Q4 与 gpt-oss-120b Medium，T4 A3 比较 gpt-oss-120b High 与 Qwen3.8-27B Q4。强度与内存都不授予执行权。两套配置的共同上限低于所需授权时，先由人执行，模型只提下一步。R0–R1 一律只做澄清或追索原件。
+
+**三处会改变结论的证据。** [Sol](https://arcprize.org/results/openai-gpt-6-2-sol) 的 ARC-2 High、XHigh、MAX 同为 85.83%，先在 T3 测 High。[Luna](https://arcprize.org/results/openai-gpt-6-luna) MAX 的 ARC-2 为 59.31%，ARC-3 标准环境约 0.10%，静态得分不能替代交互测试。[V4.1 Flash 1214](https://arcprize.org/results/deepseek-v4-1-flash-1214) 和 [V4 Pro 0813](https://arcprize.org/results/deepseek-v4-pro-0813) 的 Max 在 ARC-2 分别为 80.83% 和 61.25%。因此大陆云先把 Flash 放进规则对照，仍要检查客户端实际档位。以上来自 [07 快照](ch07.md)，部分送测有覆盖提示。
+
+**升级预算。** 同等交付下，B 多花 30 元，若时薪 90 元，全批至少要省 20 分钟才打平。若能多交付两件，每件新增贡献 10 元，所需节省降为 6 分 40 秒。若低档已通过但高档仍能减少昂贵的复核，就让两者继续对照。[用实际数字求分界](../part6/ch12.md)
+
+“导出 112 种起测组合”使用当前分工、优先级、数据范围和设备，按每格的案例组重算三路默认 A/B、适配分和共同授权。单例、自填次数与手选型号不向其余格外推。未授权项只供对照。
 
 ## 先匹配必要能力，再比较合格件成本
 
@@ -26,7 +50,7 @@ description: "点分支切换候选。试选分用于安排测试顺序，真实
 
 ## 推理档怎样选
 
-下表是起测建议，不能用档位直接推断可靠性。低档已过线就保留，只有证据齐全、错误来自推理时才加档。外部工具、文件权限和发布权始终另批。
+下表按单个型号列出可尝试的职责，上表给出默认对照。以下是备选建议，不能用档位直接推断可靠性。若低档已过线且加档无法节省总成本，保留低档。外部工具、文件权限和发布权始终另批。
 
 |任务单|GPT-6 Luna|GPT-6.2 Sol|GPT-6.3 Astra|加档前先检查|
 |---|---|---|---|---|
