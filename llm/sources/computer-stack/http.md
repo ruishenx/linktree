@@ -33,5 +33,5 @@ order: 92
 
 让 Agent 按时间建立版本对照表。负责人规定公告允许晚多少秒出现，以及个人页面能否存储或共享。验收时用两个虚构身份交替读取，单独记录实际返回的正文和版本。若看见别人的数据，先停止共享、隔离并清除受影响的记录，再查[访问范围](access.md)。
 
-参阅 [DNS 概念 RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html) 和 [HTTP 缓存 RFC 9111 `4](https://www.rfc-editor.org/rfc/rfc9111.html#section-4)。连接上的字节传输见 [TCP](transport.md)。
+参阅 [DNS 概念 RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html) 和 [HTTP 缓存 RFC 9111 §4](https://www.rfc-editor.org/rfc/rfc9111.html#section-4)。连接上的字节传输见 [TCP](transport.md)。
 

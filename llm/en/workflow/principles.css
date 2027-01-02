@@ -1,0 +1,55 @@
+/* The outline, numbered entries and links are rendered as ordinary HTML. */
+.reader:has(.principle-index) .article-head{margin-bottom:16px}
+.reader:has(.principle-index) .article-head h1{font-size:clamp(26px,3vw,32px);line-height:1.28;text-wrap:balance}
+.reader:has(.principle-index) .article-head p{font-size:17px;line-height:1.6}
+.principle-index{margin:0 0 20px;padding:0 14px;border:1px solid var(--strong-edge);background:var(--panel);border-radius:6px;color:var(--ink)}
+.principle-index summary{cursor:pointer;padding:10px 0;font-weight:650;line-height:1.5}
+.principle-index summary::marker{color:var(--link)}
+.principle-index small{font-weight:450;margin-left:12px;color:var(--muted);font-size:14px}
+.principle-index nav{border-top:1px solid var(--edge);padding:12px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}
+.principle-index nav strong{display:block;font-size:15px;margin-bottom:5px}
+.principle-index nav a{display:flex;gap:9px;align-items:baseline;padding:3px 0;color:var(--link);font-size:14px;line-height:1.5;text-decoration:none}
+.principle-index nav a:hover,.principle-index nav a:focus-visible{text-decoration:underline}
+.principle-index nav a span{font-family:var(--mono);color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+[data-foundations]{--pillar:#076960}
+.dark [data-foundations]{--pillar:#67d9c9}
+[data-foundations] h2{margin:32px 0 14px;line-height:1.4}
+[data-foundations] h3{margin:24px 0 10px;font-size:19px}
+[data-foundations] p{margin:13px 0}
+[data-foundations] :is(h2,h3,h4):target{background:var(--info);outline:4px solid var(--info)}
+[data-foundations=intro]>ul{margin:11px 0 16px;padding-left:20px}
+[data-foundations=intro]>ul>li{margin:8px 0}
+[data-foundations=intro]>ul:first-of-type{padding:0;list-style:none;display:grid;gap:0 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-foundations=intro]>ul:first-of-type li{border-top:2px solid var(--link);margin:0;padding:10px 4px 14px 0;font-size:15px;line-height:1.6}
+[data-foundations=intro]>ul:first-of-type li:nth-child(n+3){border-color:var(--pillar)}
+[data-foundations=intro]>ul:first-of-type a{display:block;font-weight:550;line-height:1.5;text-decoration:none;margin-bottom:6px}
+[data-foundations=intro]>ul:first-of-type a:hover{text-decoration:underline}
+[data-foundations=intro]>ul:first-of-type li:nth-child(n+3) a{color:var(--pillar)}
+[data-foundations=intro]>ul:first-of-type a strong{display:block;font-size:17px}
+[data-foundations=intro] .scroll-table :is(td,th){vertical-align:top;line-height:1.62;font-size:15px}
+[data-foundations=intro] .scroll-table td:first-child{width:34%}
+[data-foundations] h2[id^=limit-]{border-left:5px solid var(--link);padding-left:12px}
+[data-foundations=cd] h2[id^=limit-]{border-color:var(--pillar)}
+[data-foundations] h4[id]{line-height:1.45;margin:19px 0 8px;padding-top:16px;border-top:1px solid var(--edge);font-size:18px;letter-spacing:0}
+[data-foundations] h3+h4[id]{border-top:0;margin-top:0;padding-top:2px}
+[data-foundations] h4 em{display:block;color:var(--muted);font-weight:450;font-size:14px;font-style:normal;line-height:1.55}
+[data-foundations] h4 strong{color:var(--link);font-variant-numeric:tabular-nums;font-size:16px}
+[data-foundations=cd] h4 strong{color:var(--pillar)}
+[data-foundations] h4+p,[data-foundations] h4+p+p{margin:6px 0;line-height:1.7}
+[data-foundations] h4+p strong{display:inline-block;color:var(--link);background:var(--info);border:1px solid var(--underline);border-radius:4px;padding:0 6px;font-weight:600;font-size:13px;vertical-align:1px}
+[data-foundations] h4+p+p strong{font-weight:650;color:var(--pillar);font-size:14px}
+[data-foundations] h4+p+p+p{font-size:14px;line-height:1.7;color:var(--faint);margin:6px 0 17px}
+[data-foundations] h4+p+p+p a{display:inline-block}
+[data-foundations] h4 .anchor{position:absolute;right:0;top:16px}
+[data-foundations] h3+h4 .anchor{top:2px}
+[data-foundations] h4{padding-right:20px}
+@media(max-width:600px){
+ .principle-index nav,[data-foundations=intro]>ul:first-of-type{grid-template-columns:1fr}
+ .principle-index small{font-size:12px;margin-left:6px}
+ .principle-index nav a{padding-block:6px}
+ [data-foundations] h2{font-size:21px}
+ [data-foundations=intro] .scroll-table table{min-width:0;width:100%;table-layout:fixed}
+ [data-foundations=intro] .scroll-table :is(td,th){white-space:normal;overflow-wrap:anywhere;font-size:14px;padding:7px}
+ [data-foundations=intro] .scroll-table th:first-child{width:35%}
+}
+@media print{.principle-index{display:none}[data-foundations] h4,[data-foundations] h4+p,[data-foundations] h4+p+p{break-after:avoid}}

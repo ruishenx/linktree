@@ -36,5 +36,5 @@ order: 91
 
 Agent 适合枚举丢失位置和重复到达次序，自动检查结果与原文逐字节一致。业务负责人另行定义成功条件，例如取得提交编号并能重新读取对应版本。回执缺失时先按编号查询，未确认前显示「待核实」。转到[重试与幂等](retry.md)看怎样防止重复记账。
 
-序号语义见 [RFC 9293 `3.4](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.4)，计时器见 [RFC 6298 `2、`5](https://www.rfc-editor.org/rfc/rfc6298.html)。返回[分组与路由](network.md)。
+序号语义见 [RFC 9293 §3.4](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.4)，计时器见 [RFC 6298 §2、§5](https://www.rfc-editor.org/rfc/rfc6298.html)。返回[分组与路由](network.md)。
 

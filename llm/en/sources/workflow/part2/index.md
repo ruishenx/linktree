@@ -9,6 +9,8 @@ children: list
 
 Break “handle my support email” into separately testable actions. Use the wizard to identify the hardest unresolved step. Specify how you will verify it and who owns the result.
 
+Before assigning a level, check [computability](../part1/ch01.md#limit-a) and [resource cost](../part1/ch01.md#limit-b). T0–T6 describes the remaining judgment. It does not measure computational complexity.
+
 ## Split one input into tasks
 
 |Action|Available information|Starting point|

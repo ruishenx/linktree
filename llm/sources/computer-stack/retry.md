@@ -32,5 +32,5 @@ order: 111
 
 Agent 可以生成三种错误时序，在隔离环境核对成绩和更正单数量。负责人决定编号的作用域、保留时长以及超期后如何人工对账。真实回执缺失时保留原编号，先核对权威记录，无法确认就挂起处理。
 
-阅读 [RFC 9110 `9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) 及 [AWS 对重试意图的分析](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)。下游积压时看[队列与背压](queue.md)。
+阅读 [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) 及 [AWS 对重试意图的分析](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)。下游积压时看[队列与背压](queue.md)。
 
